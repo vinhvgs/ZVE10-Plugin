@@ -374,10 +374,6 @@ bool zvp_ui_handle_nav_key(zvp_ui_t *ui, uint32_t act_mask);
 void zvp_ui_reset_state(zvp_ui_t *ui);
 void zvp_ui_theme_set(uint8_t theme_id);
 void zvp_ui_theme_apply_live(zvp_ui_t *ui);
-#if ZVP_FEAT_LUT
-void zvp_ui_lut_trigger_preview_slot(zvp_runtime_t *rt, uint32_t sel,
-                                     bool flush_now, const char *src);
-#endif
 
 /* ============================================================================
  * 全局运行时入口容器 (zvp_entry.c)
@@ -642,6 +638,8 @@ typedef struct zvp_runtime {
 #if ZVP_FEAT_LUT
 void zvp_ui_overlay_lut_drawer_on_open(zvp_ui_t *ui, zvp_runtime_t *rt);
 void zvp_ui_overlay_lut_drawer_tick(zvp_runtime_t *rt, uint64_t now_ms);
+void zvp_ui_lut_trigger_preview_slot(zvp_runtime_t *rt, uint32_t sel,
+                                     bool flush_now, const char *src);
 #endif
 #if ZVP_FEAT_SAFETY_SHUTTER
 void zvp_ui_show_safety_toast(zvp_ui_t *ui, const zvp_runtime_t *rt);
