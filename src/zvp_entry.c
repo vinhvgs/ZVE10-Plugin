@@ -1498,16 +1498,17 @@ bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg)
                                      false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) {
         return false;
     }
-    __atomic_store_n(&g_rt.remote_cmd_type, (uint32_t)cmd, __ATOMIC_RELEASE);
-    __atomic_store_n(&g_rt.remote_cmd_arg, arg, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_rt.remote_cmd_type, (uint32_t)cmd, __ATOMIC_RELAXED);
+    __atomic_store_n(&g_rt.remote_cmd_arg, arg, __ATOMIC_RELAXED);
+    __atomic_store_n(&g_rt.remote_cmd_pending, 2u, __ATOMIC_RELEASE);
     return true;
 }
 
 static void remote_cmd_tick(uint64_t now)
 {
-    if (__atomic_load_n(&g_rt.remote_cmd_pending, __ATOMIC_ACQUIRE) != 0u) {
-        uint32_t cmd = __atomic_load_n(&g_rt.remote_cmd_type, __ATOMIC_ACQUIRE);
-        int32_t  arg = __atomic_load_n(&g_rt.remote_cmd_arg, __ATOMIC_ACQUIRE);
+    if (__atomic_load_n(&g_rt.remote_cmd_pending, __ATOMIC_ACQUIRE) == 2u) {
+        uint32_t cmd = __atomic_load_n(&g_rt.remote_cmd_type, __ATOMIC_RELAXED);
+        int32_t  arg = __atomic_load_n(&g_rt.remote_cmd_arg, __ATOMIC_RELAXED);
         __atomic_store_n(&g_rt.remote_cmd_pending, 0u, __ATOMIC_RELEASE);
         zvp_logf("[remote] exec cmd=%u arg=%d", (unsigned)cmd, (int)arg);
         switch ((zvp_remote_cmd_t)cmd) {
@@ -3214,7 +3215,7 @@ static bool runtime_needs_fast_tick(const zvp_runtime_t *rt, uint64_t now)
     if (!rt->guard_cleared) {
         return true;
     }
-    if (__atomic_load_n(&rt->remote_cmd_pending, __ATOMIC_RELAXED) != 0u ||
+    if (__atomic_load_n(&rt->remote_cmd_pending, __ATOMIC_RELAXED) == 2u ||
         rt->remote_seq_kind != 0u) {
         return true;
     }

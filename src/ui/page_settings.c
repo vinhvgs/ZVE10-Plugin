@@ -791,14 +791,22 @@ static bool system_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_mask)
         if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sys.card_temp);
         else if (act_mask & ZVP_ACT_DIAL_PREV) zvp_ui_set_focus_obj(ui, s_sys.card_tally);
         else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sys.card_prof);
-        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, ZVP_FEAT_WIFI_SHELL ? s_sys.card_wshell : s_sys.btn_recovery);
+#if ZVP_FEAT_WIFI_SHELL
+        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sys.card_wshell);
+#else
+        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sys.btn_recovery);
+#endif
         else if (act_mask & ZVP_ACT_NAV_ENTER) trigger_theme_cycle(rt, "key");
         return true;
     }
     if (cur == s_sys.card_prof) {
         if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sys.card_tally);
         else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sys.card_theme);
-        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, ZVP_FEAT_WIFI_SHELL ? s_sys.card_wshell : s_sys.btn_recovery);
+#if ZVP_FEAT_WIFI_SHELL
+        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sys.card_wshell);
+#else
+        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sys.btn_recovery);
+#endif
         else if (act_mask & ZVP_ACT_NAV_ENTER) set_prof_subpage(ui, true);
         return true;
     }
