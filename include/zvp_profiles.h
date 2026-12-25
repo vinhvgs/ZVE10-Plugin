@@ -17,7 +17,7 @@ extern "C" {
 
 typedef struct zvp_scene_profile {
     uint8_t  valid;
-    char     name[20];
+    char     name[32];
     uint32_t lut_sel;
     uint8_t  aspect_enabled;
     uint8_t  aspect_preset;
