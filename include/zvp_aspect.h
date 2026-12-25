@@ -31,6 +31,8 @@ typedef enum {
     ZVP_ASPECT_GUIDE_NONE        = 0, /* 无内框线（纯遮幅时常用） */
     ZVP_ASPECT_GUIDE_BORDER      = 1, /* 高对比白底细边框 */
     ZVP_ASPECT_GUIDE_THIRDS      = 2, /* 边框 + 三分九宫格细线 */
+    ZVP_ASPECT_GUIDE_TIKTOK      = 3, /* TikTok / Reels 竖屏安全区遮罩 */
+    ZVP_ASPECT_GUIDE_TIKTOK_SHOP = 4, /* TikTok Shop 带货安全区遮罩（底部留出商品卡） */
     ZVP_ASPECT_GUIDE_COUNT
 } zvp_aspect_guide_t;
 
@@ -56,6 +58,14 @@ typedef struct zvp_aspect_rect {
     int16_t w;
     int16_t h;
 } zvp_aspect_rect_t;
+
+typedef struct zvp_aspect_safe_zone {
+    bool valid;
+    zvp_aspect_rect_t danger_top;    /* status / live header */
+    zvp_aspect_rect_t danger_right;  /* like / comment / share rail */
+    zvp_aspect_rect_t danger_bottom; /* caption / music / shop card */
+    zvp_aspect_rect_t safe_rect;     /* clean unobstructed inner zone */
+} zvp_aspect_safe_zone_t;
 
 typedef struct zvp_aspect_layout {
     bool valid;
@@ -127,6 +137,10 @@ void zvp_aspect_compute_layout(const zvp_aspect_rect_t *view_rect,
                                uint16_t ratio_den,
                                bool ui_rotated_180,
                                zvp_aspect_layout_t *out_layout);
+
+void zvp_aspect_compute_safe_zone(const zvp_aspect_rect_t *frame_rect,
+                                  zvp_aspect_guide_t guide,
+                                  zvp_aspect_safe_zone_t *out_sz);
 
 #ifdef __cplusplus
 }

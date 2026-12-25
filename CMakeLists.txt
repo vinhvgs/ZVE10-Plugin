@@ -251,6 +251,7 @@ set(ZVP_LOGIC_SOURCES
     src/zvp_gate.c
     src/zvp_recovery.c
     src/zvp_input_hook.c
+    src/zvp_profiles.c
 )
 if(ZVP_EFF_FEAT_WIFI5G)
     list(APPEND ZVP_LOGIC_SOURCES src/zvp_wifi5g.c)

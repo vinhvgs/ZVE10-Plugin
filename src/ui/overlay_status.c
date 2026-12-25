@@ -49,6 +49,8 @@ typedef struct {
     lv_obj_t *win;
     ov_item_t it[OV_ITEM_CNT];
     bool      shown;
+    lv_obj_t *tally_win;
+    bool      tally_shown;
 #if ZVP_FEAT_LUT
     lv_obj_t *lut_win;
     ov_item_t lut_it;
@@ -134,6 +136,41 @@ void zvp_ui_overlay_status_build(zvp_ui_t *ui, lv_obj_t *scr)
                        ZVP_OV_TEXT_Y + k_sh_dy[k]);
     }
 #endif
+
+    /* 全屏 REC Tally 红框与顶部 REC 徽标（不拦截任何触控） */
+    s_ov.tally_win = lv_obj_create(scr);
+    lv_obj_remove_style_all(s_ov.tally_win);
+    lv_obj_set_pos(s_ov.tally_win, 0, 0);
+    lv_obj_set_size(s_ov.tally_win, ZVP_SCREEN_WIDTH, ZVP_SCREEN_HEIGHT);
+    lv_obj_set_style_bg_opa(s_ov.tally_win, LV_OPA_TRANSP, 0);
+    lv_obj_clear_flag(s_ov.tally_win, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(s_ov.tally_win, LV_OBJ_FLAG_HIDDEN);
+
+    static const int16_t k_tally_rect[4][4] = {
+        { 0,   0,   640, 6   }, /* top */
+        { 0,   474, 640, 6   }, /* bottom */
+        { 0,   6,   6,   468 }, /* left */
+        { 634, 6,   6,   468 }, /* right */
+    };
+    for (int i = 0; i < 4; ++i) {
+        lv_obj_t *bar = lv_obj_create(s_ov.tally_win);
+        lv_obj_remove_style_all(bar);
+        lv_obj_set_pos(bar, k_tally_rect[i][0], k_tally_rect[i][1]);
+        lv_obj_set_size(bar, k_tally_rect[i][2], k_tally_rect[i][3]);
+        lv_obj_set_style_bg_color(bar, ZVP_COLOR_DANGER_RED, 0);
+        lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, 0);
+        lv_obj_clear_flag(bar, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+    }
+    lv_obj_t *rec_badge = lv_obj_create(s_ov.tally_win);
+    lv_obj_remove_style_all(rec_badge);
+    lv_obj_set_pos(rec_badge, 290, 8);
+    lv_obj_set_size(rec_badge, 60, 22);
+    lv_obj_set_style_bg_color(rec_badge, ZVP_COLOR_DANGER_RED, 0);
+    lv_obj_set_style_bg_opa(rec_badge, LV_OPA_COVER, 0);
+    lv_obj_set_style_radius(rec_badge, 4, 0);
+    lv_obj_clear_flag(rec_badge, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_t *rec_lbl = zvp_ui_make_label(rec_badge, "REC", &zvp_font_zh18, ZVP_COLOR_WHITE);
+    lv_obj_center(rec_lbl);
 }
 
 static void ov_set_text(ov_item_t *it, const char *txt)
@@ -372,6 +409,25 @@ void zvp_ui_overlay_lut_badge_sync(zvp_ui_t *ui, bool show, const zvp_runtime_t 
     }
 }
 #endif
+
+void zvp_ui_overlay_tally_sync(zvp_ui_t *ui, bool show)
+{
+    (void)ui;
+    if (!s_ov.tally_win) {
+        return;
+    }
+    if (s_ov.tally_shown == show) {
+        return;
+    }
+    s_ov.tally_shown = show;
+    if (show) {
+        lv_obj_clear_flag(s_ov.tally_win, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_move_background(s_ov.tally_win);
+    } else {
+        lv_obj_add_flag(s_ov.tally_win, LV_OBJ_FLAG_HIDDEN);
+    }
+    s_ov.pending = true;
+}
 
 bool zvp_ui_overlay_status_redraw_pending(void)
 {

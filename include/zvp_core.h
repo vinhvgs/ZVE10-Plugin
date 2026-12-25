@@ -66,6 +66,9 @@
 #define ZVP_FEAT_REC_LOCK 1
 #endif
 
+#define ZVP_OWNER_TAG      "Vinh - 0945972786"
+#define ZVP_UI_THEME_COUNT 4u
+
 #ifdef __cplusplus
 extern "C" {
 #endif

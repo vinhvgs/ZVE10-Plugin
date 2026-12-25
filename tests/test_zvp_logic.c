@@ -1,6 +1,7 @@
 #include <math.h>
 #include "zvp_core.h"
 #include "zvp_abi.h"
+#include "zvp_profiles.h"
 #if ZVP_FEAT_SOUND
 #include "zvp_sound.h"
 #ifdef _WIN32
@@ -12099,6 +12100,52 @@ int main(void)
         assert(sh.cfg.wifi_mode == ZVP_SHARE_WIFI_AP && sh.ls_peer_count == 0u);
     }
 #endif
+
+    /* Safe-zone geometry tests (Feature #1) */
+#if ZVP_FEAT_ASPECT
+    {
+        zvp_aspect_rect_t fr_port = { 200, 0, 240, 428 };
+        zvp_aspect_safe_zone_t sz;
+        zvp_aspect_compute_safe_zone(&fr_port, ZVP_ASPECT_GUIDE_BORDER, &sz);
+        assert(!sz.valid);
+        zvp_aspect_compute_safe_zone(&fr_port, ZVP_ASPECT_GUIDE_THIRDS, &sz);
+        assert(!sz.valid);
+        zvp_aspect_compute_safe_zone(&fr_port, ZVP_ASPECT_GUIDE_TIKTOK, &sz);
+        assert(sz.valid && sz.danger_top.h > 0 && sz.danger_bottom.h > 0 && sz.danger_right.w > 0);
+        assert(sz.safe_rect.w > 0 && sz.safe_rect.h > 0);
+        zvp_aspect_safe_zone_t sz_shop;
+        zvp_aspect_compute_safe_zone(&fr_port, ZVP_ASPECT_GUIDE_TIKTOK_SHOP, &sz_shop);
+        assert(sz_shop.valid && sz_shop.danger_bottom.h > sz.danger_bottom.h);
+        /* Rotated 90deg landscape frame (matches Sony rotation=90 hold) */
+        zvp_aspect_rect_t fr_land = { 0, 34, 640, 360 };
+        zvp_aspect_compute_safe_zone(&fr_land, ZVP_ASPECT_GUIDE_TIKTOK, &sz);
+        assert(sz.valid && sz.danger_top.w > 0 && sz.danger_bottom.w > 0 && sz.danger_right.h > 0);
+        assert(sz.safe_rect.w > 0 && sz.safe_rect.h > 0);
+    }
+#endif
+
+    /* Scene Profiles store tests (Feature #4) */
+    {
+        zvp_profiles_store_t st, st2;
+        zvp_profiles_init_defaults(&st);
+        assert(st.magic == ZVP_PROFILES_MAGIC && st.version == ZVP_PROFILES_VERSION);
+        assert(st.active_slot == ZVP_PROFILE_AUTO_NONE && st.auto_restore_slot == ZVP_PROFILE_AUTO_NONE);
+        assert(st.slots[0].valid && st.slots[1].valid && st.slots[2].valid && st.slots[3].valid);
+        st.auto_restore_slot = 0u;
+        st.active_slot = 2u;
+        uint8_t buf[sizeof(zvp_profiles_store_t)];
+        size_t n = zvp_profiles_save_buf(&st, buf, sizeof(buf));
+        assert(n == sizeof(buf));
+        assert(zvp_profiles_load_buf(&st2, buf, n) == 0);
+        assert(st2.auto_restore_slot == 0u && st2.active_slot == 2u);
+        buf[0] ^= 0xFFu;
+        assert(zvp_profiles_load_buf(&st2, buf, n) < 0);
+        st2.auto_restore_slot = 99u;
+        st2.slots[0].aspect_guide = 99u;
+        assert(zvp_profiles_sanitize(&st2));
+        assert(st2.auto_restore_slot == ZVP_PROFILE_AUTO_NONE && st2.slots[0].aspect_guide == 1u);
+    }
+
     printf("[通过] zvp 全部核心逻辑单元测试通过！\n");
     return 0;
 }

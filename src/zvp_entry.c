@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #if defined(__linux__)
 #include <sys/syscall.h>
@@ -858,6 +859,8 @@ void zvp_runtime_save_prefs(void)
 #if ZVP_ENABLE_AWB_PATCH
     cfg.temp_reserved[0]     = g_rt.awb_opt_enabled ? 1u : 0u;
 #endif
+    cfg.temp_reserved[1]     = (g_rt.ui_theme_id < ZVP_UI_THEME_COUNT) ? g_rt.ui_theme_id : 0u;
+    cfg.temp_reserved[2]     = g_rt.rec_tally_enabled ? 0u : 1u; /* opt-out so default is ON */
 
     int fd = open(ZVP_PREFS_PATH, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (fd >= 0) {
@@ -1266,8 +1269,14 @@ int zvp_runtime_full_reset_cb(void *user_data)
 
     int first_err = 0;
     zvp_ui_reset_state(&rt->ui);
-    /* 温度浮窗属于系统页设置，不在任何模块 reset_factory 内，这里统一归零 */
+    /* 温度浮窗 / REC红框 / 主题 / 预设属于系统页设置，这里统一归零 */
     rt->temp_display_enabled = false;
+    rt->rec_tally_enabled = true;
+    rt->rec_tally_active = false;
+    rt->ui_theme_id = 0u;
+    zvp_ui_theme_set(0u);
+    zvp_profiles_init_defaults(&rt->profiles);
+    (void)unlink(ZVP_PROFILES_PATH);
 #if ZVP_FEAT_HIRES
     {
         int movie_rc = zvp_bridge_restore_movie_rec_snapshot();
@@ -1301,6 +1310,287 @@ int zvp_runtime_full_reset_cb(void *user_data)
     }
     zvp_logf("全量安全复位完成: 已清除全部内核/内存修改、配置与持久化文件");
     return 0;
+}
+
+static void load_profiles_store(void)
+{
+    zvp_profiles_init_defaults(&g_rt.profiles);
+    int fd = open(ZVP_PROFILES_PATH, O_RDONLY);
+    if (fd < 0) {
+        return;
+    }
+    uint8_t buf[sizeof(zvp_profiles_store_t)];
+    ssize_t n = read(fd, buf, sizeof(buf));
+    close(fd);
+    if (n == (ssize_t)sizeof(buf)) {
+        (void)zvp_profiles_load_buf(&g_rt.profiles, buf, (size_t)n);
+    }
+}
+
+static int save_profiles_store(void)
+{
+    if (zvp_runtime_is_power_quiescing()) {
+        return -EAGAIN;
+    }
+    (void)mkdir("/setting/zvp", 0755);
+    uint8_t buf[sizeof(zvp_profiles_store_t)];
+    size_t len = zvp_profiles_save_buf(&g_rt.profiles, buf, sizeof(buf));
+    if (len == 0u) {
+        return -EINVAL;
+    }
+    int fd = open(ZVP_PROFILES_PATH ".tmp", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) {
+        return -errno;
+    }
+    ssize_t wn = write(fd, buf, len);
+    (void)fsync(fd);
+    close(fd);
+    if (wn != (ssize_t)len) {
+        (void)unlink(ZVP_PROFILES_PATH ".tmp");
+        return -EIO;
+    }
+    if (rename(ZVP_PROFILES_PATH ".tmp", ZVP_PROFILES_PATH) != 0) {
+        (void)unlink(ZVP_PROFILES_PATH ".tmp");
+        return -errno;
+    }
+    return 0;
+}
+
+int zvp_runtime_apply_profile(uint8_t slot_idx, const char *src)
+{
+    if (slot_idx >= ZVP_PROFILE_SLOT_COUNT) {
+        return -EINVAL;
+    }
+    const zvp_scene_profile_t *p = &g_rt.profiles.slots[slot_idx];
+    if (!p->valid) {
+        return -ENOENT;
+    }
+    zvp_logf("[profile] apply slot=%u (%s) src=%s",
+             (unsigned)slot_idx, p->name, src ? src : "?");
+
+#if ZVP_FEAT_LUT
+    if (p->lut_sel < g_rt.lut.num_slots) {
+        zvp_ui_lut_trigger_preview_slot(&g_rt, p->lut_sel, true, "profile");
+    }
+#endif
+#if ZVP_FEAT_ASPECT
+    if (p->aspect_preset < ZVP_ASPECT_PRESET_COUNT) {
+        zvp_aspect_select_preset(&g_rt.aspect, p->aspect_preset);
+    }
+    if (p->aspect_style < ZVP_ASPECT_STYLE_COUNT) {
+        g_rt.aspect.style = (zvp_aspect_style_t)p->aspect_style;
+    }
+    if (p->aspect_guide < ZVP_ASPECT_GUIDE_COUNT) {
+        g_rt.aspect.guide = (zvp_aspect_guide_t)p->aspect_guide;
+    }
+    zvp_aspect_set_enabled(&g_rt.aspect, p->aspect_enabled != 0u);
+    zvp_aspect_recompute(&g_rt.aspect, zvp_input_is_ui_rotated_180(&g_rt.input));
+#endif
+#if ZVP_FEAT_REC_LOCK
+    if (p->rec_lock_mode < ZVP_REC_LOCK_MODE_COUNT) {
+        zvp_rec_lock_set_mode(&g_rt.rec_lock, (zvp_rec_lock_mode_t)p->rec_lock_mode, zvp_monotonic_ms());
+    }
+#endif
+#if ZVP_FEAT_HIRES
+    {
+        zvp_hires_mode_t hm = (p->hires_mode < (uint8_t)ZVP_HIRES_MODE_COUNT)
+                                  ? (zvp_hires_mode_t)p->hires_mode
+                                  : ZVP_HIRES_MODE_OFF;
+        zvp_opengate_mode_t om = zvp_opengate_sanitize_mode(p->opengate_mode);
+        if (hm == ZVP_HIRES_MODE_OFF) {
+            (void)zvp_hires_set_mode(&g_rt.hires, ZVP_HIRES_MODE_OFF);
+            if (g_rt.opengate.mode != ZVP_OPENGATE_MODE_OFF) {
+                (void)zvp_opengate_set_mode(&g_rt.opengate, ZVP_OPENGATE_MODE_OFF);
+            }
+        } else if (om != ZVP_OPENGATE_MODE_OFF) {
+            if (zvp_hires_set_mode(&g_rt.hires, hm) == 0) {
+                (void)zvp_opengate_set_mode(&g_rt.opengate, om);
+            }
+        } else {
+            if (g_rt.opengate.mode != ZVP_OPENGATE_MODE_OFF) {
+                (void)zvp_opengate_set_mode(&g_rt.opengate, ZVP_OPENGATE_MODE_OFF);
+            }
+            (void)zvp_hires_set_mode(&g_rt.hires, hm);
+        }
+        zvp_movie_spec_t want = zvp_hires_required_movie_spec((uint8_t)g_rt.hires.mode,
+                                                              (uint8_t)g_rt.opengate.mode);
+        g_rt.movie_sync_rc = zvp_bridge_sync_movie_rec_preset(want);
+    }
+#endif
+#if ZVP_FEAT_ZOOM_LEVER
+    if (p->zoom_w_func < (uint8_t)ZVP_ZOOM_FUNC_COUNT &&
+        p->zoom_t_func < (uint8_t)ZVP_ZOOM_FUNC_COUNT) {
+        g_rt.input.zoom_w_func = (zvp_zoom_func_t)p->zoom_w_func;
+        g_rt.input.zoom_t_func = (zvp_zoom_func_t)p->zoom_t_func;
+        (void)zvp_runtime_sync_zoom_backup();
+    }
+#endif
+    g_rt.rec_tally_enabled = (p->rec_tally_enabled != 0u);
+    g_rt.profiles.active_slot = slot_idx;
+    zvp_runtime_save_prefs();
+    (void)save_profiles_store();
+    if (g_rt.ui.built) {
+        zvp_ui_refresh(&g_rt.ui);
+    }
+    zvp_ui_sync_overlay(&g_rt.ui);
+    return 0;
+}
+
+int zvp_runtime_capture_profile(uint8_t slot_idx, const char *src)
+{
+    if (slot_idx >= ZVP_PROFILE_SLOT_COUNT) {
+        return -EINVAL;
+    }
+    zvp_scene_profile_t *p = &g_rt.profiles.slots[slot_idx];
+    p->valid = 1u;
+#if ZVP_FEAT_LUT
+    p->lut_sel = g_rt.lut.active_sel;
+#endif
+#if ZVP_FEAT_ASPECT
+    p->aspect_enabled = g_rt.aspect.enabled ? 1u : 0u;
+    p->aspect_preset  = g_rt.aspect.preset_idx;
+    p->aspect_style   = (uint8_t)g_rt.aspect.style;
+    p->aspect_guide   = (uint8_t)g_rt.aspect.guide;
+#endif
+#if ZVP_FEAT_REC_LOCK
+    p->rec_lock_mode = (uint8_t)g_rt.rec_lock.mode;
+#endif
+#if ZVP_FEAT_HIRES
+    p->hires_mode    = (uint8_t)g_rt.hires.mode;
+    p->opengate_mode = (uint8_t)g_rt.opengate.mode;
+#endif
+#if ZVP_FEAT_ZOOM_LEVER
+    p->zoom_w_func = (uint8_t)g_rt.input.zoom_w_func;
+    p->zoom_t_func = (uint8_t)g_rt.input.zoom_t_func;
+#endif
+    p->rec_tally_enabled = g_rt.rec_tally_enabled ? 1u : 0u;
+    g_rt.profiles.active_slot = slot_idx;
+    int rc = save_profiles_store();
+    zvp_logf("[profile] capture slot=%u (%s) rc=%d src=%s",
+             (unsigned)slot_idx, p->name, rc, src ? src : "?");
+    if (g_rt.ui.built) {
+        zvp_ui_refresh(&g_rt.ui);
+    }
+    return rc;
+}
+
+int zvp_runtime_set_auto_restore_profile(uint8_t slot_idx)
+{
+    if (slot_idx >= ZVP_PROFILE_SLOT_COUNT && slot_idx != ZVP_PROFILE_AUTO_NONE) {
+        return -EINVAL;
+    }
+    g_rt.profiles.auto_restore_slot = slot_idx;
+    int rc = save_profiles_store();
+    zvp_logf("[profile] auto_restore_slot=%u rc=%d", (unsigned)slot_idx, rc);
+    if (g_rt.ui.built) {
+        zvp_ui_refresh(&g_rt.ui);
+    }
+    return rc;
+}
+
+bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg)
+{
+    if (cmd == ZVP_RCMD_NONE) {
+        return false;
+    }
+    uint32_t expected = 0u;
+    if (!__atomic_compare_exchange_n(&g_rt.remote_cmd_pending, &expected, 1u,
+                                     false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) {
+        return false;
+    }
+    __atomic_store_n(&g_rt.remote_cmd_type, (uint32_t)cmd, __ATOMIC_RELEASE);
+    __atomic_store_n(&g_rt.remote_cmd_arg, arg, __ATOMIC_RELEASE);
+    return true;
+}
+
+static void remote_cmd_tick(uint64_t now)
+{
+    if (__atomic_load_n(&g_rt.remote_cmd_pending, __ATOMIC_ACQUIRE) != 0u) {
+        uint32_t cmd = __atomic_load_n(&g_rt.remote_cmd_type, __ATOMIC_ACQUIRE);
+        int32_t  arg = __atomic_load_n(&g_rt.remote_cmd_arg, __ATOMIC_ACQUIRE);
+        __atomic_store_n(&g_rt.remote_cmd_pending, 0u, __ATOMIC_RELEASE);
+        zvp_logf("[remote] exec cmd=%u arg=%d", (unsigned)cmd, (int)arg);
+        switch ((zvp_remote_cmd_t)cmd) {
+        case ZVP_RCMD_SHUTTER:
+            if (g_rt.remote_seq_kind == 0u) {
+                g_rt.remote_seq_kind = 1u;
+                g_rt.remote_seq_step = 0u;
+                g_rt.remote_seq_next_ms = now;
+            }
+            break;
+        case ZVP_RCMD_REC_TOGGLE:
+            if (g_rt.remote_seq_kind == 0u) {
+                g_rt.remote_seq_kind = 2u;
+                g_rt.remote_seq_step = 0u;
+                g_rt.remote_seq_next_ms = now;
+            }
+            break;
+        case ZVP_RCMD_SET_LUT:
+#if ZVP_FEAT_LUT
+            if (arg >= 0 && (uint32_t)arg < g_rt.lut.num_slots) {
+                zvp_ui_lut_trigger_preview_slot(&g_rt, (uint32_t)arg, true, "web_remote");
+            }
+#endif
+            break;
+        case ZVP_RCMD_APPLY_PROFILE:
+            if (arg >= 0 && (uint32_t)arg < ZVP_PROFILE_SLOT_COUNT) {
+                (void)zvp_runtime_apply_profile((uint8_t)arg, "web_remote");
+            }
+            break;
+        case ZVP_RCMD_SET_TALLY:
+            g_rt.rec_tally_enabled = (arg != 0);
+            zvp_runtime_save_prefs();
+            if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+            zvp_ui_sync_overlay(&g_rt.ui);
+            break;
+        case ZVP_RCMD_SET_THEME:
+            if (arg >= 0 && (uint32_t)arg < ZVP_UI_THEME_COUNT) {
+                g_rt.ui_theme_id = (uint8_t)arg;
+                zvp_ui_theme_set(g_rt.ui_theme_id);
+                zvp_ui_theme_apply_live(&g_rt.ui);
+                zvp_runtime_save_prefs();
+            }
+            break;
+        default:
+            break;
+        }
+    }
+
+    if (g_rt.remote_seq_kind != 0u && now >= g_rt.remote_seq_next_ms) {
+        if (g_rt.remote_seq_kind == 1u) {
+            /* Non-blocking S1 -> S2 -> Release shutter sequence */
+            if (g_rt.remote_seq_step == 0u) {
+                zvp_runtime_set_virtual_shutter(true, false);
+                (void)zvp_runtime_inject_input_event(0x15010022u);
+                g_rt.remote_seq_step = 1u;
+                g_rt.remote_seq_next_ms = now + 180u;
+            } else if (g_rt.remote_seq_step == 1u) {
+                zvp_runtime_set_virtual_shutter(true, true);
+                (void)zvp_runtime_inject_input_event(0x15010032u);
+                g_rt.remote_seq_step = 2u;
+                g_rt.remote_seq_next_ms = now + 120u;
+            } else {
+                (void)zvp_runtime_inject_input_event(0x15010031u);
+                (void)zvp_runtime_inject_input_event(0x15010021u);
+                zvp_runtime_set_virtual_shutter(false, false);
+                g_rt.remote_seq_kind = 0u;
+                g_rt.remote_seq_step = 0u;
+            }
+        } else if (g_rt.remote_seq_kind == 2u) {
+            /* Non-blocking MOVIE toggle pulse */
+            if (g_rt.remote_seq_step == 0u) {
+                (void)zvp_runtime_inject_input_event(0x150104C2u);
+                g_rt.remote_seq_step = 1u;
+                g_rt.remote_seq_next_ms = now + 100u;
+            } else {
+                (void)zvp_runtime_inject_input_event(0x150104C1u);
+                g_rt.remote_seq_kind = 0u;
+                g_rt.remote_seq_step = 0u;
+            }
+        } else {
+            g_rt.remote_seq_kind = 0u;
+        }
+    }
 }
 
 #if ZVP_FEAT_HIRES
@@ -1588,6 +1878,13 @@ static void load_prefs_and_apply(void)
     g_rt.awb_opt_enabled = (cfg.version >= ZVP_PREFS_VERSION_V18) &&
                            (cfg.temp_reserved[0] != 0u);
 #endif
+    g_rt.ui_theme_id = (cfg.version >= ZVP_PREFS_VERSION_V18 &&
+                        cfg.temp_reserved[1] < ZVP_UI_THEME_COUNT)
+                           ? cfg.temp_reserved[1]
+                           : 0u;
+    zvp_ui_theme_set(g_rt.ui_theme_id);
+    g_rt.rec_tally_enabled = (cfg.version < ZVP_PREFS_VERSION_V18) ||
+                             ((cfg.temp_reserved[2] & 1u) == 0u);
 #if ZVP_FEAT_SOUND
     if ((g_rt.shutter_sound_enabled || g_rt.mini_widget_enabled) && !g_rt.sound.prepared) {
         (void)zvp_sound_prepare_current(&g_rt.sound);
@@ -1907,6 +2204,9 @@ static void ensure_boot_evaluated_ui_thread(uint64_t now)
 #if ZVP_ENABLE_AWB_PATCH
     g_rt.awb_opt_enabled = false;
 #endif
+    g_rt.rec_tally_enabled = true;
+    g_rt.ui_theme_id = 0u;
+    load_profiles_store();
     load_prefs_and_apply();
 #if ZVP_ENABLE_RAW14_PATCH
     /* 模块 init 早于 prefs 载入，故补丁在配置就绪后才真正写入 RAM；关闭态保持纯原厂零写入 */
@@ -2483,7 +2783,31 @@ static void runtime_on_animate_at(uint64_t now)
     }
     if (g_rt.guard_cleared) {
         zvp_temp_monitor_launch();
+        if (!g_rt.profiles_boot_applied && now >= 6000u) {
+            g_rt.profiles_boot_applied = true;
+            if (g_rt.profiles.auto_restore_slot < ZVP_PROFILE_SLOT_COUNT) {
+                (void)zvp_runtime_apply_profile(g_rt.profiles.auto_restore_slot, "boot_auto");
+            }
+        }
     }
+    remote_cmd_tick(now);
+#if !defined(ZVP_HOST_TEST)
+    if (g_rt.rec_tally_enabled && g_rt.guard_cleared &&
+        (g_rt.last_tally_poll_ms == 0u || now < g_rt.last_tally_poll_ms ||
+         (now - g_rt.last_tally_poll_ms) >= 150u)) {
+        g_rt.last_tally_poll_ms = now;
+        zvp_shoot_state_t tss;
+        zvp_bridge_read_shoot_state(&tss);
+        bool now_rec = (tss.valid && tss.recording && !tss.playback);
+        if (now_rec != g_rt.rec_tally_active) {
+            g_rt.rec_tally_active = now_rec;
+            zvp_ui_sync_overlay(&g_rt.ui);
+        }
+    } else if (!g_rt.rec_tally_enabled && g_rt.rec_tally_active) {
+        g_rt.rec_tally_active = false;
+        zvp_ui_sync_overlay(&g_rt.ui);
+    }
+#endif
     /* 温度读数变化时（UI 线程内）触发一次浮窗同步 */
     {
         static int s_last_tbox = -9999, s_last_tbatt = -9999;
@@ -2827,8 +3151,11 @@ static void runtime_on_animate_at(uint64_t now)
 #else
     bool lut_badge_overlay_active = false;
 #endif
+    bool tally_overlay_active = !g_rt.input.menu_visible && !g_rt.input.lut_drawer_open &&
+                                !g_rt.input.playback_active &&
+                                g_rt.rec_tally_enabled && g_rt.rec_tally_active;
     bool status_overlay_active = temp_overlay_active || awbl_overlay_active ||
-                                 lut_badge_overlay_active;
+                                 lut_badge_overlay_active || tally_overlay_active;
     bool any_display_active = overlay_active || status_overlay_active || pose_overlay_active;
 #if ZVP_FEAT_ASPECT
     bool aspect_active = zvp_aspect_should_display(&g_rt.aspect, g_rt.input.menu_visible);
@@ -2885,6 +3212,10 @@ static bool runtime_needs_fast_tick(const zvp_runtime_t *rt, uint64_t now)
         return false;
     }
     if (!rt->guard_cleared) {
+        return true;
+    }
+    if (__atomic_load_n(&rt->remote_cmd_pending, __ATOMIC_RELAXED) != 0u ||
+        rt->remote_seq_kind != 0u) {
         return true;
     }
     size_t mod_cnt = 0u;

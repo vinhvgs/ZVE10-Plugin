@@ -66,6 +66,7 @@ static void update_tab_visuals(zvp_ui_t *ui)
                                              act ? ZVP_COLOR_WHITE : ZVP_COLOR_TEXT_SUB);
         }
         if (ui->tab_inds[i]) {
+            zvp_ui_set_bg_color_if_changed(ui->tab_inds[i], zvp_ui_accent_color());
             zvp_ui_set_hidden_if_changed(ui->tab_inds[i], !act);
         }
     }
@@ -173,6 +174,13 @@ void zvp_ui_build(zvp_ui_t *ui)
     s_submode = false;
     ui->workbench_mode = false;
 
+    {
+        zvp_runtime_t *rt_init = zvp_runtime_get();
+        if (rt_init) {
+            zvp_ui_theme_set(rt_init->ui_theme_id);
+        }
+    }
+
     ensure_overlay_root(ui);
 
     ui->input_group = lv_group_create();
@@ -245,7 +253,7 @@ void zvp_ui_build(zvp_ui_t *ui)
         lv_obj_t *ind = lv_obj_create(tb);
         lv_obj_set_pos(ind, 14, 45);
         lv_obj_set_size(ind, tab_w - 28, 3);
-        lv_obj_set_style_bg_color(ind, ZVP_COLOR_FOCUS_AMBER, 0);
+        lv_obj_set_style_bg_color(ind, zvp_ui_accent_color(), 0);
         lv_obj_set_style_bg_opa(ind, LV_OPA_COVER, 0);
         lv_obj_set_style_border_width(ind, 0, 0);
         lv_obj_set_style_radius(ind, 0, 0);
@@ -579,6 +587,8 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 #else
     bool show_awbl = false;
 #endif
+    bool show_tally = (!show_menu && !show_drawer && !pb_open &&
+                       rt->rec_tally_enabled && rt->rec_tally_active);
     bool show_status = show_temp || show_awbl;
 
 #if ZVP_FEAT_ASPECT
@@ -603,7 +613,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
 
     bool need_overlay = show_menu || show_drawer || show_mini || show_pal || show_pal_picker ||
                         show_aspect || show_toast || show_pb_focus || show_fb_hud || show_fbrk_hud ||
-                        show_dexp_hud || show_dexp_ghost || show_pose || show_status ||
+                        show_dexp_hud || show_dexp_ghost || show_pose || show_status || show_tally ||
                         show_lut_badge;
     static bool s_was_overlay = false;
 
@@ -615,7 +625,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
             if (rt->lvgl.initialized && !ui->built) {
                 if (show_menu || show_drawer || show_mini || show_pal ||
                     show_aspect || show_toast || show_fb_hud || show_fbrk_hud ||
-                    show_dexp_hud || show_dexp_ghost || show_pose || show_status ||
+                    show_dexp_hud || show_dexp_ghost || show_pose || show_status || show_tally ||
                     show_lut_badge) {
                     zvp_ui_build(ui);
 #if ZVP_FEAT_PB_FOCUS
@@ -644,6 +654,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
+                zvp_ui_overlay_tally_sync(ui, show_tally);
 #if ZVP_FEAT_LUT
                 zvp_ui_overlay_lut_badge_sync(ui, show_lut_badge, rt);
 #endif
@@ -660,6 +671,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
                 zvp_ui_overlay_pb_focus_sync(ui, show_pb_focus, pb_x, pb_y, pb_w, pb_h);
 #endif
                 zvp_ui_overlay_status_sync(ui, show_status, rt);
+                zvp_ui_overlay_tally_sync(ui, show_tally);
 #if ZVP_FEAT_LUT
                 zvp_ui_overlay_lut_badge_sync(ui, show_lut_badge, rt);
 #endif
@@ -754,6 +766,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
             zvp_ui_overlay_pb_focus_sync(ui, false, 0, 0, 0, 0);
 #endif
             zvp_ui_overlay_status_sync(ui, false, rt);
+            zvp_ui_overlay_tally_sync(ui, false);
 #if ZVP_FEAT_LUT
             zvp_ui_overlay_lut_badge_sync(ui, false, rt);
 #endif
@@ -767,6 +780,7 @@ void zvp_ui_sync_overlay(zvp_ui_t *ui)
             zvp_ui_overlay_pb_focus_sync(ui, false, 0, 0, 0, 0);
 #endif
             zvp_ui_overlay_status_sync(ui, false, rt);
+            zvp_ui_overlay_tally_sync(ui, false);
 #if ZVP_FEAT_LUT
             zvp_ui_overlay_lut_badge_sync(ui, false, rt);
 #endif

@@ -1,17 +1,102 @@
 #include "zvp_ui_internal.h"
 
 /* ============================================================================
- * 基础聚焦环与 B1 / M1 统一样式辅助
+ * 4 套 RGBA4444 安全主题色板（严格 0x11 步进）与基础聚焦环
  * ========================================================================== */
+
+typedef struct {
+    uint32_t accent;
+    uint32_t card_act;
+    uint32_t tone_bg;
+} zvp_theme_palette_t;
+
+static const zvp_theme_palette_t k_ui_themes[ZVP_UI_THEME_COUNT] = {
+    { 0xFFAA00u, 0x222211u, 0x443300u }, /* 0: Amber */
+    { 0x00DDDDu, 0x002222u, 0x003344u }, /* 1: Cyan */
+    { 0x44DD88u, 0x112211u, 0x113322u }, /* 2: Emerald */
+    { 0xFF5588u, 0x221111u, 0x441122u }, /* 3: Crimson */
+};
+
+static uint8_t s_ui_theme_id = 0u;
+
+void zvp_ui_theme_set(uint8_t theme_id)
+{
+    s_ui_theme_id = (theme_id < ZVP_UI_THEME_COUNT) ? theme_id : 0u;
+}
+
+uint8_t zvp_ui_theme_get(void)
+{
+    return s_ui_theme_id;
+}
+
+const char *zvp_ui_theme_name(uint8_t theme_id)
+{
+    switch (theme_id) {
+    case 1u:  return ZVP_TR("青蓝", "Cyan", "Xanh lơ", "シアン", "ฟ้า", "Sian", "青藍");
+    case 2u:  return ZVP_TR("翠绿", "Emerald", "Xanh lá", "エメラルド", "เขียว", "Zamrud", "翠綠");
+    case 3u:  return ZVP_TR("绯红", "Crimson", "Đỏ hồng", "クリムゾン", "แดง", "Merah", "緋紅");
+    case 0u:
+    default:  return ZVP_TR("琥珀", "Amber", "Vàng cam", "アンバー", "อำพัน", "Kuning", "琥珀");
+    }
+}
+
+lv_color_t zvp_ui_accent_color(void)
+{
+    return lv_color_hex(k_ui_themes[s_ui_theme_id].accent);
+}
+
+lv_color_t zvp_ui_card_act_color(void)
+{
+    return lv_color_hex(k_ui_themes[s_ui_theme_id].card_act);
+}
+
+lv_color_t zvp_ui_tone_accent_bg(void)
+{
+    return lv_color_hex(k_ui_themes[s_ui_theme_id].tone_bg);
+}
+
+static void theme_recolor_focus_walk(lv_obj_t *obj, lv_color_t accent)
+{
+    if (!obj) {
+        return;
+    }
+    if (lv_obj_get_style_border_width(obj, LV_STATE_FOCUSED) == 3) {
+        lv_obj_set_style_border_color(obj, accent, LV_STATE_FOCUSED);
+    }
+    uint32_t cnt = lv_obj_get_child_count(obj);
+    for (uint32_t i = 0u; i < cnt; ++i) {
+        theme_recolor_focus_walk(lv_obj_get_child(obj, (int32_t)i), accent);
+    }
+}
+
+void zvp_ui_theme_apply_live(zvp_ui_t *ui)
+{
+    if (!ui || !ui->built) {
+        return;
+    }
+    lv_color_t accent = zvp_ui_accent_color();
+    for (int i = 0; i < (int)ZVP_PAGE_COUNT; ++i) {
+        if (ui->tab_inds[i]) {
+            zvp_ui_set_bg_color_if_changed(ui->tab_inds[i], accent);
+        }
+    }
+    if (ui->m1_shell) {
+        theme_recolor_focus_walk(ui->m1_shell, accent);
+    }
+    zvp_ui_refresh(ui);
+    if (ui->m1_shell) {
+        lv_obj_invalidate(ui->m1_shell);
+    }
+}
 
 void zvp_ui_apply_focus_ring(lv_obj_t *obj)
 {
     if (!obj) {
         return;
     }
-    /* 3px 琥珀焦框 + 1px 纯黑外描边（0 阴影，强光与暗景均可辨识） */
+    /* 3px 主题焦框 + 1px 纯黑外描边（0 阴影，强光与暗景均可辨识） */
     lv_obj_set_style_border_width(obj, 3, LV_STATE_FOCUSED);
-    lv_obj_set_style_border_color(obj, ZVP_COLOR_FOCUS_AMBER, LV_STATE_FOCUSED);
+    lv_obj_set_style_border_color(obj, zvp_ui_accent_color(), LV_STATE_FOCUSED);
     lv_obj_set_style_border_opa(obj, LV_OPA_COVER, LV_STATE_FOCUSED);
     lv_obj_set_style_outline_width(obj, 1, LV_STATE_FOCUSED);
     lv_obj_set_style_outline_pad(obj, 0, LV_STATE_FOCUSED);
@@ -64,11 +149,11 @@ void zvp_ui_style_mono_panel(lv_obj_t *obj, lv_opa_t bg_opa)
 
 void zvp_ui_style_m1_card(lv_obj_t *card, bool active)
 {
-    lv_obj_set_style_bg_color(card, active ? ZVP_COLOR_M1_CARD_ACT : ZVP_COLOR_M1_CARD, 0);
+    lv_obj_set_style_bg_color(card, active ? zvp_ui_card_act_color() : ZVP_COLOR_M1_CARD, 0);
     lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
     lv_obj_set_style_bg_color(card, ZVP_COLOR_M1_BTN_BG, LV_STATE_PRESSED);
     lv_obj_set_style_border_width(card, 1, 0);
-    lv_obj_set_style_border_color(card, active ? ZVP_COLOR_FOCUS_AMBER : ZVP_COLOR_M1_BORDER, 0);
+    lv_obj_set_style_border_color(card, active ? zvp_ui_accent_color() : ZVP_COLOR_M1_BORDER, 0);
     lv_obj_set_style_border_opa(card, LV_OPA_COVER, 0);
     lv_obj_set_style_radius(card, 6, 0);
     lv_obj_set_style_pad_all(card, 0, 0);
@@ -82,8 +167,8 @@ void zvp_ui_set_m1_card_active(lv_obj_t *card, bool active)
     if (!card) {
         return;
     }
-    zvp_ui_set_bg_color_if_changed(card, active ? ZVP_COLOR_M1_CARD_ACT : ZVP_COLOR_M1_CARD);
-    zvp_ui_set_border_color_if_changed(card, active ? ZVP_COLOR_FOCUS_AMBER : ZVP_COLOR_M1_BORDER);
+    zvp_ui_set_bg_color_if_changed(card, active ? zvp_ui_card_act_color() : ZVP_COLOR_M1_CARD);
+    zvp_ui_set_border_color_if_changed(card, active ? zvp_ui_accent_color() : ZVP_COLOR_M1_BORDER);
 }
 
 void zvp_ui_style_m1_row(lv_obj_t *row)
@@ -116,9 +201,9 @@ static void resolve_tone_colors(zvp_ui_tone_t tone,
 {
     switch (tone) {
         case ZVP_UI_TONE_AMBER:
-            *out_bg = ZVP_COLOR_TONE_AMBER_BG;
-            *out_bd = ZVP_COLOR_FOCUS_AMBER;
-            *out_fg = ZVP_COLOR_FOCUS_AMBER;
+            *out_bg = zvp_ui_tone_accent_bg();
+            *out_bd = zvp_ui_accent_color();
+            *out_fg = zvp_ui_accent_color();
             break;
         case ZVP_UI_TONE_GREEN:
             *out_bg = ZVP_COLOR_TONE_GREEN_BG;

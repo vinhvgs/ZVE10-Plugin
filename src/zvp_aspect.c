@@ -146,10 +146,12 @@ uint8_t zvp_aspect_style_opa(zvp_aspect_style_t style)
 const char *zvp_aspect_guide_name(zvp_aspect_guide_t guide)
 {
     switch (guide) {
-    case ZVP_ASPECT_GUIDE_NONE:   return ZVP_TR("无框线", "No Frame", "Ẩn viền", "枠線なし", "ไม่มีเส้น", "Tanpa Bingkai", "無框線");
-    case ZVP_ASPECT_GUIDE_BORDER: return ZVP_TR("构图框线", "Frame", "Viền", "構図枠", "กรอบ", "Bingkai", "構圖框線");
-    case ZVP_ASPECT_GUIDE_THIRDS: return ZVP_TR("框+三分线", "Rule of 3rds", "Lưới 1/3", "枠+三分割", "กฎสามส่วน", "Sepertiga", "框+三分線");
-    default:                      return ZVP_TR("构图框线", "Frame", "Viền", "構図枠", "กรอบ", "Bingkai", "構圖框線");
+    case ZVP_ASPECT_GUIDE_NONE:        return ZVP_TR("无框线", "No Frame", "Ẩn viền", "枠線なし", "ไม่มีเส้น", "Tanpa Bingkai", "無框線");
+    case ZVP_ASPECT_GUIDE_BORDER:      return ZVP_TR("构图框线", "Frame", "Viền", "構図枠", "กรอบ", "Bingkai", "構圖框線");
+    case ZVP_ASPECT_GUIDE_THIRDS:      return ZVP_TR("框+三分线", "Rule of 3rds", "Lưới 1/3", "枠+三分割", "กฎสามส่วน", "Sepertiga", "框+三分線");
+    case ZVP_ASPECT_GUIDE_TIKTOK:      return ZVP_TR("TikTok安全区", "TikTok Safe", "TikTok", "TikTok枠", "TikTok", "TikTok", "TikTok安全區");
+    case ZVP_ASPECT_GUIDE_TIKTOK_SHOP: return ZVP_TR("带货安全区", "Shop Safe", "TT Shop", "Shop枠", "TT Shop", "TT Shop", "帶貨安全區");
+    default:                           return ZVP_TR("构图框线", "Frame", "Viền", "構図枠", "กรอบ", "Bingkai", "構圖框線");
     }
 }
 
@@ -329,6 +331,60 @@ void zvp_aspect_compute_layout(const zvp_aspect_rect_t *view_rect,
     set_rect(&out_layout->bar_left,   vx, vy + bar_t, bar_l, fh);
     set_rect(&out_layout->bar_right,  vx + bar_l + fw, vy + bar_t, bar_r, fh);
     out_layout->valid = true;
+}
+
+void zvp_aspect_compute_safe_zone(const zvp_aspect_rect_t *frame_rect,
+                                  zvp_aspect_guide_t guide,
+                                  zvp_aspect_safe_zone_t *out_sz)
+{
+    if (!out_sz) {
+        return;
+    }
+    memset(out_sz, 0, sizeof(*out_sz));
+    if (!frame_rect || frame_rect->w < 40 || frame_rect->h < 40) {
+        return;
+    }
+    if (guide != ZVP_ASPECT_GUIDE_TIKTOK && guide != ZVP_ASPECT_GUIDE_TIKTOK_SHOP) {
+        return;
+    }
+
+    int32_t fx = frame_rect->x;
+    int32_t fy = frame_rect->y;
+    int32_t fw = frame_rect->w;
+    int32_t fh = frame_rect->h;
+    int32_t top_pct  = 12;
+    int32_t bot_pct  = (guide == ZVP_ASPECT_GUIDE_TIKTOK_SHOP) ? 33 : 22;
+    int32_t side_pct = 18;
+
+    if (fw < fh) {
+        /* Portrait crop box (e.g., 9:16 inside horizontal camera LCD) */
+        int32_t top_h   = (fh * top_pct) / 100;
+        int32_t bot_h   = (fh * bot_pct) / 100;
+        int32_t right_w = (fw * side_pct) / 100;
+        int32_t mid_h   = fh - top_h - bot_h;
+        if (mid_h < 2 || right_w >= fw - 2) {
+            return;
+        }
+        set_rect(&out_sz->danger_top,    fx, fy, fw, top_h);
+        set_rect(&out_sz->danger_bottom, fx, fy + fh - bot_h, fw, bot_h);
+        set_rect(&out_sz->danger_right,  fx + fw - right_w, fy + top_h, right_w, mid_h);
+        set_rect(&out_sz->safe_rect,     fx, fy + top_h, fw - right_w, mid_h);
+    } else {
+        /* Landscape view matching Sony rotation=90 vertical hold:
+         * left=phone top, right=phone caption/shop, bottom=phone action rail */
+        int32_t left_w  = (fw * top_pct) / 100;
+        int32_t right_w = (fw * bot_pct) / 100;
+        int32_t bot_h   = (fh * side_pct) / 100;
+        int32_t mid_w   = fw - left_w - right_w;
+        if (mid_w < 2 || bot_h >= fh - 2) {
+            return;
+        }
+        set_rect(&out_sz->danger_top,    fx, fy, left_w, fh);
+        set_rect(&out_sz->danger_bottom, fx + fw - right_w, fy, right_w, fh);
+        set_rect(&out_sz->danger_right,  fx + left_w, fy + fh - bot_h, mid_w, bot_h);
+        set_rect(&out_sz->safe_rect,     fx + left_w, fy, mid_w, fh - bot_h);
+    }
+    out_sz->valid = true;
 }
 
 void zvp_aspect_recompute(zvp_aspect_ctx_t *ctx, bool ui_rotated_180)

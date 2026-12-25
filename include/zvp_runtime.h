@@ -3,6 +3,7 @@
 
 #include "zvp_core.h"
 #include "zvp_abi.h"
+#include "zvp_profiles.h"
 #if ZVP_FEAT_SOUND
 #include "zvp_sound.h"
 #endif
@@ -371,6 +372,12 @@ void zvp_ui_prepare_mode_dial(zvp_ui_t *ui);
 #endif
 bool zvp_ui_handle_nav_key(zvp_ui_t *ui, uint32_t act_mask);
 void zvp_ui_reset_state(zvp_ui_t *ui);
+void zvp_ui_theme_set(uint8_t theme_id);
+void zvp_ui_theme_apply_live(zvp_ui_t *ui);
+#if ZVP_FEAT_LUT
+void zvp_ui_lut_trigger_preview_slot(zvp_runtime_t *rt, uint32_t sel,
+                                     bool flush_now, const char *src);
+#endif
 
 /* ============================================================================
  * 全局运行时入口容器 (zvp_entry.c)
@@ -428,6 +435,16 @@ typedef struct zvp_edge_diag_sample {
     uint8_t native_ui;
     uint8_t watch;
 } zvp_edge_diag_sample_t;
+
+typedef enum {
+    ZVP_RCMD_NONE = 0,
+    ZVP_RCMD_SHUTTER = 1,
+    ZVP_RCMD_REC_TOGGLE = 2,
+    ZVP_RCMD_SET_LUT = 3,
+    ZVP_RCMD_APPLY_PROFILE = 4,
+    ZVP_RCMD_SET_TALLY = 5,
+    ZVP_RCMD_SET_THEME = 6
+} zvp_remote_cmd_t;
 
 typedef struct zvp_runtime {
     bool boot_evaluated;
@@ -540,6 +557,22 @@ typedef struct zvp_runtime {
     bool temp_valid;
     int  temp_box_c10;   /* 机身温度 °C×10，-1 无效 */
     int  temp_batt_c10;  /* 电池温度 °C×10，-1 无效 */
+    /* REC Tally 全屏红框提示（默认开启，持久化于 temp_reserved[2] bit0 opt-out） */
+    bool     rec_tally_enabled;
+    bool     rec_tally_active;
+    uint64_t last_tally_poll_ms;
+    /* UI 主题色板 ID (0=Amber, 1=Cyan, 2=Emerald, 3=Crimson; 持久化于 temp_reserved[1]) */
+    uint8_t  ui_theme_id;
+    /* 1-Tap 场景配置预设 (持久化于 /setting/zvp/zvp_profiles.bin) */
+    zvp_profiles_store_t profiles;
+    bool                 profiles_boot_applied;
+    /* Wi-Fi Remote 线程安全单槽命令队列与非阻塞快门/录像脉冲状态机 */
+    volatile uint32_t remote_cmd_pending;
+    volatile uint32_t remote_cmd_type;
+    volatile int32_t  remote_cmd_arg;
+    uint8_t           remote_seq_kind;
+    uint8_t           remote_seq_step;
+    uint64_t          remote_seq_next_ms;
     bool native_menu_touch_enabled;
     bool pb_focus_enabled;   /* 回放对焦框总开关（默认开启，随 prefs 持久化） */
 #if ZVP_ENABLE_RAW14_PATCH
@@ -632,6 +665,10 @@ int  zvp_runtime_sync_palette(uint64_t now_ms, bool force);
 #endif
 int  zvp_runtime_inject_input_event(uint32_t ev_id);
 void zvp_runtime_set_virtual_shutter(bool s1_down, bool s2_down);
+int  zvp_runtime_apply_profile(uint8_t slot_idx, const char *src);
+int  zvp_runtime_capture_profile(uint8_t slot_idx, const char *src);
+int  zvp_runtime_set_auto_restore_profile(uint8_t slot_idx);
+bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg);
 #if !defined(ZVP_HOST_TEST)
 void *zvp_bridge_clone_param_int(int val);
 void  zvp_bridge_destroy_param(void *param);

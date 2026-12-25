@@ -132,6 +132,14 @@ void zvp_ui_ruler_update(zvp_ui_ruler_t *r,
 /* ============================================================================
  * M1 / B1 基础控件与状态样式辅助
  * ========================================================================== */
+void        zvp_ui_theme_set(uint8_t theme_id);
+uint8_t     zvp_ui_theme_get(void);
+const char *zvp_ui_theme_name(uint8_t theme_id);
+lv_color_t  zvp_ui_accent_color(void);
+lv_color_t  zvp_ui_card_act_color(void);
+lv_color_t  zvp_ui_tone_accent_bg(void);
+void        zvp_ui_theme_apply_live(zvp_ui_t *ui);
+
 void zvp_ui_apply_focus_ring(lv_obj_t *obj);
 void zvp_ui_style_frameless_item(lv_obj_t *obj);
 void zvp_ui_style_mono_btn(lv_obj_t *obj);
@@ -351,6 +359,7 @@ void zvp_ui_overlay_pb_focus_sync(zvp_ui_t *ui, bool show, int x, int y, int w, 
 void zvp_ui_overlay_status_build(zvp_ui_t *ui, lv_obj_t *scr);
 void zvp_ui_overlay_status_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt);
 void zvp_ui_overlay_status_sync(zvp_ui_t *ui, bool show, const zvp_runtime_t *rt);
+void zvp_ui_overlay_tally_sync(zvp_ui_t *ui, bool show);
 #if ZVP_FEAT_LUT
 void zvp_ui_overlay_lut_badge_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt);
 void zvp_ui_overlay_lut_badge_sync(zvp_ui_t *ui, bool show, const zvp_runtime_t *rt);

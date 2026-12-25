@@ -28,6 +28,8 @@ typedef struct zvp_aspect_ov_ctx {
     lv_obj_t *aspect_bars[4];
     lv_obj_t *aspect_frame_box;
     lv_obj_t *aspect_thirds[4];
+    lv_obj_t *safe_zones[3];
+    lv_obj_t *safe_box;
 } zvp_aspect_ov_ctx_t;
 
 static zvp_aspect_wb_ctx_t s_asp;
@@ -161,6 +163,19 @@ static void aspect_overlay_build_internal(lv_obj_t *scr)
         s_asp_ov.aspect_thirds[i] = make_aspect_overlay_rect(s_asp_ov.aspect_layer, ZVP_COLOR_WHITE, 119);
     }
 
+    for (int i = 0; i < 3; ++i) {
+        s_asp_ov.safe_zones[i] = make_aspect_overlay_rect(s_asp_ov.aspect_layer, ZVP_COLOR_DANGER_RED, 68);
+    }
+    s_asp_ov.safe_box = lv_obj_create(s_asp_ov.aspect_layer);
+    lv_obj_remove_style_all(s_asp_ov.safe_box);
+    lv_obj_set_style_bg_opa(s_asp_ov.safe_box, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_color(s_asp_ov.safe_box, ZVP_COLOR_EDIT_GREEN, 0);
+    lv_obj_set_style_border_width(s_asp_ov.safe_box, 1, 0);
+    lv_obj_set_style_border_opa(s_asp_ov.safe_box, 221, 0);
+    lv_obj_set_style_radius(s_asp_ov.safe_box, 0, 0);
+    lv_obj_clear_flag(s_asp_ov.safe_box, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_add_flag(s_asp_ov.safe_box, LV_OBJ_FLAG_HIDDEN);
+
     lv_obj_add_flag(s_asp_ov.aspect_layer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_background(s_asp_ov.aspect_layer);
 }
@@ -234,6 +249,19 @@ void zvp_ui_aspect_sync_overlay(zvp_ui_t *ui, const zvp_runtime_t *rt)
     apply_overlay_line(s_asp_ov.aspect_thirds[1], (int16_t)(fx + (fw * 2) / 3), fy, 1, fh, show_thirds);
     apply_overlay_line(s_asp_ov.aspect_thirds[2], fx, (int16_t)(fy + fh / 3), fw, 1, show_thirds);
     apply_overlay_line(s_asp_ov.aspect_thirds[3], fx, (int16_t)(fy + (fh * 2) / 3), fw, 1, show_thirds);
+
+    zvp_aspect_safe_zone_t sz;
+    zvp_aspect_compute_safe_zone(&ly->frame_rect, rt->aspect.guide, &sz);
+    apply_overlay_bar(s_asp_ov.safe_zones[0], sz.valid ? &sz.danger_top : NULL, sz.valid ? 68u : 0u);
+    apply_overlay_bar(s_asp_ov.safe_zones[1], sz.valid ? &sz.danger_right : NULL, sz.valid ? 68u : 0u);
+    apply_overlay_bar(s_asp_ov.safe_zones[2], sz.valid ? &sz.danger_bottom : NULL, sz.valid ? 68u : 0u);
+    if (sz.valid && sz.safe_rect.w > 2 && sz.safe_rect.h > 2) {
+        lv_obj_set_pos(s_asp_ov.safe_box, sz.safe_rect.x, sz.safe_rect.y);
+        lv_obj_set_size(s_asp_ov.safe_box, sz.safe_rect.w, sz.safe_rect.h);
+        lv_obj_clear_flag(s_asp_ov.safe_box, LV_OBJ_FLAG_HIDDEN);
+    } else if (s_asp_ov.safe_box) {
+        lv_obj_add_flag(s_asp_ov.safe_box, LV_OBJ_FLAG_HIDDEN);
+    }
 
     lv_obj_clear_flag(s_asp_ov.aspect_layer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_move_background(s_asp_ov.aspect_layer);
