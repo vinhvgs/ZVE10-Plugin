@@ -765,6 +765,170 @@ static void *apply_wifi_bg_thread(void *arg)
     return NULL;
 }
 
+static size_t json_esc_str(const char *src, char *dst, size_t cap)
+{
+    size_t j = 0u;
+    if (!dst || cap == 0u) return 0u;
+    if (!src) { dst[0] = '\0'; return 0u; }
+    for (size_t i = 0u; src[i] != '\0' && j + 2u < cap; ++i) {
+        unsigned char c = (unsigned char)src[i];
+        if (c == '"' || c == '\\') {
+            if (j + 3u >= cap) break;
+            dst[j++] = '\\';
+            dst[j++] = (char)c;
+        } else if (c >= 0x20u) {
+            dst[j++] = (char)c;
+        }
+    }
+    dst[j] = '\0';
+    return j;
+}
+
+static bool extract_json_str_val(const char *json, const char *key, char *out, size_t cap)
+{
+    if (!json || !key || !out || cap == 0u) return false;
+    char pat[48];
+    snprintf(pat, sizeof(pat), "\"%s\"", key);
+    const char *p = strstr(json, pat);
+    if (!p) return false;
+    p += strlen(pat);
+    while (*p == ' ' || *p == '\t' || *p == ':') p++;
+    if (*p != '"') return false;
+    p++;
+    size_t i = 0u;
+    while (*p && *p != '"' && i + 1u < cap) {
+        if (*p == '\\' && p[1]) p++;
+        out[i++] = *p++;
+    }
+    out[i] = '\0';
+    return true;
+}
+
+static bool extract_json_int_val(const char *json, const char *key, int32_t *out_val)
+{
+    if (!json || !key || !out_val) return false;
+    char pat[48];
+    snprintf(pat, sizeof(pat), "\"%s\"", key);
+    const char *p = strstr(json, pat);
+    if (!p) return false;
+    p += strlen(pat);
+    while (*p == ' ' || *p == '\t' || *p == ':') p++;
+    if (*p == '\0') return false;
+    *out_val = (int32_t)strtol(p, NULL, 10);
+    return true;
+}
+
+static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, char *out, size_t cap)
+{
+    zvp_runtime_t *rt = zvp_runtime_get();
+    uint32_t wseq = zvp_runtime_get_write_still_seq();
+    bool rec = rt ? rt->rec_tally_active : false;
+    int tbox = (rt && rt->temp_valid) ? rt->temp_box_c10 : -1;
+    int tbatt = (rt && rt->temp_valid) ? rt->temp_batt_c10 : -1;
+    uint32_t lut_sel = 0u;
+    char lut_name_esc[128] = { 0 };
+#if ZVP_FEAT_LUT
+    if (rt && rt->lut.active_sel < rt->lut.num_slots) {
+        lut_sel = rt->lut.active_sel;
+        json_esc_str(rt->lut.look_names[lut_sel], lut_name_esc, sizeof(lut_name_esc));
+    }
+#endif
+    uint8_t asp_en = 0u, asp_pre = 0u, asp_guide = 0u;
+#if ZVP_FEAT_ASPECT
+    if (rt) {
+        asp_en = rt->aspect.enabled ? 1u : 0u;
+        asp_pre = rt->aspect.preset_idx;
+        asp_guide = (uint8_t)rt->aspect.guide;
+    }
+#endif
+    uint8_t hires_m = 0u, rl_m = 0u;
+#if ZVP_FEAT_HIRES
+    if (rt) hires_m = (uint8_t)rt->hires.mode;
+#endif
+#if ZVP_FEAT_REC_LOCK
+    if (rt) rl_m = (uint8_t)rt->rec_lock.mode;
+#endif
+    uint8_t tally_en = (rt && rt->rec_tally_enabled) ? 1u : 0u;
+    uint8_t theme_id = rt ? rt->ui_theme_id : 0u;
+    uint8_t prof_act = rt ? rt->profiles.active_slot : ZVP_PROFILE_AUTO_NONE;
+    uint8_t prof_auto = rt ? rt->profiles.auto_restore_slot : ZVP_PROFILE_AUTO_NONE;
+
+    char latest_json[384] = "null";
+    pthread_mutex_lock(&s_media_lock);
+    uint64_t now_ms = zvp_monotonic_ms();
+    if (!s_http_stop && (force_scan || wseq != s_last_tether_write_seq)) {
+        if (force_scan || s_last_http_scan_ms == 0u || (now_ms - s_last_http_scan_ms) >= 400u) {
+            (void)zvp_share_refresh_media(ctx);
+            s_last_http_scan_ms = now_ms;
+            s_last_tether_write_seq = wseq;
+        }
+    }
+    if (ctx->media_items && ctx->media_count > 0u) {
+        const zvp_share_media_item_t *it = &ctx->media_items[0];
+        char p_esc[192], n_esc[96];
+        json_esc_str(it->path, p_esc, sizeof(p_esc));
+        json_esc_str(it->name, n_esc, sizeof(n_esc));
+        const char *ks = (it->kind == ZVP_MEDIA_MP4) ? "mp4"
+                       : (it->kind == ZVP_MEDIA_ARW) ? "arw"
+                       : (it->kind == ZVP_MEDIA_JPG) ? "jpg" : "file";
+        snprintf(latest_json, sizeof(latest_json),
+                 "{\"path\":\"%s\",\"name\":\"%s\",\"kind\":\"%s\",\"size\":%llu}",
+                 p_esc, n_esc, ks, (unsigned long long)it->size_bytes);
+    }
+    pthread_mutex_unlock(&s_media_lock);
+
+    char prof_names[256];
+    size_t pn = 0u;
+    pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn, "[");
+    for (uint32_t i = 0u; i < ZVP_PROFILE_SLOT_COUNT && pn + 4u < sizeof(prof_names); ++i) {
+        char esc[48];
+        json_esc_str(rt ? rt->profiles.slots[i].name : "", esc, sizeof(esc));
+        pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn,
+                               "%s\"%s\"", i ? "," : "", esc);
+    }
+    if (pn + 2u < sizeof(prof_names)) {
+        prof_names[pn++] = ']';
+        prof_names[pn] = '\0';
+    }
+
+    int n = snprintf(out, cap,
+        "{\"ok\":true,\"owner\":\"%s\",\"rec\":%d,\"temp_box\":%d,\"temp_batt\":%d,"
+        "\"lut_sel\":%u,\"lut_name\":\"%s\",\"asp_en\":%u,\"asp_pre\":%u,\"asp_guide\":%u,"
+        "\"hires\":%u,\"rec_lock\":%u,\"tally\":%u,\"theme\":%u,"
+        "\"prof_act\":%u,\"prof_auto\":%u,\"profiles\":%s,"
+        "\"write_seq\":%u,\"latest\":%s}",
+        ZVP_OWNER_TAG, rec ? 1 : 0, tbox, tbatt,
+        (unsigned)lut_sel, lut_name_esc, (unsigned)asp_en, (unsigned)asp_pre, (unsigned)asp_guide,
+        (unsigned)hires_m, (unsigned)rl_m, (unsigned)tally_en, (unsigned)theme_id,
+        (unsigned)prof_act, (unsigned)prof_auto, prof_names,
+        (unsigned)wseq, latest_json);
+    return (n > 0) ? (((size_t)n < cap) ? (size_t)n : (cap - 1u)) : 0u;
+}
+
+static size_t build_remote_luts_json(char *out, size_t cap)
+{
+    zvp_runtime_t *rt = zvp_runtime_get();
+    size_t pos = 0u;
+    pos += (size_t)snprintf(out + pos, cap - pos, "{\"ok\":true,\"items\":[");
+#if ZVP_FEAT_LUT
+    if (rt && rt->lut.num_slots > 0u) {
+        for (uint32_t i = 0u; i < rt->lut.num_slots && pos + 160u < cap; ++i) {
+            char esc[96];
+            json_esc_str(rt->lut.look_names[i], esc, sizeof(esc));
+            pos += (size_t)snprintf(out + pos, cap - pos,
+                                    "%s{\"id\":%u,\"name\":\"%s\"}",
+                                    i ? "," : "", (unsigned)i, esc);
+        }
+    }
+#else
+    (void)rt;
+#endif
+    if (pos + 4u < cap) {
+        pos += (size_t)snprintf(out + pos, cap - pos, "]}");
+    }
+    return pos;
+}
+
 /* 返回 true 表示可继续复用此连接处理下一条 HTTP/1.1 Keep-Alive 请求 */
 static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
                                  size_t io_cap, bool is_first_req)
@@ -1034,10 +1198,10 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
                 int rc = zvp_share_trigger_ftp_push(ctx);
                 enq = (rc >= 0) ? rc : 0;
             }
-        char resp[128];
-        int rn = snprintf(resp, sizeof(resp), "{\"ok\":true,\"queued\":%d}", enq);
-        cont = send_simple_resp(cfd, 200, "OK", "application/json",
-                                resp, (size_t)rn, NULL, keep_alive, false);
+            char resp[128];
+            int rn = snprintf(resp, sizeof(resp), "{\"ok\":true,\"queued\":%d}", enq);
+            cont = send_simple_resp(cfd, 200, "OK", "application/json",
+                                    resp, (size_t)rn, NULL, keep_alive, false);
         }
     } else if (is_get && strcmp(target, "/api/remote/status") == 0) {
         char rs[8] = { 0 };
@@ -1076,170 +1240,6 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
 
     __atomic_sub_fetch(&ctx->http_active_reqs, 1u, __ATOMIC_RELAXED);
     return cont;
-}
-
-static size_t json_esc_str(const char *src, char *dst, size_t cap)
-{
-    size_t j = 0u;
-    if (!dst || cap == 0u) return 0u;
-    if (!src) { dst[0] = '\0'; return 0u; }
-    for (size_t i = 0u; src[i] != '\0' && j + 2u < cap; ++i) {
-        unsigned char c = (unsigned char)src[i];
-        if (c == '"' || c == '\\') {
-            if (j + 3u >= cap) break;
-            dst[j++] = '\\';
-            dst[j++] = (char)c;
-        } else if (c >= 0x20u) {
-            dst[j++] = (char)c;
-        }
-    }
-    dst[j] = '\0';
-    return j;
-}
-
-static bool extract_json_str_val(const char *json, const char *key, char *out, size_t cap)
-{
-    if (!json || !key || !out || cap == 0u) return false;
-    char pat[48];
-    snprintf(pat, sizeof(pat), "\"%s\"", key);
-    const char *p = strstr(json, pat);
-    if (!p) return false;
-    p += strlen(pat);
-    while (*p == ' ' || *p == '\t' || *p == ':') p++;
-    if (*p != '"') return false;
-    p++;
-    size_t i = 0u;
-    while (*p && *p != '"' && i + 1u < cap) {
-        if (*p == '\\' && p[1]) p++;
-        out[i++] = *p++;
-    }
-    out[i] = '\0';
-    return true;
-}
-
-static bool extract_json_int_val(const char *json, const char *key, int32_t *out_val)
-{
-    if (!json || !key || !out_val) return false;
-    char pat[48];
-    snprintf(pat, sizeof(pat), "\"%s\"", key);
-    const char *p = strstr(json, pat);
-    if (!p) return false;
-    p += strlen(pat);
-    while (*p == ' ' || *p == '\t' || *p == ':') p++;
-    if (*p == '\0') return false;
-    *out_val = (int32_t)strtol(p, NULL, 10);
-    return true;
-}
-
-static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, char *out, size_t cap)
-{
-    zvp_runtime_t *rt = zvp_runtime_get();
-    uint32_t wseq = zvp_runtime_get_write_still_seq();
-    bool rec = rt ? rt->rec_tally_active : false;
-    int tbox = (rt && rt->temp_valid) ? rt->temp_box_c10 : -1;
-    int tbatt = (rt && rt->temp_valid) ? rt->temp_batt_c10 : -1;
-    uint32_t lut_sel = 0u;
-    char lut_name_esc[128] = { 0 };
-#if ZVP_FEAT_LUT
-    if (rt && rt->lut.active_sel < rt->lut.num_slots) {
-        lut_sel = rt->lut.active_sel;
-        json_esc_str(rt->lut.look_names[lut_sel], lut_name_esc, sizeof(lut_name_esc));
-    }
-#endif
-    uint8_t asp_en = 0u, asp_pre = 0u, asp_guide = 0u;
-#if ZVP_FEAT_ASPECT
-    if (rt) {
-        asp_en = rt->aspect.enabled ? 1u : 0u;
-        asp_pre = rt->aspect.preset_idx;
-        asp_guide = (uint8_t)rt->aspect.guide;
-    }
-#endif
-    uint8_t hires_m = 0u, rl_m = 0u;
-#if ZVP_FEAT_HIRES
-    if (rt) hires_m = (uint8_t)rt->hires.mode;
-#endif
-#if ZVP_FEAT_REC_LOCK
-    if (rt) rl_m = (uint8_t)rt->rec_lock.mode;
-#endif
-    uint8_t tally_en = (rt && rt->rec_tally_enabled) ? 1u : 0u;
-    uint8_t theme_id = rt ? rt->ui_theme_id : 0u;
-    uint8_t prof_act = rt ? rt->profiles.active_slot : ZVP_PROFILE_AUTO_NONE;
-    uint8_t prof_auto = rt ? rt->profiles.auto_restore_slot : ZVP_PROFILE_AUTO_NONE;
-
-    char latest_json[384] = "null";
-    pthread_mutex_lock(&s_media_lock);
-    uint64_t now_ms = zvp_monotonic_ms();
-    if (!s_http_stop && (force_scan || wseq != s_last_tether_write_seq)) {
-        if (force_scan || s_last_http_scan_ms == 0u || (now_ms - s_last_http_scan_ms) >= 400u) {
-            (void)zvp_share_refresh_media(ctx);
-            s_last_http_scan_ms = now_ms;
-            s_last_tether_write_seq = wseq;
-        }
-    }
-    if (ctx->media_items && ctx->media_count > 0u) {
-        const zvp_share_media_item_t *it = &ctx->media_items[0];
-        char p_esc[192], n_esc[96];
-        json_esc_str(it->path, p_esc, sizeof(p_esc));
-        json_esc_str(it->name, n_esc, sizeof(n_esc));
-        const char *ks = (it->kind == ZVP_MEDIA_MP4) ? "mp4"
-                       : (it->kind == ZVP_MEDIA_ARW) ? "arw"
-                       : (it->kind == ZVP_MEDIA_JPG) ? "jpg" : "file";
-        snprintf(latest_json, sizeof(latest_json),
-                 "{\"path\":\"%s\",\"name\":\"%s\",\"kind\":\"%s\",\"size\":%llu}",
-                 p_esc, n_esc, ks, (unsigned long long)it->size_bytes);
-    }
-    pthread_mutex_unlock(&s_media_lock);
-
-    char prof_names[256];
-    size_t pn = 0u;
-    pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn, "[");
-    for (uint32_t i = 0u; i < ZVP_PROFILE_SLOT_COUNT && pn + 4u < sizeof(prof_names); ++i) {
-        char esc[48];
-        json_esc_str(rt ? rt->profiles.slots[i].name : "", esc, sizeof(esc));
-        pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn,
-                               "%s\"%s\"", i ? "," : "", esc);
-    }
-    if (pn + 2u < sizeof(prof_names)) {
-        prof_names[pn++] = ']';
-        prof_names[pn] = '\0';
-    }
-
-    int n = snprintf(out, cap,
-        "{\"ok\":true,\"owner\":\"%s\",\"rec\":%d,\"temp_box\":%d,\"temp_batt\":%d,"
-        "\"lut_sel\":%u,\"lut_name\":\"%s\",\"asp_en\":%u,\"asp_pre\":%u,\"asp_guide\":%u,"
-        "\"hires\":%u,\"rec_lock\":%u,\"tally\":%u,\"theme\":%u,"
-        "\"prof_act\":%u,\"prof_auto\":%u,\"profiles\":%s,"
-        "\"write_seq\":%u,\"latest\":%s}",
-        ZVP_OWNER_TAG, rec ? 1 : 0, tbox, tbatt,
-        (unsigned)lut_sel, lut_name_esc, (unsigned)asp_en, (unsigned)asp_pre, (unsigned)asp_guide,
-        (unsigned)hires_m, (unsigned)rl_m, (unsigned)tally_en, (unsigned)theme_id,
-        (unsigned)prof_act, (unsigned)prof_auto, prof_names,
-        (unsigned)wseq, latest_json);
-    return (n > 0) ? (((size_t)n < cap) ? (size_t)n : (cap - 1u)) : 0u;
-}
-
-static size_t build_remote_luts_json(char *out, size_t cap)
-{
-    zvp_runtime_t *rt = zvp_runtime_get();
-    size_t pos = 0u;
-    pos += (size_t)snprintf(out + pos, cap - pos, "{\"ok\":true,\"items\":[");
-#if ZVP_FEAT_LUT
-    if (rt && rt->lut.num_slots > 0u) {
-        for (uint32_t i = 0u; i < rt->lut.num_slots && pos + 160u < cap; ++i) {
-            char esc[96];
-            json_esc_str(rt->lut.look_names[i], esc, sizeof(esc));
-            pos += (size_t)snprintf(out + pos, cap - pos,
-                                    "%s{\"id\":%u,\"name\":\"%s\"}",
-                                    i ? "," : "", (unsigned)i, esc);
-        }
-    }
-#else
-    (void)rt;
-#endif
-    if (pos + 4u < cap) {
-        pos += (size_t)snprintf(out + pos, cap - pos, "]}");
-    }
-    return pos;
 }
 
 static void tune_client_socket(int cfd)
