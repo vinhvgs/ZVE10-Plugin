@@ -814,7 +814,17 @@ static bool extract_json_int_val(const char *json, const char *key, int32_t *out
     p += strlen(pat);
     while (*p == ' ' || *p == '\t' || *p == ':') p++;
     if (*p == '\0') return false;
-    *out_val = (int32_t)strtol(p, NULL, 10);
+    bool neg = false;
+    if (*p == '-') { neg = true; p++; }
+    else if (*p == '+') { p++; }
+    if (*p < '0' || *p > '9') return false;
+    int64_t acc = 0;
+    while (*p >= '0' && *p <= '9') {
+        acc = acc * 10 + (*p - '0');
+        if (acc > 2147483647LL) break;
+        p++;
+    }
+    *out_val = (int32_t)(neg ? -acc : acc);
     return true;
 }
 
