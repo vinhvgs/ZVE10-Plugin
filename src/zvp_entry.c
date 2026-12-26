@@ -3062,9 +3062,13 @@ static void runtime_on_animate_at(uint64_t now)
         (g_rt.last_tally_poll_ms == 0u || now < g_rt.last_tally_poll_ms ||
          (now - g_rt.last_tally_poll_ms) >= 150u)) {
         g_rt.last_tally_poll_ms = now;
+#if ZVP_FEAT_ZOOM_LEVER
         zvp_shoot_state_t tss;
         zvp_bridge_read_shoot_state(&tss);
         bool now_rec = (tss.valid && tss.recording && !tss.playback);
+#else
+        bool now_rec = (zvp_hal_is_movie_recording() && !zvp_hal_is_playback_open());
+#endif
         if (now_rec != g_rt.rec_tally_active) {
             g_rt.rec_tally_active = now_rec;
             zvp_ui_sync_overlay(&g_rt.ui);
