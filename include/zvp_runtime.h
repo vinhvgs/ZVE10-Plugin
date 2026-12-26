@@ -439,7 +439,14 @@ typedef enum {
     ZVP_RCMD_SET_LUT = 3,
     ZVP_RCMD_APPLY_PROFILE = 4,
     ZVP_RCMD_SET_TALLY = 5,
-    ZVP_RCMD_SET_THEME = 6
+    ZVP_RCMD_SET_THEME = 6,
+    ZVP_RCMD_SAVE_PROFILE = 7,
+    ZVP_RCMD_SET_AUTO_PROFILE = 8,
+    ZVP_RCMD_SET_ASPECT_EN = 9,
+    ZVP_RCMD_SET_ASPECT_PRESET = 10,
+    ZVP_RCMD_SET_ASPECT_GUIDE = 11,
+    ZVP_RCMD_SET_REC_LOCK = 12,
+    ZVP_RCMD_SET_TEMP_OSD = 13
 } zvp_remote_cmd_t;
 
 typedef struct zvp_runtime {

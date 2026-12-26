@@ -104,8 +104,13 @@ static void *zvp_temp_monitor_thread(void *arg)
     int last_box = -9999, last_batt = -9999;
     for (;;) {
         zvp_runtime_t *rt = zvp_runtime_get();
-        /* 浮窗未开启时不轮询，避免无谓占用 UIPC 消息池 */
-        if (!rt || !rt->temp_display_enabled) {
+        /* 浮窗未开启且 Web Share 未运行时不轮询，避免无谓占用 UIPC 消息池 */
+#if ZVP_FEAT_FILE_SHARE
+        bool need_temp = rt && (rt->temp_display_enabled || rt->share.http_running);
+#else
+        bool need_temp = rt && rt->temp_display_enabled;
+#endif
+        if (!need_temp) {
             sleep(1);
             continue;
         }

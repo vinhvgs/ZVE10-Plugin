@@ -1552,6 +1552,60 @@ static void remote_cmd_tick(uint64_t now)
                 zvp_runtime_save_prefs();
             }
             break;
+        case ZVP_RCMD_SAVE_PROFILE:
+            if (arg >= 0 && (uint32_t)arg < ZVP_PROFILE_SLOT_COUNT) {
+                (void)zvp_runtime_capture_profile((uint8_t)arg, "web_remote");
+            }
+            break;
+        case ZVP_RCMD_SET_AUTO_PROFILE:
+            if ((arg >= 0 && (uint32_t)arg < ZVP_PROFILE_SLOT_COUNT) ||
+                arg == (int32_t)ZVP_PROFILE_AUTO_NONE) {
+                (void)zvp_runtime_set_auto_restore_profile((uint8_t)arg);
+            }
+            break;
+#if ZVP_FEAT_ASPECT
+        case ZVP_RCMD_SET_ASPECT_EN:
+            zvp_aspect_set_enabled(&g_rt.aspect, arg != 0);
+            zvp_aspect_recompute(&g_rt.aspect, zvp_input_is_ui_rotated_180(&g_rt.input));
+            zvp_runtime_save_prefs();
+            if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+            zvp_ui_sync_overlay(&g_rt.ui);
+            break;
+        case ZVP_RCMD_SET_ASPECT_PRESET:
+            if (arg >= 0 && (uint32_t)arg < ZVP_ASPECT_PRESET_COUNT) {
+                zvp_aspect_select_preset(&g_rt.aspect, (uint8_t)arg);
+                zvp_aspect_recompute(&g_rt.aspect, zvp_input_is_ui_rotated_180(&g_rt.input));
+                zvp_runtime_save_prefs();
+                if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+                zvp_ui_sync_overlay(&g_rt.ui);
+            }
+            break;
+        case ZVP_RCMD_SET_ASPECT_GUIDE:
+            if (arg >= 0 && (uint32_t)arg < ZVP_ASPECT_GUIDE_COUNT) {
+                g_rt.aspect.guide = (zvp_aspect_guide_t)arg;
+                zvp_aspect_recompute(&g_rt.aspect, zvp_input_is_ui_rotated_180(&g_rt.input));
+                zvp_runtime_save_prefs();
+                if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+                zvp_ui_sync_overlay(&g_rt.ui);
+            }
+            break;
+#endif
+#if ZVP_FEAT_REC_LOCK
+        case ZVP_RCMD_SET_REC_LOCK:
+            if (arg >= 0 && (uint32_t)arg < ZVP_REC_LOCK_MODE_COUNT) {
+                zvp_rec_lock_set_mode(&g_rt.rec_lock, (zvp_rec_lock_mode_t)arg, now);
+                zvp_runtime_save_prefs();
+                if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+                zvp_ui_sync_overlay(&g_rt.ui);
+            }
+            break;
+#endif
+        case ZVP_RCMD_SET_TEMP_OSD:
+            g_rt.temp_display_enabled = (arg != 0);
+            zvp_runtime_save_prefs();
+            if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+            zvp_ui_sync_overlay(&g_rt.ui);
+            break;
         default:
             break;
         }

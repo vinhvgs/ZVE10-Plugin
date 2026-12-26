@@ -903,11 +903,14 @@ static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, ch
 
     int n = snprintf(out, cap,
         "{\"ok\":true,\"owner\":\"%s\",\"rec\":%d,\"temp_box\":%d,\"temp_batt\":%d,"
+        "\"temp_osd\":%u,\"media_total\":%u,"
         "\"lut_sel\":%u,\"lut_name\":\"%s\",\"asp_en\":%u,\"asp_pre\":%u,\"asp_guide\":%u,"
         "\"hires\":%u,\"rec_lock\":%u,\"tally\":%u,\"theme\":%u,"
         "\"prof_act\":%u,\"prof_auto\":%u,\"profiles\":%s,"
         "\"write_seq\":%u,\"latest\":%s}",
         ZVP_OWNER_TAG, rec ? 1 : 0, tbox, tbatt,
+        (unsigned)((rt && rt->temp_display_enabled) ? 1u : 0u),
+        (unsigned)ctx->media_count,
         (unsigned)lut_sel, lut_name_esc, (unsigned)asp_en, (unsigned)asp_pre, (unsigned)asp_guide,
         (unsigned)hires_m, (unsigned)rl_m, (unsigned)tally_en, (unsigned)theme_id,
         (unsigned)prof_act, (unsigned)prof_auto, prof_names,
@@ -1239,6 +1242,13 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
         else if (strcmp(cmd_str, "profile") == 0) rcmd = ZVP_RCMD_APPLY_PROFILE;
         else if (strcmp(cmd_str, "tally") == 0) rcmd = ZVP_RCMD_SET_TALLY;
         else if (strcmp(cmd_str, "theme") == 0) rcmd = ZVP_RCMD_SET_THEME;
+        else if (strcmp(cmd_str, "save_profile") == 0) rcmd = ZVP_RCMD_SAVE_PROFILE;
+        else if (strcmp(cmd_str, "auto_profile") == 0) rcmd = ZVP_RCMD_SET_AUTO_PROFILE;
+        else if (strcmp(cmd_str, "aspect_en") == 0) rcmd = ZVP_RCMD_SET_ASPECT_EN;
+        else if (strcmp(cmd_str, "aspect_pre") == 0) rcmd = ZVP_RCMD_SET_ASPECT_PRESET;
+        else if (strcmp(cmd_str, "aspect_guide") == 0) rcmd = ZVP_RCMD_SET_ASPECT_GUIDE;
+        else if (strcmp(cmd_str, "rec_lock") == 0) rcmd = ZVP_RCMD_SET_REC_LOCK;
+        else if (strcmp(cmd_str, "temp_osd") == 0) rcmd = ZVP_RCMD_SET_TEMP_OSD;
         bool queued = (rcmd != ZVP_RCMD_NONE) && zvp_runtime_enqueue_remote_cmd(rcmd, val);
         const char *resp = queued ? "{\"ok\":true}" : "{\"ok\":false}";
         cont = send_simple_resp(cfd, 200, "OK", "application/json", resp, strlen(resp),
