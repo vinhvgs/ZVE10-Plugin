@@ -254,13 +254,13 @@ static void close_prof_quick(zvp_ui_t *ui, zvp_runtime_t *rt)
 void zvp_ui_toggle_profiles_quick(zvp_ui_t *ui, zvp_runtime_t *rt)
 {
     if (!ui || !rt) return;
-    if (rt->input.menu_visible && ui->active_page == ZVP_UI_PAGE_SYSTEM && s_sys.prof_open) {
+    if (rt->input.menu_visible && ui->active_page == ZVP_PAGE_SYSTEM && s_sys.prof_open) {
         close_prof_quick(ui, rt);
         return;
     }
     rt->input.menu_visible = true;
     zvp_ui_set_visible(ui, true);
-    zvp_ui_switch_page(ui, ZVP_UI_PAGE_SYSTEM);
+    zvp_ui_switch_page(ui, ZVP_PAGE_SYSTEM);
     s_sys.prof_quick_mode = true;
     set_prof_subpage(ui, true);
     uint8_t act = (rt->profiles.active_slot < ZVP_PROFILE_SLOT_COUNT) ? rt->profiles.active_slot : 0u;
