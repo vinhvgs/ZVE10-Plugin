@@ -774,6 +774,25 @@ bool zvp_input_step_power_state(volatile bool *io_power_off_seen,
     return false;
 }
 
+bool zvp_input_clear_suspend_on_input(volatile bool *io_suspend_active,
+                                      uint32_t keycode,
+                                      uint32_t w2)
+{
+    if (!io_suspend_active || !__atomic_load_n(io_suspend_active, __ATOMIC_ACQUIRE)) {
+        return false;
+    }
+    if (zvp_input_is_power_keycode(keycode)) {
+        if (w2 != 0u) {
+            return false;
+        }
+        return __atomic_exchange_n(io_suspend_active, false, __ATOMIC_ACQ_REL);
+    }
+    if (keycode != 0u && !zvp_input_is_sensor_noise_keycode(keycode)) {
+        return __atomic_exchange_n(io_suspend_active, false, __ATOMIC_ACQ_REL);
+    }
+    return false;
+}
+
 static bool is_passthrough_hw_key(uint32_t keycode)
 {
     /* 快门半按/全按与电源关机开关（覆盖 0x15010010..0x1501001F）在任何状态下直通原厂 */
@@ -1116,26 +1135,25 @@ uint32_t zvp_input_process_key(zvp_input_state_t *st,
         }
     }
 
-#if ZVP_FEAT_PALETTE || ZVP_FEAT_LUT || ZVP_FEAT_SAFETY_SHUTTER
-    /* FN 键：长按按模式开关滤镜抽屉或调色盘、短按回放原厂；安全快门设为 FN 双击时亦识别双击；均关则零延迟透传 */
+    /* FN 键：长按按模式开关滤镜抽屉/调色盘/场景配置快选、短按回放原厂；安全快门设为 FN 双击时亦识别双击；均关则零延迟透传 */
     if (keycode == ZVP_KEY_FN) {
-        zvp_fn_long_mode_t fn_mode = ZVP_FN_LONG_OFF;
+        zvp_fn_long_mode_t fn_mode = st->fn_long_mode;
         bool want_fn_long = false;
         bool want_safety_fn = false;
-#if ZVP_FEAT_PALETTE || ZVP_FEAT_LUT
-        fn_mode = st->fn_long_mode;
+        if (fn_mode == ZVP_FN_LONG_PROFILES) {
+            want_fn_long = st->menu_visible || (!st->playback_active && !st->native_ui_open);
+        }
 #if ZVP_FEAT_PALETTE
-        if (fn_mode == ZVP_FN_LONG_PALETTE) {
+        else if (fn_mode == ZVP_FN_LONG_PALETTE) {
             want_fn_long = true;
-        } else
+        }
 #endif
-        if (fn_mode == ZVP_FN_LONG_LUT) {
+        else if (fn_mode == ZVP_FN_LONG_LUT) {
 #if ZVP_FEAT_LUT
             /* 滤镜抽屉开启态始终允许长按关闭；未开启态避让回放与原厂菜单（不依赖左滑开关） */
             want_fn_long = st->lut_drawer_open || (!st->playback_active && !st->native_ui_open);
 #endif
         }
-#endif
 #if ZVP_FEAT_SAFETY_SHUTTER
         want_safety_fn = (st->safety_hotkey == 3u && !ui_active && !st->playback_active);
 #endif
@@ -1176,7 +1194,6 @@ uint32_t zvp_input_process_key(zvp_input_state_t *st,
                 act = was_down ? ZVP_ACT_REPLAY_FN : ZVP_ACT_NONE;
             }
         }
-#if ZVP_FEAT_PALETTE
         if (act & ZVP_ACT_TOGGLE_PALETTE) {
             st->fn_last_tap_ms = 0u;
             if (st->lut_drawer_open) {
@@ -1186,7 +1203,6 @@ uint32_t zvp_input_process_key(zvp_input_state_t *st,
             }
             return act;
         }
-#endif
 #if ZVP_FEAT_LUT
         if (act & ZVP_ACT_TOGGLE_LUT_DRAWER) {
             st->fn_last_tap_ms = 0u;
@@ -1219,7 +1235,6 @@ uint32_t zvp_input_process_key(zvp_input_state_t *st,
 #endif
         return act;
     }
-#endif
 
 #if ZVP_FEAT_SAFETY_SHUTTER
     /* DEL 键安全快门快捷键：仅在拍摄态生效，回放与插件 UI 内保持原行为 */
@@ -1383,23 +1398,30 @@ uint32_t zvp_input_tick(zvp_input_state_t *st, uint64_t now_ms)
             act |= ZVP_ACT_CLOSE_LUT_DRAWER;
         }
     }
-#if ZVP_FEAT_PALETTE || ZVP_FEAT_LUT
     if (st->fn_long_mode != ZVP_FN_LONG_OFF && st->fn_is_down && !st->fn_long_fired &&
         now_ms >= st->fn_press_ms &&
         (now_ms - st->fn_press_ms) >= ZVP_C1_LONG_PRESS_MS) {
         st->fn_long_fired = true;
         st->fn_last_tap_ms = 0u;
-#if ZVP_FEAT_PALETTE
-        if (st->fn_long_mode == ZVP_FN_LONG_PALETTE) {
+        if (st->fn_long_mode == ZVP_FN_LONG_PROFILES) {
             act |= ZVP_ACT_TOGGLE_PALETTE | ZVP_ACT_CONSUME_SYS;
             if (st->lut_drawer_open) {
                 st->lut_drawer_open = false;
                 st->lut_ruler_active = false;
                 act |= ZVP_ACT_CLOSE_LUT_DRAWER;
             }
-        } else
+        }
+#if ZVP_FEAT_PALETTE
+        else if (st->fn_long_mode == ZVP_FN_LONG_PALETTE) {
+            act |= ZVP_ACT_TOGGLE_PALETTE | ZVP_ACT_CONSUME_SYS;
+            if (st->lut_drawer_open) {
+                st->lut_drawer_open = false;
+                st->lut_ruler_active = false;
+                act |= ZVP_ACT_CLOSE_LUT_DRAWER;
+            }
+        }
 #endif
-        if (st->fn_long_mode == ZVP_FN_LONG_LUT) {
+        else if (st->fn_long_mode == ZVP_FN_LONG_LUT) {
 #if ZVP_FEAT_LUT
             act |= ZVP_ACT_CONSUME_SYS;
             if (st->lut_drawer_open) {
@@ -1417,7 +1439,6 @@ uint32_t zvp_input_tick(zvp_input_state_t *st, uint64_t now_ms)
 #endif
         }
     }
-#endif
 #if ZVP_FEAT_SAFETY_SHUTTER
     if (st->del_is_down && !st->del_long_fired &&
         now_ms >= st->del_press_ms &&

@@ -8,6 +8,7 @@ typedef struct zvp_sys_ui_ctx {
     lv_obj_t *main_view;
     lv_obj_t *prof_view;
     bool      prof_open;
+    bool      prof_quick_mode;
 
     lv_obj_t *card_flip;
     lv_obj_t *badge_flip;
@@ -235,7 +236,36 @@ static void on_prof_open_clicked(lv_event_t *e)
     (void)e;
     zvp_runtime_t *rt = zvp_runtime_get();
     if (rt) {
+        s_sys.prof_quick_mode = false;
         set_prof_subpage(&rt->ui, true);
+    }
+}
+
+static void close_prof_quick(zvp_ui_t *ui, zvp_runtime_t *rt)
+{
+    s_sys.prof_quick_mode = false;
+    set_prof_subpage(ui, false);
+    if (rt) {
+        rt->input.menu_visible = false;
+    }
+    zvp_ui_set_visible(ui, false);
+}
+
+void zvp_ui_toggle_profiles_quick(zvp_ui_t *ui, zvp_runtime_t *rt)
+{
+    if (!ui || !rt) return;
+    if (rt->input.menu_visible && ui->active_page == ZVP_UI_PAGE_SYSTEM && s_sys.prof_open) {
+        close_prof_quick(ui, rt);
+        return;
+    }
+    rt->input.menu_visible = true;
+    zvp_ui_set_visible(ui, true);
+    zvp_ui_switch_page(ui, ZVP_UI_PAGE_SYSTEM);
+    s_sys.prof_quick_mode = true;
+    set_prof_subpage(ui, true);
+    uint8_t act = (rt->profiles.active_slot < ZVP_PROFILE_SLOT_COUNT) ? rt->profiles.active_slot : 0u;
+    if (s_sys.prof_btn_apply[act]) {
+        zvp_ui_set_focus_obj(ui, s_sys.prof_btn_apply[act]);
     }
 }
 
@@ -244,7 +274,11 @@ static void on_prof_back_clicked(lv_event_t *e)
     (void)e;
     zvp_runtime_t *rt = zvp_runtime_get();
     if (rt) {
-        set_prof_subpage(&rt->ui, false);
+        if (s_sys.prof_quick_mode) {
+            close_prof_quick(&rt->ui, rt);
+        } else {
+            set_prof_subpage(&rt->ui, false);
+        }
     }
 }
 
@@ -255,6 +289,9 @@ static void on_prof_apply_clicked(lv_event_t *e)
     if (rt) {
         zvp_ui_set_focus_obj(&rt->ui, s_sys.prof_btn_apply[idx]);
         (void)zvp_runtime_apply_profile(idx, "touch");
+        if (s_sys.prof_quick_mode) {
+            close_prof_quick(&rt->ui, rt);
+        }
     }
 }
 
@@ -548,12 +585,14 @@ static void refresh_profiles_subpage(const zvp_runtime_t *rt)
         zvp_ui_set_m1_card_active(s_sys.prof_rows[i], is_act);
         zvp_ui_set_label_if_changed(s_sys.prof_names[i], p->name);
 
-        char dbuf[64];
-        snprintf(dbuf, sizeof(dbuf), "LUT:%u · ASP:%s · RL:%u · VID:%u",
+        char dbuf[80];
+        snprintf(dbuf, sizeof(dbuf), "LUT:%u · ASP:%s · RL:%u · V:%u%s%s",
                  (unsigned)p->lut_sel,
                  p->aspect_enabled ? "ON" : "OFF",
                  (unsigned)p->rec_lock_mode,
-                 (unsigned)p->hires_mode);
+                 (unsigned)p->hires_mode,
+                 p->skip_sq_enabled ? " · NoSQ" : "",
+                 p->wifi_share_enabled ? " · WiFi" : "");
         zvp_ui_set_label_if_changed(s_sys.prof_descs[i], dbuf);
     }
 
@@ -700,7 +739,8 @@ static bool profiles_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_mask)
     lv_obj_t *cur = ui->focused_obj;
     if (cur == s_sys.prof_btn_back) {
         if (act_mask & (ZVP_ACT_NAV_ENTER | ZVP_ACT_NAV_LEFT)) {
-            set_prof_subpage(ui, false);
+            if (s_sys.prof_quick_mode) close_prof_quick(ui, rt);
+            else set_prof_subpage(ui, false);
         } else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT | ZVP_ACT_NAV_RIGHT)) {
             zvp_ui_set_focus_obj(ui, s_sys.prof_btn_apply[0]);
         }
@@ -708,9 +748,15 @@ static bool profiles_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_mask)
     }
     for (uint32_t i = 0u; i < ZVP_PROFILE_SLOT_COUNT; ++i) {
         if (cur == s_sys.prof_btn_apply[i]) {
-            if (act_mask & ZVP_ACT_NAV_ENTER) (void)zvp_runtime_apply_profile((uint8_t)i, "key");
+            if (act_mask & ZVP_ACT_NAV_ENTER) {
+                (void)zvp_runtime_apply_profile((uint8_t)i, "key");
+                if (s_sys.prof_quick_mode) close_prof_quick(ui, rt);
+            }
             else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sys.prof_btn_save[i]);
-            else if (act_mask & ZVP_ACT_NAV_LEFT) set_prof_subpage(ui, false);
+            else if (act_mask & ZVP_ACT_NAV_LEFT) {
+                if (s_sys.prof_quick_mode) close_prof_quick(ui, rt);
+                else set_prof_subpage(ui, false);
+            }
             else if (act_mask & ZVP_ACT_DIAL_PREV) zvp_ui_set_focus_obj(ui, (i == 0u) ? s_sys.prof_btn_back : s_sys.prof_btn_save[i - 1u]);
             else if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, (i == 0u) ? s_sys.prof_btn_back : s_sys.prof_btn_apply[i - 1u]);
             else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, (i + 1u < ZVP_PROFILE_SLOT_COUNT) ? s_sys.prof_btn_apply[i + 1u] : s_sys.prof_btn_auto);

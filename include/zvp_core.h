@@ -232,10 +232,11 @@ typedef enum {
 } zvp_c1_mode_t;
 
 typedef enum {
-    ZVP_FN_LONG_OFF     = 0, /* 关闭长按（原厂 Fn 零延迟透传） */
-    ZVP_FN_LONG_LUT     = 1, /* 长按打开/关闭滤镜抽屉 */
-    ZVP_FN_LONG_PALETTE = 2, /* 长按打开/关闭调色盘（默认，兼容旧配置） */
-    ZVP_FN_LONG_COUNT   = 3
+    ZVP_FN_LONG_OFF      = 0, /* 关闭长按（原厂 Fn 零延迟透传） */
+    ZVP_FN_LONG_LUT      = 1, /* 长按打开/关闭滤镜抽屉 */
+    ZVP_FN_LONG_PALETTE  = 2, /* 长按打开/关闭调色盘（默认，兼容旧配置） */
+    ZVP_FN_LONG_PROFILES = 3, /* 长按打开/关闭 4 槽场景配置快选面板 */
+    ZVP_FN_LONG_COUNT    = 4
 } zvp_fn_long_mode_t;
 
 typedef enum {
@@ -568,6 +569,9 @@ bool zvp_input_is_sensor_noise_keycode(uint32_t keycode);
 bool zvp_input_step_power_state(volatile bool *io_power_off_seen,
                                 uint32_t keycode,
                                 uint32_t w2);
+bool zvp_input_clear_suspend_on_input(volatile bool *io_suspend_active,
+                                      uint32_t keycode,
+                                      uint32_t w2);
 uint32_t zvp_input_process_key(zvp_input_state_t *st,
                                uint32_t keycode,
                                bool is_press,

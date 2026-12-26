@@ -183,6 +183,7 @@ static void trigger_fn_long_cycle(zvp_runtime_t *rt, int delta, const char *src)
 #if ZVP_FEAT_PALETTE
         ZVP_FN_LONG_PALETTE,
 #endif
+        ZVP_FN_LONG_PROFILES,
     };
     const int cnt = (int)(sizeof(k_modes) / sizeof(k_modes[0]));
     int cur = 0;
@@ -700,6 +701,9 @@ static void control_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                 fn_col = ZVP_COLOR_EDIT_GREEN;
             } else if (rt->input.fn_long_mode == ZVP_FN_LONG_PALETTE) {
                 fn_txt = ZVP_TR("长按打开调色盘", "Hold -> Color Pad", "Giữ -> Bảng màu", "長押しでパレット", "กดค้างเปิดพาเลตต์", "Tahan -> Palet", "長按開啟調色盤");
+                fn_col = ZVP_COLOR_EDIT_GREEN;
+            } else if (rt->input.fn_long_mode == ZVP_FN_LONG_PROFILES) {
+                fn_txt = ZVP_TR("长按选择预设", "Hold -> Profiles", "Giữ -> Chọn cấu hình", "長押しでプリセット", "กดค้างเลือกโปรไฟล์", "Tahan -> Profil", "長按選擇預設");
                 fn_col = ZVP_COLOR_EDIT_GREEN;
             }
             zvp_ui_set_label_if_changed(lv, fn_txt);

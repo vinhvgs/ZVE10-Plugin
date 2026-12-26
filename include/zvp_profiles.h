@@ -29,7 +29,8 @@ typedef struct zvp_scene_profile {
     uint8_t  zoom_w_func;
     uint8_t  zoom_t_func;
     uint8_t  rec_tally_enabled;
-    uint8_t  reserved[2];
+    uint8_t  skip_sq_enabled;
+    uint8_t  wifi_share_enabled;
 } zvp_scene_profile_t;
 
 typedef struct zvp_profiles_store {

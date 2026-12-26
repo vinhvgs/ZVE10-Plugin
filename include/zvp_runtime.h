@@ -446,7 +446,9 @@ typedef enum {
     ZVP_RCMD_SET_ASPECT_PRESET = 10,
     ZVP_RCMD_SET_ASPECT_GUIDE = 11,
     ZVP_RCMD_SET_REC_LOCK = 12,
-    ZVP_RCMD_SET_TEMP_OSD = 13
+    ZVP_RCMD_SET_TEMP_OSD = 13,
+    ZVP_RCMD_SET_SKIP_SQ = 14,
+    ZVP_RCMD_SET_WIFI_SHARE = 15
 } zvp_remote_cmd_t;
 
 typedef struct zvp_runtime {
@@ -504,6 +506,9 @@ typedef struct zvp_runtime {
     zvp_hires_ctx_t hires;
     zvp_opengate_ctx_t opengate;
     int32_t movie_sync_rc;
+    /* 高采 / OpenGate 试运行熔断标志：写入高风险位点前落盘，稳定 10s 或正常关机后清除 (Issue #47) */
+    bool     hires_trial_armed;
+    uint64_t hires_trial_armed_ms;
 #endif
 #if ZVP_FEAT_SAFETY_SHUTTER
     zvp_safety_shutter_ctx_t safety;
@@ -547,6 +552,8 @@ typedef struct zvp_runtime {
 #endif
 #if ZVP_FEAT_COLOR_CAL
     zvp_color_cal_ctx_t color_cal;
+    bool                cal_resume_pending;
+    char                cal_resume_reason[24];
 #endif
 #if ZVP_FEAT_PALETTE
     zvp_palette_ctx_t palette;
@@ -573,6 +580,9 @@ typedef struct zvp_runtime {
     volatile uint32_t remote_cmd_pending;
     volatile uint32_t remote_cmd_type;
     volatile int32_t  remote_cmd_arg;
+    volatile uint32_t remote_rename_pending;
+    uint8_t           remote_rename_slot;
+    char              remote_rename_name[32];
     uint8_t           remote_seq_kind;
     uint8_t           remote_seq_step;
     uint64_t          remote_seq_next_ms;
@@ -604,9 +614,12 @@ typedef struct zvp_runtime {
     zvp_shutter_burst_tracker_t shutter_burst;
 #endif
     volatile bool     power_off_seen;
+    /* 自动省电 / 系统挂起 (UBbSuspend / MprIf::Suspend) 静默标志 (Issue #152) */
+    volatile bool     suspend_active;
+    volatile uint64_t suspend_enter_ms;
     volatile uint32_t power_resume_seq;
     volatile uint64_t power_resume_ms;
-    /* 休眠/息屏唤醒静默窗口截止时刻：窗口内暂缓 viewUnified2 预览与快门音热重构等原生调用 (Issue #152) */
+    /* 休眠/息屏唤醒静默窗口截止时刻：窗口内暂缓 LUT / 校色 / viewUnified2 预览与快门音热重构等调用 (Issue #152) */
     uint64_t wake_quiet_until_ms;
     uint32_t handled_power_resume_seq;
     uint32_t handled_audio_resume_seq;
@@ -660,6 +673,10 @@ bool zvp_runtime_is_bypassed(void);
 bool zvp_runtime_is_power_quiescing(void);
 void zvp_runtime_save_prefs(void);
 void zvp_runtime_reset_prefs(void);
+#if ZVP_FEAT_HIRES
+void zvp_runtime_arm_hires_trial(uint64_t now_ms);
+void zvp_runtime_clear_hires_trial(const char *reason);
+#endif
 int  zvp_runtime_full_reset_cb(void *user_data);
 int  zvp_runtime_sync_zoom_backup(void);
 void zvp_runtime_ui_frame_tick(void);
@@ -672,8 +689,11 @@ int  zvp_runtime_inject_input_event(uint32_t ev_id);
 void zvp_runtime_set_virtual_shutter(bool s1_down, bool s2_down);
 int  zvp_runtime_apply_profile(uint8_t slot_idx, const char *src);
 int  zvp_runtime_capture_profile(uint8_t slot_idx, const char *src);
+int  zvp_runtime_rename_profile(uint8_t slot_idx, const char *name);
 int  zvp_runtime_set_auto_restore_profile(uint8_t slot_idx);
 bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg);
+bool zvp_runtime_enqueue_remote_rename(uint8_t slot_idx, const char *name);
+void zvp_ui_toggle_profiles_quick(zvp_ui_t *ui, zvp_runtime_t *rt);
 #if !defined(ZVP_HOST_TEST)
 void *zvp_bridge_clone_param_int(int val);
 void  zvp_bridge_destroy_param(void *param);

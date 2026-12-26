@@ -43,6 +43,8 @@ void zvp_profiles_init_defaults(zvp_profiles_store_t *st)
     st->slots[0].hires_mode = ZVP_PROF_HIRES_HD_8B420_100M;
     st->slots[0].opengate_mode = ZVP_PROF_OPENGATE_BIN_30P;
     st->slots[0].rec_tally_enabled = 1u;
+    st->slots[0].skip_sq_enabled = 1u;
+    st->slots[0].wifi_share_enabled = 0u;
 
     /* Slot 1: Portrait (4:5 + Rule of 3rds + Stock Video) */
     st->slots[1].valid = 1u;
@@ -57,6 +59,8 @@ void zvp_profiles_init_defaults(zvp_profiles_store_t *st)
     st->slots[1].hires_mode = 0u;
     st->slots[1].opengate_mode = ZVP_PROF_OPENGATE_OFF;
     st->slots[1].rec_tally_enabled = 1u;
+    st->slots[1].skip_sq_enabled = 1u;
+    st->slots[1].wifi_share_enabled = 0u;
 
     /* Slot 2: Cinema 10-bit 4:2:2 (16:9 + Frame + Rec Lock BOTH + 4.9K 200M + Tally) */
     st->slots[2].valid = 1u;
@@ -71,12 +75,16 @@ void zvp_profiles_init_defaults(zvp_profiles_store_t *st)
     st->slots[2].hires_mode = ZVP_PROF_HIRES_49K_200M;
     st->slots[2].opengate_mode = ZVP_PROF_OPENGATE_OFF;
     st->slots[2].rec_tally_enabled = 1u;
+    st->slots[2].skip_sq_enabled = 1u;
+    st->slots[2].wifi_share_enabled = 0u;
 
     /* Slot 3: Custom (clean defaults, ready to save current settings) */
     st->slots[3].valid = 1u;
     snprintf(st->slots[3].name, sizeof(st->slots[3].name), "%s",
              ZVP_TR("自定义", "Custom", "Tuy Chinh", "カスタム", "กำหนดเอง", "Kustom", "自訂"));
     st->slots[3].rec_tally_enabled = 1u;
+    st->slots[3].skip_sq_enabled = 0u;
+    st->slots[3].wifi_share_enabled = 0u;
 }
 
 bool zvp_profiles_sanitize(zvp_profiles_store_t *st)
@@ -138,6 +146,8 @@ bool zvp_profiles_sanitize(zvp_profiles_store_t *st)
         }
         s->aspect_enabled = s->aspect_enabled ? 1u : 0u;
         s->rec_tally_enabled = s->rec_tally_enabled ? 1u : 0u;
+        s->skip_sq_enabled = s->skip_sq_enabled ? 1u : 0u;
+        s->wifi_share_enabled = s->wifi_share_enabled ? 1u : 0u;
     }
     return changed;
 }
