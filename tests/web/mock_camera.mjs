@@ -18,6 +18,9 @@ export function startMock({ pageHtml, fixturesDir, port = 0 }) {
     {id: 1, key: 'zve10m2-st', name: 'ST', fav: false},
     {id: 2, key: 'zve10m2-pt', name: 'PT', fav: true},
   ] };
+  remote.live={temp_box:376,temp_batt:318,rec:0,prof_act:1};
+  remote.lens={fresh:1,ready:1,mode:1,step:2,focal:350,bar:4,wb:1,awb:0,can_awb:1,can_step:1,last:0,rc:0};
+  remote.color={owner:0,last:0,rc:0,values:[10,...Array(12).fill(0)],events:[]};
   let config = {
     wifi_mode: 0, ap_channel: 149, http_port: 8080, http_pin: '',
     ftp_enabled: 0, ftp_auto_push: 0, ftp_include_raw: 0,
@@ -65,10 +68,35 @@ export function startMock({ pageHtml, fixturesDir, port = 0 }) {
       return res.end(b);
     }
 
+    if (p === '/api/remote/lens') {
+      const l=remote.lens;
+      if(req.method==='GET')return sendJson(res,{ok:true,...l});
+      const {cmd,seq}=JSON.parse(await readBody(req));
+      if(!l.ready||remote.busy)return sendJson(res,{ok:false});
+      l.last=seq;
+      if(cmd==='near'||cmd==='far')l.bar+=cmd==='near'?-1:1;
+      else l.awb=+(cmd==='lock');
+      return sendJson(res,{ok:true});
+    }
+    if (p === '/api/remote/color') {
+      const c=remote.color,it=remote.luts[remote.active];
+      if(req.method==='GET')return sendJson(res,{ok:true,slot:it.id,key:it.key,name:it.name,
+        editing:!!c.owner,mine:c.owner===Number(q.get('owner'))&&!!c.owner,last:c.last,rc:c.rc,
+        params:it.id?c.values.map((value,id)=>({id,value,min:id?-9:1,max:id?9:20,zero:id?0:1})):[]});
+      const o=JSON.parse(await readBody(req));c.events.push(o);
+      if(remote.busy||!it.id||o.key!==it.key||o.slot!==it.id||(c.owner&&c.owner!==o.owner))return sendJson(res,{ok:false});
+      if(!c.owner)c.backup=c.values.slice();
+      c.owner=o.owner;c.last=o.seq;
+      if(o.cmd==='preview')c.values[o.param]=o.value;
+      if(o.cmd==='reset')c.values=[10,...Array(12).fill(0)];
+      if(o.cmd==='cancel')c.values=c.backup;
+      if(['save','cancel'].includes(o.cmd))c.owner=0;
+      return sendJson(res,{ok:true});
+    }
     if (p === '/api/remote/luts') return sendJson(res, {ok: true, items: remote.luts});
     if (p === '/api/remote/status') return sendJson(res, {
       ok: true, lut_sel: remote.active, lut_name: remote.luts[remote.active].name,
-      profiles: ['TikTok Doc', 'Chan Dung', 'Quay 10-bit', 'Custom'], prof_auto: 1,
+      profiles: ['TikTok Doc', 'Chan Dung', 'Quay 10-bit', 'Custom'], prof_auto: 1, ...remote.live,
     });
     if (p === '/api/remote/cmd' && req.method === 'POST') {
       const o = JSON.parse(await readBody(req));

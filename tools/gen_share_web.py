@@ -195,6 +195,11 @@ def page_parts(folder: str) -> tuple[str, str, str]:
     css = minify_css(read(os.path.join(folder, "app.css")))
     js = read(os.path.join(folder, "app.js"))
     if folder != WEB:
+        html = html.replace("<!--STUDIO_EXTRA-->", read(os.path.join(folder, "studio.html")))
+        for module in ("studio", "gallery"):
+            base = os.path.join(folder, module)
+            css += minify_css(read(base + ".css"))
+            js += "\n;\n" + read(base + ".js")
         # Share the upstream ZIP encoder, not a second (eventually divergent) copy.
         upstream = read(os.path.join(WEB, "app.js"))
         encoder = upstream[upstream.index("var CRC_TABLE ="):upstream.index("function downloadOne(")]

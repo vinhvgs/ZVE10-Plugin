@@ -655,6 +655,18 @@ bool zvp_hal_is_playback_open(void)
 #endif
 }
 
+/* Unknown capture state must not be treated as standby by remote controls. */
+bool zvp_hal_capture_state_available(void)
+{
+#if defined(ZVP_HOST_TEST)
+    return false;
+#else
+    (void)zvp_hal_sony_ensure_syms();
+    return sony_ensure_bk_syms() && s_sony_syms.wrap_ctor && s_sony_syms.wrap_dtor &&
+           s_sony_syms.is_rec && s_sony_syms.is_pb_open;
+#endif
+}
+
 bool zvp_hal_is_movie_recording(void)
 {
 #if defined(ZVP_HOST_TEST)

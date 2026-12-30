@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "zvp_runtime.h"
+#include "zvp_remote_lens.h"
 #include "zvp_share_web.h"
 #include "zvp_share_ra.h"
 #include "zvp_share_tls.h"
@@ -1014,6 +1015,60 @@ static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, ch
     return (n > 0) ? (((size_t)n < cap) ? (size_t)n : (cap - 1u)) : 0u;
 }
 
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+static size_t build_remote_color_json(const char *query, char *out, size_t cap)
+{
+    zvp_color_snapshot_t s;
+    zvp_runtime_color_snapshot(&s);
+    char owner[24] = {0}, expected[24];
+    (void)extract_query_param(query, "owner", owner, sizeof(owner));
+    snprintf(expected, sizeof(expected), "%d", (int)s.owner);
+    char key[2 * ZVP_LUT_ID_BYTES + 1], name[2 * ZVP_LUT_NAME_BYTES + 1];
+    json_esc_str(s.key, key, sizeof(key));
+    json_esc_str(s.name, name, sizeof(name));
+    int n = snprintf(out, cap,
+        "{\"ok\":true,\"slot\":%d,\"key\":\"%s\",\"name\":\"%s\",\"editing\":%s,"
+        "\"mine\":%s,\"blocked\":%s,\"last\":%d,\"rc\":%d,\"params\":[",
+        (int)s.slot, key, name, s.owner ? "true" : "false",
+        s.owner && !strcmp(owner, expected) ? "true" : "false", s.blocked ? "true" : "false", (int)s.last, (int)s.rc);
+    if (n < 0 || (size_t)n >= cap) return 0u;
+    size_t pos = (size_t)n;
+    for (int i = 0; s.slot && i < ZVP_LUT_PARAM_COUNT; ++i) {
+        const zvp_color_param_t *p = &s.params[i];
+        n = snprintf(out + pos, cap - pos,
+                     "%s{\"id\":%d,\"value\":%d,\"min\":%d,\"max\":%d,\"zero\":%d}",
+                     i ? "," : "", i, p->value, p->min, p->max, p->zero);
+        if (n < 0 || (size_t)n >= cap - pos) return 0u;
+        pos += (size_t)n;
+    }
+    if (cap - pos < 3u) return 0u;
+    memcpy(out + pos, "]}", 3u);
+    return pos + 2u;
+}
+
+static bool enqueue_remote_color_json(const char *body)
+{
+    zvp_color_request_t r = {0};
+    char cmd[12];
+    if (body[strspn(body, " \r\n\t")] != '{' || !strchr(body, '}') ||
+        !extract_json_str_val(body, "cmd", cmd, sizeof(cmd)) ||
+        !extract_json_str_val(body, "key", r.key, sizeof(r.key)) ||
+        !extract_json_int_val(body, "slot", &r.slot) ||
+        !extract_json_int_val(body, "seq", &r.seq) ||
+        !extract_json_int_val(body, "owner", &r.owner)) return false;
+    if (!strcmp(cmd, "preview")) {
+        r.op = ZVP_COLOR_PREVIEW;
+        if (!extract_json_int_val(body, "param", &r.param) ||
+            !extract_json_int_val(body, "value", &r.value)) return false;
+    } else if (!strcmp(cmd, "reset")) r.op = ZVP_COLOR_RESET;
+    else if (!strcmp(cmd, "save")) r.op = ZVP_COLOR_SAVE;
+    else if (!strcmp(cmd, "cancel")) r.op = ZVP_COLOR_CANCEL;
+    else if (!strcmp(cmd, "keep")) r.op = ZVP_COLOR_KEEP;
+    else return false;
+    return zvp_runtime_enqueue_color(&r);
+}
+#endif
+
 static size_t build_remote_luts_json(char *out, size_t cap)
 {
     static const char prefix[] = "{\"ok\":true,\"items\":[";
@@ -1373,6 +1428,20 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
             cont = send_simple_resp(cfd, 200, "OK", "application/json",
                                     resp, (size_t)rn, NULL, keep_alive, false);
         }
+    } else if (is_get && strcmp(target, "/api/remote/lens") == 0) {
+        size_t len = zvp_lens_json((char *)io_buf, io_cap);
+        cont = send_simple_resp(cfd, 200, "OK", "application/json", io_buf, len,
+                                "Cache-Control: no-store\r\n", keep_alive, is_head);
+    } else if (strcmp(method, "POST") == 0 && strcmp(target, "/api/remote/lens") == 0) {
+        char action[12] = {0};
+        int32_t seq = 0;
+        bool queued = body_have && body_have == content_len && strlen(body) == body_have &&
+                      body[0] == '{' && body[body_have-1u] == '}' &&
+                      extract_json_str_val(body, "cmd", action, sizeof(action)) &&
+                      extract_json_int_val(body, "seq", &seq) && zvp_lens_request(action, seq);
+        const char *reply = queued ? "{\"ok\":true}" : "{\"ok\":false}";
+        cont = send_simple_resp(cfd, 200, "OK", "application/json", reply, strlen(reply),
+                                "Cache-Control: no-store\r\n", keep_alive, false);
     } else if (is_get && strcmp(target, "/api/remote/status") == 0) {
         char rs[8] = { 0 };
         (void)extract_query_param(query, "rescan", rs, sizeof(rs));
@@ -1381,6 +1450,18 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
                                 io_buf, rlen,
                                 "Cache-Control: no-store, no-cache, must-revalidate, max-age=0\r\n",
                                 keep_alive, is_head);
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    } else if (is_get && strcmp(target, "/api/remote/color") == 0) {
+        size_t len = build_remote_color_json(query, (char *)io_buf, io_cap);
+        cont = send_simple_resp(cfd, 200, "OK", "application/json; charset=utf-8",
+                                io_buf, len, "Cache-Control: no-store\r\n", keep_alive, is_head);
+    } else if (!strcmp(method, "POST") && !strcmp(target, "/api/remote/color")) {
+        bool queued = body_have == content_len && strlen(body) == body_have &&
+                      enqueue_remote_color_json(body);
+        const char *resp = queued ? "{\"ok\":true}" : "{\"ok\":false}";
+        cont = send_simple_resp(cfd, 200, "OK", "application/json", resp, strlen(resp),
+                                "Cache-Control: no-store\r\n", keep_alive, false);
+#endif
     } else if (is_get && strcmp(target, "/api/remote/luts") == 0) {
         size_t llen = build_remote_luts_json((char *)io_buf, io_cap);
         cont = send_simple_resp(cfd, 200, "OK", "application/json; charset=utf-8",

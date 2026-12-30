@@ -656,3 +656,144 @@ describe('Vietnamese CUSTOM: Gallery Pro and Remote', () => {
     await t.close();
   });
 });
+
+
+test('Gallery Pro: marks persist, filter together and sort in grid and table', async () => {
+  const t = await open('vi-pro');
+  const {page} = t;
+  const card = page.locator('.item').nth(2);
+  const path = await card.getAttribute('data-path');
+  await card.locator('.gp-stars').selectOption('5');
+  await card.locator('.gp-label').selectOption('3');
+  await page.reload();
+  await page.waitForSelector('.item');
+  for(const sort of ['rating','label']) {
+    await page.selectOption('#sort-sel',sort);
+    assert.equal(await page.locator('.item').first().getAttribute('data-path'),path);
+  }
+  await page.click('#gp-tools summary');
+  await page.selectOption('#gp-rating','5');
+  await page.selectOption('#gp-color','2');
+  assert.equal(await page.locator('.item').count(),0);
+  await page.selectOption('#gp-color','3');
+  assert.equal(await page.locator('.item').count(),1);
+  await page.selectOption('#view-sel','tbl');
+  await page.selectOption('.trow .gp-stars','0');
+  assert.equal(await page.locator('.trow').count(),0);
+  await t.close();
+});
+
+test('Gallery Pro: mobile comparison 2–4, independent original links, back to two', async () => {
+  const t = await open('vi-pro',{device:{viewport:{width:390,height:844}}});
+  const {page} = t;
+  for(const count of [2,3,4,2]) {
+    const names = await page.evaluate(n => {
+      const photos = viewList.filter(it=>it.kind==='jpg').slice(0,n);
+      galSel = Object.fromEntries(photos.map(it=>[it.path,1]));renderSel();
+      return photos.map(it=>it.name);
+    },count);
+    await page.click('#btn-cmp');
+    assert.equal(await page.locator('#cmp-mod .cmp-pane').count(),count);
+    assert.deepEqual(await page.locator('#cmp-mod a').evaluateAll(links=>links.map(a=>a.download)),names);
+    const [dl] = await Promise.all([page.waitForEvent('download'),page.click('#cmp-dl-'+(count-1))]);
+    assert.equal(dl.suggestedFilename(),names[count-1]);
+    await page.keyboard.press('Escape');
+  }
+  await t.close();
+});
+
+test('Gallery Pro: explicit EXIF scan caps requests and filters parsed ISO', async () => {
+  const t = await open('vi-pro');
+  const {page} = t;
+  const ranges=[];
+  await page.route('**/api/file?*',route=>{
+    ranges.push(route.request().headers().range);
+    // Little-endian TIFF with ISO 400 in IFD0.
+    return route.fulfill({status:206,body:Buffer.from('49492a0008000000010027880300010000009001000000000000','hex')});
+  });
+  await page.evaluate(()=>{
+    const photo=items.find(it=>it.kind==='jpg');
+    items=Array.from({length:30},(_,i)=>({...photo,path:photo.path+i}));applyFilters();
+  });
+  await page.click('#gp-tools summary');
+  assert.equal(ranges.length,0);
+  await page.click('#gp-scan');
+  await page.waitForFunction(()=>document.getElementById('gp-status').textContent.includes('24/24 có'));
+  assert.equal(ranges.length,24);
+  assert.ok(ranges.every(v=>v==='bytes=0-65535'));
+  await page.selectOption('#gp-iso','ISO 400');
+  assert.equal(await page.locator('.item').count(),24);
+  await t.close();
+});
+
+test('Gallery Pro: dated folder preserves equal-size conflict and retries failed file only', async () => {
+  const t = await open('vi-pro');
+  const {page} = t;
+  const expected = await page.evaluate(()=>{
+    const photos=viewList.filter(it=>it.kind==='jpg').slice(0,2);
+    galSel=Object.fromEntries(photos.map(it=>[it.path,1]));
+    window.writes=[];
+    let fail=true;
+    dirHandle={async getDirectoryHandle(day){return {
+      async getFileHandle(name,opts){
+        if(name===photos[0].name)return {getFile:async()=>({size:photos[0].size})};
+        if(!opts?.create)throw new DOMException('missing','NotFoundError');
+        if(fail && name===photos[1].name){fail=false;throw new Error('disk');}
+        let bytes=0;
+        return {getFile:async()=>({size:0}),createWritable:async()=>({
+          write:async buf=>{bytes+=buf.length;},close:async()=>writes.push([day,name,bytes]),abort:async()=>{}
+        })};
+      }
+    };}};
+    renderSel();
+    return photos.map((it,i)=>[it.date,i?it.name:it.name.replace(/\.JPG$/,' (1).JPG'),it.size]);
+  });
+  await page.click('#btn-dl-main');
+  await page.waitForFunction(()=>!dlAbort && !document.getElementById('gp-retry').hidden);
+  await page.click('#gp-retry');
+  await page.waitForFunction(()=>!dlAbort && document.getElementById('gp-retry').hidden);
+  assert.deepEqual(await page.evaluate(()=>writes),expected);
+  await t.close();
+});
+
+test('Color Studio: 13 controls, coalesced previews, rollback, reset and save', async()=>{
+  const t=await open('vi-pro',{device:{viewport:{width:390,height:844}}});
+  const {page,mock}=t;page.setDefaultTimeout(6500);
+  await page.click('#t-color');await page.selectOption('#cs-lut','1');
+  await page.waitForSelector('#cs-p0');assert.equal(await page.locator('#cs-sliders input').count(),13);
+  await page.evaluate(()=>{for(const v of [9,8,7]){const r=document.querySelector('#cs-p0');r.value=v;r.dispatchEvent(new Event('input'));}});
+  await page.waitForSelector('#cs-save:enabled');assert.equal(mock.remote.color.events.length,1);
+  assert.equal(await page.textContent('#cs-o0'),'70%');assert.equal(mock.remote.color.values[0],7);
+  await page.click('#t-live');assert.ok(await page.isVisible('#v-color'));
+  await page.click('#cs-cancel');await page.waitForFunction(()=>el('cs-o0').textContent==='100%');
+  await page.click('#cs-reset');await page.waitForSelector('#cs-save:enabled');
+  await page.locator('#cs-p1').press('ArrowRight');await page.waitForSelector('#cs-save:enabled');
+  await page.click('#cs-save');await page.waitForFunction(()=>el('cs-state').textContent==='Đã đồng bộ');
+  assert.equal(mock.remote.color.values[1],1);assert.equal(mock.remote.color.owner,0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await t.close();
+});
+test('Color Studio: a second client cannot edit the active draft',async()=>{
+  const t=await open('vi-pro');t.mock.remote.active=1;t.mock.remote.color.owner=22;
+  await t.page.click('#t-color');await t.page.waitForSelector('#cs-p0:disabled',{timeout:3500});
+  assert.ok(await t.page.isDisabled('#cs-save'));assert.ok(await t.page.isDisabled('#cs-lut'));await t.close();
+});
+test('Dashboard: units, temperature warning, stopwatch, loss of connection',async()=>{
+  const t=await open('vi-pro');const {page}=t;page.setDefaultTimeout(7500);
+  await page.click('#t-live');await page.waitForFunction(()=>el('live-box').textContent==='37.6 °C');
+  assert.match(await page.textContent('#live-profile'),/Chan Dung/);
+  await page.fill('#live-box-max','36');await page.locator('#live-box-max').press('Tab');
+  assert.match(await page.textContent('#live-alert'),/Thân máy/);
+  await page.selectOption('#live-range','60');await page.click('#live-start');
+  await page.waitForFunction(()=>el('live-clock').textContent!=='00:00:00');await page.click('#live-start');
+  await page.route('**/api/remote/status',r=>r.abort());await page.waitForFunction(()=>el('live-link').textContent==='Ngoại tuyến');
+  assert.equal(await page.textContent('#live-box'),'—');await t.close();
+});
+test('Remote: MF one step, AWB confirmation, recording locks',async()=>{
+  const t=await open('vi-pro');const {page,mock}=t;page.setDefaultTimeout(6000);
+  await page.click('#t-rem');await page.click('#lens-near');await page.waitForFunction(()=>el('lens-meta').textContent.includes('3/10'));
+  assert.equal(mock.remote.lens.bar,3);await page.click('#lens-awb');
+  await page.waitForFunction(()=>el('lens-result').textContent.includes('Đã xác nhận'));
+  assert.equal(mock.remote.lens.awb,1);Object.assign(mock.remote.lens,{rec:1,ready:0});
+  await page.waitForFunction(()=>el('lens-state').textContent==='Đang REC');
+  assert.ok(await page.isDisabled('#lens-awb'));assert.ok(await page.isDisabled('#lens-far'));await t.close();
+});

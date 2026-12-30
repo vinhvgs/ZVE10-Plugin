@@ -1,0 +1,30 @@
+#gp-tools{margin:0 14px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-size:12px;color:var(--sub)}
+#gp-tools summary{cursor:pointer;padding:11px;color:var(--fg);overflow-wrap:anywhere}
+#gp-active,#gp-retry{color:var(--ac)}
+.gp-row,.gp-edit{display:flex;gap:6px;align-items:center}
+.gp-row{flex-wrap:wrap;padding:0 10px 10px}
+.gp-row .sel-in{max-width:100%;min-height:34px}
+.gp-edit{padding:0 5px 5px;gap:3px}
+.tbl .gp-edit{min-width:126px;padding:4px 0 0}
+.gp-edit select{background:var(--card);border:1px solid var(--bd);color:var(--sub);border-radius:7px;flex:1;min-width:0;height:32px;padding:0;font-size:11px;cursor:pointer}
+.gp-edit .gp-label{flex:1.25}
+.gp-edit .gp-stars:not([data-level="0"]){color:var(--gd)}
+.gp-label[data-level="1"]{--label:#ff8080}.gp-label[data-level="2"]{--label:#ffd45a}.gp-label[data-level="3"]{--label:#66de95}.gp-label[data-level="4"]{--label:#71bcff}.gp-label[data-level="5"]{--label:#ce9aff}
+.gp-edit .gp-label:not([data-level="0"]){color:var(--label);border-color:var(--label)}
+#gal-body .favb,#gal-body .dld{bottom:71px}
+#gal-body .sm .favb,#gal-body .sm .dld{bottom:65px}
+#gp-folder[hidden],#gp-retry[hidden]{display:none}
+#gp-folder{align-self:center;font-size:12px;padding:7px}
+#cmp-mod .gp-many{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#cmp-mod .cmp-pane{min-width:0}
+.cmp-info span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+@media(max-width:680px){
+  #cmp-mod .cmp-grid{overflow-y:auto;gap:5px;padding-bottom:max(64px,env(safe-area-inset-bottom))}
+  #cmp-mod .cmp-pane{min-height:195px}
+  #cmp-mod .gp-many{grid-template-rows:repeat(2,minmax(195px,1fr))}
+  #cmp-mod .cmp-info{padding:5px;gap:4px;justify-content:flex-start}
+  #cmp-mod .cmp-info span:first-child{width:100%}
+  #cmp-mod .btn,.gp-edit select{min-height:36px}
+  #gal-body{padding-bottom:150px}
+  #dock{max-height:42vh;overflow:auto;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+}

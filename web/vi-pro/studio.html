@@ -1,0 +1,26 @@
+<section id="v-color" class="panel studio">
+<div class="st-head"><div><small>MÀU SẮC / ZV-E10</small><h2>Color Studio</h2></div><span class="st-pill" id="cs-state" role="status">Đang kết nối</span></div>
+<div class="card"><div class="st-row"><label for="cs-lut">LUT trên máy</label><select class="sel-in" id="cs-lut" disabled></select><button class="btn" id="cs-refresh">Đọc lại</button></div>
+<p class="st-note" id="cs-info">Chọn LUT để chỉnh màu. Xem kết quả trên màn hình máy ảnh.</p></div>
+<div id="cs-sliders"></div>
+<div class="st-actions"><button class="btn" id="cs-reset" disabled>Mặc định LUT</button><button class="btn" id="cs-cancel" disabled>Hoàn tác</button><button class="btn pri" id="cs-save" disabled>Lưu vào LUT</button></div>
+<p class="st-note">Chỉ nút Lưu ghi tinh chỉnh vào LUT đang dùng, không tạo profile mới. Bản xem thử tự hoàn tác sau 40 giây không liên lạc. Hai trục màu chỉ chỉnh LUT, không đổi cân bằng trắng gốc của Sony.</p>
+</section>
+<section id="v-live" class="panel studio">
+<div class="st-head"><div><small>GIÁM SÁT / ZV-E10</small><h2>Live Studio</h2></div><span class="st-pill" id="live-link" role="status">Đang kết nối</span></div>
+<div class="st-grid">
+<div class="card"><small>THÂN MÁY · ƯỚC TÍNH</small><strong id="live-box">—</strong><span id="live-rate">Chưa đủ dữ liệu</span></div>
+<div class="card"><small>PIN</small><strong id="live-batt">—</strong><span id="live-rec">REC chưa rõ</span></div>
+<div class="card"><small>ĐỒNG HỒ PHIÊN</small><strong id="live-clock">00:00:00</strong><div class="st-row"><button class="btn sm" id="live-start">Bắt đầu</button><button class="btn sm" id="live-clear">Đặt lại</button></div></div>
+</div>
+<div id="live-alert" role="alert" hidden></div>
+<div class="card"><div class="st-head"><div class="st-row"><span class="st-body">Thân máy</span><span class="st-battery">Pin</span></div><select class="sel-in" id="live-range" aria-label="Thời gian biểu đồ"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option></select></div>
+<canvas id="live-chart" role="img" aria-label="Biểu đồ nhiệt độ theo thời gian"></canvas>
+<div class="st-row"><label>Thân máy ≥ <input id="live-box-max" type="number" min="25" max="80" value="50"> °C</label><label>Pin ≥ <input id="live-batt-max" type="number" min="25" max="80" value="45"> °C</label><label><input id="live-sound" type="checkbox"> Báo âm trên trình duyệt</label></div>
+<p class="st-note">Ngưỡng nhắc cá nhân, không phải giới hạn an toàn của Sony. Cảnh báo khi thân máy tăng ≥ 3 °C trong 5 phút. Giữ trang mở để giám sát. Đồng hồ độc lập với TikTok và REC.</p></div>
+<div class="card"><h3 id="live-profile">Profile · —</h3><div class="st-row"><span id="live-look">LUT · —</span><button class="btn" onclick="swTab(3)">Chỉnh màu</button><button class="btn" onclick="swTab(2)">Điều khiển máy</button></div><div class="st-row" id="live-quick"></div></div>
+</section>
+<template id="lens-template"><h3>Ống kính &amp; cân bằng trắng <span id="lens-state" class="st-pill">Đang đọc</span></h3>
+<p id="lens-meta" class="st-note">Chờ máy ảnh</p><div class="st-row"><button class="btn" id="lens-near" disabled>Nét gần hơn</button><button class="btn" id="lens-far" disabled>Nét xa hơn</button><button class="btn" id="lens-awb" disabled>Khóa AWB</button></div>
+<p class="st-note" id="lens-note">Chuyển ống kính sang MF để tinh chỉnh từng bước. Dùng WB tự động để khóa màu.</p><p id="lens-result" role="status"></p>
+</template>

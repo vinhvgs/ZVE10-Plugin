@@ -1139,6 +1139,19 @@ void zvp_fb_preset_clear(zvp_fb_ctx_t *ctx)
     fb_log(ctx, "[fb] preset cleared");
 }
 
+/* Web control never changes the user's AF setting or enters a capture sequence. */
+int zvp_fb_step_mf_only(zvp_fb_ctx_t *ctx, zvp_fb_dir_t dir, uint64_t now_ms)
+{
+    if (!ctx || !ctx->initialized || !ctx->ops.step_focus_start ||
+        (dir != ZVP_FB_DIR_NEAR_TO_FAR && dir != ZVP_FB_DIR_FAR_TO_NEAR)) return -EINVAL;
+    if (ctx->state != ZVP_FB_STATE_IDLE || ctx->homing || ctx->auto_bracket ||
+        ctx->auto_three || ctx->preset_active || ctx->preset_add_pending ||
+        ctx->manual_step_pending || ctx->shutter_keys_held || ctx->drive_active) return -EBUSY;
+    if (!zvp_fb_poll_lens(ctx, now_ms) || !ctx->lens.has_electronic_lens || ctx->lens.in_playback ||
+        !ctx->lens.focus_mode_valid || ctx->lens.focus_mode != ZVP_FB_FOCUS_MODE_MF) return -ENODEV;
+    return fb_begin_manual_step(ctx, dir, now_ms);
+}
+
 int zvp_fb_manual_step_once(zvp_fb_ctx_t *ctx, zvp_fb_dir_t dir, uint64_t now_ms)
 {
     if (!ctx || !ctx->initialized || !ctx->ops.step_focus_start) {

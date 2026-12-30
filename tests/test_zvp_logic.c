@@ -7227,6 +7227,29 @@ static void test_focus_bracketing_logic(void)
            g_mock_fb.step_stop_calls == 0);
     assert(g_mock_fb.last_step_dir == ZVP_FB_DIR_NEAR_TO_FAR);
 
+    /* Remote focus is strictly MF-only; never auto-switch or fire the shutter. */
+    {
+        zvp_fb_ctx_t remote;
+        zvp_fb_init(&remote, &ops);
+        int modes = g_mock_fb.focus_mode_set_calls;
+        int steps = g_mock_fb.step_start_calls;
+        uint32_t shutters = g_mock_fb.s1_press_cnt;
+        g_mock_fb.lens.focus_mode = ZVP_FB_FOCUS_MODE_AF;
+        assert(zvp_fb_step_mf_only(&remote, ZVP_FB_DIR_NEAR_TO_FAR, 7800u) < 0);
+        g_mock_fb.lens.focus_mode = ZVP_FB_FOCUS_MODE_MF;
+        g_mock_fb.lens.in_playback = true;
+        assert(zvp_fb_step_mf_only(&remote, ZVP_FB_DIR_NEAR_TO_FAR, 7801u) < 0);
+        g_mock_fb.lens.in_playback = false;
+        remote.preset_add_pending = true;
+        assert(zvp_fb_step_mf_only(&remote, ZVP_FB_DIR_NEAR_TO_FAR, 7802u) < 0);
+        remote.preset_add_pending = false;
+        assert(zvp_fb_step_mf_only(&remote, ZVP_FB_DIR_NEAR_TO_FAR, 7803u) == 0);
+        assert(zvp_fb_step_mf_only(&remote, ZVP_FB_DIR_NEAR_TO_FAR, 7804u) < 0);
+        zvp_fb_tick(&remote, 7803u + ZVP_FB_STEP_GAP_MS);
+        assert(remote.state == ZVP_FB_STATE_IDLE && g_mock_fb.step_start_calls == steps + 1);
+        assert(g_mock_fb.focus_mode_set_calls == modes && g_mock_fb.s1_press_cnt == shutters);
+    }
+
     /* 6. 切入 MF 失败必须直接报错中止（绝不吞错），并校验错误名格式化 */
     zvp_fb_ack_finished(&ctx);
     g_mock_fb.lens.focus_mode = ZVP_FB_FOCUS_MODE_AF;

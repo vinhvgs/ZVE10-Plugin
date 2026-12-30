@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "zvp_runtime.h"
+#include "zvp_remote_lens.h"
 #include "hal/zvp_hal.h"
 #include "zvp_module.h"
 #include "zvp_capture_probe.h"
@@ -1450,11 +1451,18 @@ static int save_profiles_store(void)
     return 0;
 }
 
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+#include "zvp_remote_color.inc"
+#endif
+
 int zvp_runtime_apply_profile(uint8_t slot_idx, const char *src)
 {
     if (slot_idx >= ZVP_PROFILE_SLOT_COUNT) {
         return -EINVAL;
     }
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    if (color_edit.owner) return -EBUSY;
+#endif
     const zvp_scene_profile_t *p = &g_rt.profiles.slots[slot_idx];
     if (!p->valid) {
         return -ENOENT;
@@ -1658,6 +1666,13 @@ bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg, const cha
                                      false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) {
         return false;
     }
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    if ((is_fav || cmd == ZVP_RCMD_SET_LUT || cmd == ZVP_RCMD_APPLY_PROFILE ||
+         cmd == ZVP_RCMD_SHUTTER || cmd == ZVP_RCMD_REC_TOGGLE) && zvp_runtime_color_busy()) {
+        __atomic_store_n(&g_rt.remote_cmd_pending, 0u, __ATOMIC_RELEASE);
+        return false;
+    }
+#endif
     __atomic_store_n(&g_rt.remote_cmd_type, (uint32_t)cmd, __ATOMIC_RELAXED);
     __atomic_store_n(&g_rt.remote_cmd_arg, arg, __ATOMIC_RELAXED);
 #if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
@@ -2692,6 +2707,15 @@ void zvp_runtime_handle_action_mask(uint32_t act_mask)
         return;
     }
 #if ZVP_FEAT_LUT
+#if ZVP_FEAT_FILE_SHARE
+    /* Local controls take priority, including actions arriving after color_tick. */
+    if (!quiescing && color_edit.owner && (act_mask & (ZVP_ACT_OPEN_LUT_DRAWER |
+        ZVP_ACT_TOGGLE_LUT_DRAWER | ZVP_ACT_TOGGLE_MENU | ZVP_ACT_TOGGLE_PALETTE))) {
+        color_edit.rc = color_restore();
+        if (!color_edit.rc) color_edit.rc = -ECANCELED;
+        color_publish(zvp_monotonic_ms());
+    }
+#endif
     if (act_mask & ZVP_ACT_CLOSE_LUT_DRAWER) {
         if (!quiescing) {
             zvp_logf("lut_drawer_close -> open=0");
@@ -3143,14 +3167,24 @@ static void runtime_on_animate_at(uint64_t now)
             }
         }
     }
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    color_tick(now);
+#endif
     remote_cmd_tick(now);
+#if ZVP_FEAT_FILE_SHARE
+    zvp_lens_tick(now);
+#endif
 #if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
     if (g_rt.share.http_running || g_rt.share.desired_enabled) {
         zvp_share_publish_remote_luts(&g_rt.lut);
     }
 #endif
 #if !defined(ZVP_HOST_TEST)
-    if (g_rt.rec_tally_enabled && g_rt.guard_cleared &&
+    bool watch_rec = g_rt.rec_tally_enabled;
+#if ZVP_FEAT_FILE_SHARE
+    watch_rec = watch_rec || g_rt.share.http_running;
+#endif
+    if (watch_rec && g_rt.guard_cleared &&
         (g_rt.last_tally_poll_ms == 0u || now < g_rt.last_tally_poll_ms ||
          (now - g_rt.last_tally_poll_ms) >= 150u)) {
         g_rt.last_tally_poll_ms = now;
@@ -3165,7 +3199,7 @@ static void runtime_on_animate_at(uint64_t now)
             g_rt.rec_tally_active = now_rec;
             zvp_ui_sync_overlay(&g_rt.ui);
         }
-    } else if (!g_rt.rec_tally_enabled && g_rt.rec_tally_active) {
+    } else if (!watch_rec && g_rt.rec_tally_active) {
         g_rt.rec_tally_active = false;
         zvp_ui_sync_overlay(&g_rt.ui);
     }
@@ -3586,7 +3620,7 @@ static bool runtime_needs_fast_tick(const zvp_runtime_t *rt, uint64_t now)
     if (!rt->guard_cleared) {
         return true;
     }
-    if (__atomic_load_n(&rt->remote_cmd_pending, __ATOMIC_RELAXED) == 2u ||
+    if (__atomic_load_n(&rt->remote_cmd_pending, __ATOMIC_RELAXED) >= 2u ||
         __atomic_load_n(&rt->remote_rename_pending, __ATOMIC_RELAXED) == 2u ||
         rt->remote_seq_kind != 0u) {
         return true;

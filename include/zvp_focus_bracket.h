@@ -263,6 +263,7 @@ void zvp_fb_tick(zvp_fb_ctx_t *ctx, uint64_t now_ms);
 bool zvp_fb_poll_lens(zvp_fb_ctx_t *ctx, uint64_t now_ms);
 
 /* 纯单步测试辅助（供 UI“微调测试”/实机标定用） */
+int  zvp_fb_step_mf_only(zvp_fb_ctx_t *ctx, zvp_fb_dir_t dir, uint64_t now_ms);
 int  zvp_fb_manual_step_once(zvp_fb_ctx_t *ctx, zvp_fb_dir_t dir, uint64_t now_ms);
 
 /* 手动预设对焦点：请求记录当前对焦位置。

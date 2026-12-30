@@ -145,6 +145,7 @@ int   zvp_hal_model_exec_ints(bool use_view_mgr,
 int   zvp_hal_still_rec_model_id(void);
 bool  zvp_hal_is_playback_open(void);
 bool  zvp_hal_is_movie_recording(void);
+bool  zvp_hal_capture_state_available(void);
 bool  zvp_hal_is_mr_mode(void);
 int   zvp_hal_mwrap_bk_read(int bkid, void *buf);
 int   zvp_hal_mwrap_bk_write(int bkid, const void *buf);

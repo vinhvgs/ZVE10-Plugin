@@ -11,6 +11,8 @@
 <div class="brand">ZV-E10 <span>Vinh · 0945972786</span></div>
 <div class="tabs">
 <button class="tab on" id="t-gal" onclick="swTab(0)">Thư viện</button>
+<button class="tab" id="t-color" onclick="swTab(3)">Color Studio</button>
+<button class="tab" id="t-live" onclick="swTab(4)">Live Studio</button>
 <button class="tab" id="t-cfg" onclick="swTab(1)">Wi-Fi / FTP</button>
 <button class="tab" id="t-rem" onclick="swTab(2)">Remote / Tether</button>
 </div>
@@ -40,6 +42,8 @@
 <option value="size_desc">Nặng nhất</option>
 <option value="size_asc">Nhẹ nhất</option>
 <option value="name_asc">Tên A→Z</option>
+<option value="rating">Sao cao nhất</option>
+<option value="label">Theo nhãn màu</option>
 </select>
 <select class="sel-in" id="date-sel" onchange="setDate(this.value)"><option value="">Tất cả ngày</option></select>
 <button class="chip on" id="btn-grp" onclick="toggleGrp()">Theo ngày</button>
@@ -51,6 +55,21 @@
 </select>
 <span class="stat" id="gal-stat"></span>
 </div>
+<details id="gp-tools">
+<summary>Gallery Pro 2.0 · Sao, màu và EXIF <span id="gp-active"></span></summary>
+<div class="gp-row">
+<select class="sel-in" id="gp-rating" aria-label="Lọc số sao" onchange="applyFilters()"></select>
+<select class="sel-in" id="gp-color" aria-label="Lọc nhãn màu" onchange="applyFilters()"></select>
+<button class="btn sm" onclick="galleryPro.reset()">Xóa bộ lọc Pro</button>
+<span>Sao và nhãn chỉ lưu trên trình duyệt này.</span>
+</div>
+<div class="gp-row">
+<button class="btn sm" id="gp-scan" onclick="galleryPro.scan()">Quét EXIF · tối đa 24 ảnh</button>
+<select class="sel-in" id="gp-iso" aria-label="Lọc ISO" onchange="applyFilters()"><option value="">Mọi ISO</option></select>
+<select class="sel-in" id="gp-lens" aria-label="Lọc ống kính" onchange="applyFilters()"><option value="">Mọi ống kính</option></select>
+<span id="gp-status" role="status">Chỉ quét ảnh đang hiển thị, tối đa 64 KiB/ảnh.</span>
+</div>
+</details>
 <div id="gal-body"></div>
 <div style="text-align:center;padding:16px;"><button class="btn" id="btn-more" onclick="loadMore()" style="display:none">Tải thêm</button></div>
 </div>
@@ -144,6 +163,7 @@
 </div>
 <div style="font-size:11px;color:var(--sub);margin-top:6px;" id="r-meta">LUT: --</div>
 </div>
+<div id="lens-controls" class="card"></div>
 <div class="card">
 <h3>Chụp / Quay &amp; Hẹn giờ</h3>
 <div class="inline2" style="margin-bottom:8px;">
@@ -241,7 +261,9 @@
 <span id="sel-cnt" style="font-size:12px;font-weight:600;">Đã chọn 0</span>
 <div style="display:flex;gap:5px;flex-wrap:wrap;">
 <button class="btn" onclick="clearSel()">Hủy</button>
-<button class="btn" id="btn-cmp" onclick="openCompare()" disabled>So sánh</button>
+<button class="btn" id="btn-cmp" onclick="openCompare()" disabled>So sánh (2–4)</button>
+<label id="gp-folder" hidden><input type="checkbox" id="gp-date" checked> Thư mục theo ngày</label>
+<button class="btn" id="gp-retry" hidden onclick="galleryPro.retry()">Thử lại</button>
 <button class="btn ok" onclick="pushSel()">Đẩy FTP</button>
 <button class="btn" onclick="openPsTip()">Lệnh PC</button>
 <button class="btn" id="dl-zip" onclick="downloadZip()" title="Gộp các tệp đã chọn (tối đa 256 MiB)">Tải ZIP</button>
@@ -289,7 +311,7 @@
 </div>
 <div class="modal" id="cmp-mod">
 <div class="mhead">
-<b>So sánh 2 ảnh HD (Chạm ảnh để Zoom 2.2x)</b>
+<b id="gp-title">So sánh ảnh HD</b>
 <button class="btn sm" onclick="closeCompare()">✕ Đóng</button>
 </div>
 <div class="cmp-grid">
@@ -313,6 +335,7 @@
 </div>
 </div>
 <div class="toast" id="toast"></div>
+<!--STUDIO_EXTRA-->
 <script>/*__ZVP_I18N__*/</script>
 <script>
 /*__ZVP_JS__*/</script>

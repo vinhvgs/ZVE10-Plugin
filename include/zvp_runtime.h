@@ -705,6 +705,30 @@ int  zvp_runtime_rename_profile(uint8_t slot_idx, const char *name);
 int  zvp_runtime_set_auto_restore_profile(uint8_t slot_idx);
 bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg, const char *lut_key);
 #if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+typedef enum {
+    ZVP_COLOR_PREVIEW, ZVP_COLOR_RESET, ZVP_COLOR_SAVE, ZVP_COLOR_CANCEL, ZVP_COLOR_KEEP
+} zvp_color_op_t;
+
+typedef struct {
+    zvp_color_op_t op;
+    int32_t slot, param, value, seq, owner;
+    char key[ZVP_LUT_ID_BYTES];
+} zvp_color_request_t;
+
+typedef struct {
+    int value, min, max, zero;
+} zvp_color_param_t;
+
+typedef struct {
+    int32_t slot, owner, last, rc;
+    char key[ZVP_LUT_ID_BYTES], name[ZVP_LUT_NAME_BYTES];
+    zvp_color_param_t params[ZVP_LUT_PARAM_COUNT];
+    bool blocked;
+} zvp_color_snapshot_t;
+
+bool zvp_runtime_color_busy(void);
+bool zvp_runtime_enqueue_color(const zvp_color_request_t *req);
+void zvp_runtime_color_snapshot(zvp_color_snapshot_t *out);
 void zvp_share_publish_remote_luts(const zvp_lut_ctx_t *lut);
 #endif
 bool zvp_runtime_enqueue_remote_rename(uint8_t slot_idx, const char *name);
