@@ -2026,6 +2026,9 @@ static void test_lut_core_and_bundle(void)
         zvp_lut_init(&ctx, &ops);
         assert(zvp_lut_boot_activate(&ctx) == 0);
         assert(!ctx.bundle_from_embedded && ctx.active_embed_kind == 1u);
+#else
+        /* CUSTOM without V1Fuji must not offer it as an embedded bundle. */
+        assert(idx_v1 == -1);
 #endif
 
 #if ZVP_FEAT_LUT_LEGACY_V2
