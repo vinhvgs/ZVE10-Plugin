@@ -42,6 +42,11 @@ typedef struct zvp_profiles_store {
     zvp_scene_profile_t slots[ZVP_PROFILE_SLOT_COUNT];
 } zvp_profiles_store_t;
 
+/* Profile v1 stores the v1.1.3 slot order. Keep it readable on rollback.
+ * The additional V3-only look occupies previously unused persisted slot 68. */
+#define ZVP_PROFILE_V3_DIGEST 0x9651320Eu
+uint32_t zvp_profile_lut_slot(uint32_t stored, uint32_t digest);
+uint32_t zvp_profile_lut_store(uint32_t slot, uint32_t digest);
 void   zvp_profiles_init_defaults(zvp_profiles_store_t *st);
 bool   zvp_profiles_sanitize(zvp_profiles_store_t *st);
 int    zvp_profiles_load_buf(zvp_profiles_store_t *st, const void *buf, size_t len);

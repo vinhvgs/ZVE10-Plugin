@@ -2,6 +2,7 @@
 #include "zvp_runtime.h"
 #include "zvp_share_web.h"
 #include "zvp_share_ra.h"
+#include "zvp_share_tls.h"
 #include <arpa/inet.h>
 #include <ctype.h>
 #include <dlfcn.h>
@@ -27,8 +28,6 @@ __asm__(".symver dlsym, dlsym@GLIBC_2.4");
 #define ZVP_HTTP_HDR_READ      (64u * 1024u)
 #define ZVP_HTTP_STACK_SZ      (192u * 1024u)
 #define ZVP_HTTP_SNDBUF_SZ     (1024 * 1024)
-#define ZVP_HTTP_KA_MAX_REQS   64
-#define ZVP_HTTP_KA_IDLE_MS   10000
 #define ZVP_THUMB_GRID_MAX    (192u * 1024u)
 #define ZVP_THUMB_PREV_MAX    (2u * 1024u * 1024u)
 
@@ -52,6 +51,15 @@ static zvp_share_ra_pt_ops_t s_ra_pt;
 
 static int s_listen_fd = -1;
 static volatile bool s_http_stop = false;
+/*
+ * 每个工作线程同一时刻只服务一条连接，所以「本线程当前这条连接的 TLS
+ * 会话」天然是线程局部的。放在这里而不是层层传参，是为了把改动压在十几
+ * 行以内：这个文件里 send_simple_resp 有 37 处调用，全部改签名既无法在
+ * 本机编译验证，也会与上游产生大面积冲突。accept 后置位，close 前清零，
+ * 两处都在同一个函数里，不存在悬垂。
+ */
+static __thread void *t_ssl;
+
 static int s_worker_started = 0;
 static pthread_t s_worker_tids[ZVP_HTTP_WORKERS];
 static zvp_share_ctx_t *s_http_ctx = NULL;
@@ -71,7 +79,8 @@ static int send_all(int fd, const void *buf, size_t len)
     size_t sent = 0u;
     int idle_waits = 0;
     while (sent < len && !s_http_stop) {
-        ssize_t n = send(fd, p + sent, len - sent, MSG_NOSIGNAL);
+        ssize_t n = t_ssl ? (ssize_t)zvp_tls_write(t_ssl, p + sent, len - sent)
+                          : send(fd, p + sent, len - sent, MSG_NOSIGNAL);
         if (n > 0) {
             sent += (size_t)n;
             idle_waits = 0;
@@ -322,27 +331,6 @@ static const char *find_header_ci(const char *hdrs, const char *name)
         p = eol + 2;
     }
     return NULL;
-}
-
-static bool header_value_contains_ci(const char *hdrs, const char *name, const char *needle)
-{
-    const char *v = find_header_ci(hdrs, name);
-    if (!v || !needle || !needle[0]) return false;
-    const char *eol = strstr(v, "\r\n");
-    size_t vlen = eol ? (size_t)(eol - v) : strlen(v);
-    size_t nlen = strlen(needle);
-    if (nlen > vlen) return false;
-    for (size_t i = 0u; i + nlen <= vlen; ++i) {
-        bool ok = true;
-        for (size_t j = 0u; j < nlen; ++j) {
-            if (tolower((unsigned char)v[i + j]) != tolower((unsigned char)needle[j])) {
-                ok = false;
-                break;
-            }
-        }
-        if (ok) return true;
-    }
-    return false;
 }
 
 static bool etag_matches_header(const char *req_hdrs, const char *etag)
@@ -799,6 +787,57 @@ static void *apply_wifi_bg_thread(void *arg)
     return NULL;
 }
 
+#if ZVP_FEAT_LUT
+/* Only the UI thread reads the live bundle. HTTP workers take a short-lived
+ * snapshot so an SD import cannot mix one look's name with another's key. */
+typedef struct {
+    uint32_t count, sel;
+    bool ready;
+    uint8_t favorite_count;
+    bool fav[ZVP_LUT_NUM_SLOTS];
+    char keys[ZVP_LUT_NUM_SLOTS][ZVP_LUT_ID_BYTES];
+    char names[ZVP_LUT_NUM_SLOTS][ZVP_LUT_NAME_BYTES];
+} remote_luts_t;
+
+static remote_luts_t s_remote_luts;
+static pthread_mutex_t s_remote_luts_lock = PTHREAD_MUTEX_INITIALIZER;
+
+void zvp_share_publish_remote_luts(const zvp_lut_ctx_t *lut)
+{
+    uint32_t count = lut->num_slots <= ZVP_LUT_NUM_SLOTS ? lut->num_slots : 0u;
+    bool ready = lut->initialized && lut->bundle_ready;
+    /* Single writer: skip the mutex and the catalog copy on unchanged frames. */
+    bool reload = s_remote_luts.count != count || s_remote_luts.ready != ready ||
+                  memcmp(s_remote_luts.keys, lut->look_ids, count * ZVP_LUT_ID_BYTES) != 0 ||
+                  memcmp(s_remote_luts.names, lut->look_names, count * ZVP_LUT_NAME_BYTES) != 0;
+    if (!reload && s_remote_luts.sel == lut->active_sel &&
+        s_remote_luts.favorite_count == lut->favorite_count &&
+        memcmp(s_remote_luts.fav, lut->favorite, sizeof(lut->favorite)) == 0) return;
+
+    pthread_mutex_lock(&s_remote_luts_lock);
+    if (reload) {
+        s_remote_luts.count = count;
+        s_remote_luts.ready = ready;
+        memcpy(s_remote_luts.keys, lut->look_ids, sizeof(lut->look_ids));
+        memcpy(s_remote_luts.names, lut->look_names, sizeof(lut->look_names));
+    }
+    s_remote_luts.sel = lut->active_sel;
+    s_remote_luts.favorite_count = lut->favorite_count;
+    memcpy(s_remote_luts.fav, lut->favorite, sizeof(lut->favorite));
+    pthread_mutex_unlock(&s_remote_luts_lock);
+}
+
+static bool remote_fav_valid(int32_t slot, const char *key, bool add)
+{
+    pthread_mutex_lock(&s_remote_luts_lock);
+    bool valid = s_remote_luts.ready && slot > 0 && (uint32_t)slot < s_remote_luts.count &&
+                 key[0] && strcmp(s_remote_luts.keys[slot], key) == 0 &&
+                 (!add || s_remote_luts.fav[slot] || s_remote_luts.favorite_count < ZVP_LUT_VISIBLE_LOOKS);
+    pthread_mutex_unlock(&s_remote_luts_lock);
+    return valid;
+}
+#endif
+
 static size_t json_esc_str(const char *src, char *dst, size_t cap)
 {
     size_t j = 0u;
@@ -818,46 +857,54 @@ static size_t json_esc_str(const char *src, char *dst, size_t cap)
     return j;
 }
 
-static bool extract_json_str_val(const char *json, const char *key, char *out, size_t cap)
+static const char *remote_json_value(const char *json, const char *key)
 {
-    if (!json || !key || !out || cap == 0u) return false;
     char pat[48];
     snprintf(pat, sizeof(pat), "\"%s\"", key);
-    const char *p = strstr(json, pat);
-    if (!p) return false;
-    p += strlen(pat);
-    while (*p == ' ' || *p == '\t' || *p == ':') p++;
-    if (*p != '"') return false;
-    p++;
+    const char *p = json;
+    while ((p = strstr(p, pat)) != NULL) {
+        p += strlen(pat);
+        p += strspn(p, " \r\n\t");
+        if (*p == ':') return p + 1 + strspn(p + 1, " \r\n\t");
+    }
+    return NULL;
+}
+
+static bool extract_json_str_val(const char *json, const char *key, char *out, size_t cap)
+{
+    const char *p = remote_json_value(json, key);
+    if (!p || *p++ != '"') return false;
     size_t i = 0u;
-    while (*p && *p != '"' && i + 1u < cap) {
-        if (*p == '\\' && p[1]) p++;
+    while (*p && *p != '"') {
+        if (i + 1u >= cap || (unsigned char)*p < 0x20u) return false;
+        if (*p == '\\') {
+            p++;
+            if (*p != '"' && *p != '\\' && *p != '/') return false;
+        }
         out[i++] = *p++;
     }
+    if (*p++ != '"') return false;
+    p += strspn(p, " \r\n\t");
+    if (*p != ',' && *p != '}') return false;
     out[i] = '\0';
     return true;
 }
 
 static bool extract_json_int_val(const char *json, const char *key, int32_t *out_val)
 {
-    if (!json || !key || !out_val) return false;
-    char pat[48];
-    snprintf(pat, sizeof(pat), "\"%s\"", key);
-    const char *p = strstr(json, pat);
+    const char *p = remote_json_value(json, key);
     if (!p) return false;
-    p += strlen(pat);
-    while (*p == ' ' || *p == '\t' || *p == ':') p++;
-    if (*p == '\0') return false;
-    bool neg = false;
-    if (*p == '-') { neg = true; p++; }
-    else if (*p == '+') { p++; }
-    if (*p < '0' || *p > '9') return false;
+    bool neg = *p == '-';
+    if (neg) p++;
+    if (*p < '0' || *p > '9' || (*p == '0' && p[1] >= '0' && p[1] <= '9')) return false;
     int64_t acc = 0;
     while (*p >= '0' && *p <= '9') {
         acc = acc * 10 + (*p - '0');
-        if (acc > 2147483647LL) break;
+        if (acc > INT32_MAX) return false;
         p++;
     }
+    p += strspn(p, " \r\n\t");
+    if (*p != ',' && *p != '}') return false;
     *out_val = (int32_t)(neg ? -acc : acc);
     return true;
 }
@@ -870,12 +917,14 @@ static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, ch
     int tbox = (rt && rt->temp_valid) ? rt->temp_box_c10 : -1;
     int tbatt = (rt && rt->temp_valid) ? rt->temp_batt_c10 : -1;
     uint32_t lut_sel = 0u;
-    char lut_name_esc[128] = { 0 };
+    char lut_name_esc[130] = { 0 };
 #if ZVP_FEAT_LUT
-    if (rt && rt->lut.active_sel < rt->lut.num_slots) {
-        lut_sel = rt->lut.active_sel;
-        json_esc_str(rt->lut.look_names[lut_sel], lut_name_esc, sizeof(lut_name_esc));
+    pthread_mutex_lock(&s_remote_luts_lock);
+    if (s_remote_luts.sel < s_remote_luts.count) {
+        lut_sel = s_remote_luts.sel;
+        json_esc_str(s_remote_luts.names[lut_sel], lut_name_esc, sizeof(lut_name_esc));
     }
+    pthread_mutex_unlock(&s_remote_luts_lock);
 #endif
     uint8_t asp_en = 0u, asp_pre = 0u, asp_guide = 0u;
 #if ZVP_FEAT_ASPECT
@@ -921,13 +970,13 @@ static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, ch
     }
     pthread_mutex_unlock(&s_media_lock);
 
-    char prof_names[256];
+    char prof_names[288];
     char prof_sq[32];
     char prof_wifi[32];
     size_t pn = 0u;
     pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn, "[");
     for (uint32_t i = 0u; i < ZVP_PROFILE_SLOT_COUNT && pn + 4u < sizeof(prof_names); ++i) {
-        char esc[48];
+        char esc[66];
         json_esc_str(rt ? rt->profiles.slots[i].name : "", esc, sizeof(esc));
         pn += (size_t)snprintf(prof_names + pn, sizeof(prof_names) - pn,
                                "%s\"%s\"", i ? "," : "", esc);
@@ -967,37 +1016,58 @@ static size_t build_remote_status_json(zvp_share_ctx_t *ctx, bool force_scan, ch
 
 static size_t build_remote_luts_json(char *out, size_t cap)
 {
-    zvp_runtime_t *rt = zvp_runtime_get();
-    size_t pos = 0u;
-    pos += (size_t)snprintf(out + pos, cap - pos, "{\"ok\":true,\"items\":[");
+    static const char prefix[] = "{\"ok\":true,\"items\":[";
+    if (cap < sizeof(prefix) + 2u) return 0u;
+    size_t pos = sizeof(prefix) - 1u;
+    memcpy(out, prefix, pos);
 #if ZVP_FEAT_LUT
-    if (rt && rt->lut.num_slots > 0u) {
-        for (uint32_t i = 0u; i < rt->lut.num_slots && pos + 160u < cap; ++i) {
-            char esc[96];
-            json_esc_str(rt->lut.look_names[i], esc, sizeof(esc));
-            pos += (size_t)snprintf(out + pos, cap - pos,
-                                    "%s{\"id\":%u,\"name\":\"%s\"}",
-                                    i ? "," : "", (unsigned)i, esc);
-        }
+    remote_luts_t snap;
+    pthread_mutex_lock(&s_remote_luts_lock);
+    snap = s_remote_luts;
+    pthread_mutex_unlock(&s_remote_luts_lock);
+    for (uint32_t i = 0u; i < snap.count; ++i) {
+        char name[2u * ZVP_LUT_NAME_BYTES + 2u], key[2u * ZVP_LUT_ID_BYTES + 2u];
+        json_esc_str(snap.names[i], name, sizeof(name));
+        json_esc_str(i ? snap.keys[i] : "", key, sizeof(key));
+        int n = snprintf(out + pos, cap - pos,
+                         "%s{\"id\":%u,\"name\":\"%s\",\"key\":\"%s\",\"fav\":%s}",
+                         i ? "," : "", (unsigned)i, name, key, (i && snap.fav[i]) ? "true" : "false");
+        if (n < 0 || (size_t)n > cap - pos - 3u) break;
+        pos += (size_t)n;
     }
-#else
-    (void)rt;
 #endif
-    if (pos + 4u < cap) {
-        pos += (size_t)snprintf(out + pos, cap - pos, "]}");
+    memcpy(out + pos, "]}", 3u);
+    return pos + 2u;
+}
+
+static bool parse_content_length_hdr(const char *s, size_t *out_len)
+{
+    if (!s || !out_len) return false;
+    while (*s == ' ' || *s == '\t') s++;
+    if (*s < '0' || *s > '9') return false;
+    size_t v = 0u;
+    while (*s >= '0' && *s <= '9') {
+        size_t d = (size_t)(*s - '0');
+        if (v > (SIZE_MAX - d) / 10u) return false;
+        v = v * 10u + d;
+        s++;
     }
-    return pos;
+    while (*s == ' ' || *s == '\t') s++;
+    if (*s != '\0' && *s != '\r' && *s != '\n') return false;
+    *out_len = v;
+    return true;
 }
 
 /* 返回 true 表示可继续复用此连接处理下一条 HTTP/1.1 Keep-Alive 请求 */
 static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
-                                 size_t io_cap, bool is_first_req)
+                                 size_t io_cap)
 {
     char req[4096];
     size_t rlen = 0u;
-    int wait_ms = is_first_req ? 3000 : ZVP_HTTP_KA_IDLE_MS;
+    int wait_ms = 1000;
     while (rlen + 1u < sizeof(req) && !s_http_stop) {
-        ssize_t n = recv(cfd, req + rlen, sizeof(req) - 1u - rlen, MSG_DONTWAIT);
+        ssize_t n = t_ssl ? (ssize_t)zvp_tls_read(t_ssl, req + rlen, sizeof(req) - 1u - rlen)
+                          : recv(cfd, req + rlen, sizeof(req) - 1u - rlen, MSG_DONTWAIT);
         if (n > 0) {
             rlen += (size_t)n;
             req[rlen] = '\0';
@@ -1040,16 +1110,31 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
 
     bool is_head = (strcmp(method, "HEAD") == 0);
     bool is_get  = (strcmp(method, "GET") == 0) || is_head;
-    bool keep_alive = (strstr(req, "HTTP/1.1") != NULL) &&
-                      !header_value_contains_ci(req, "Connection", "close");
+    /* One request per connection: a worker must return to accept() immediately.
+     * Holding idle keep-alive sockets parked 2 of the browser's 6 per-host
+     * connections for 10s when all 4 workers were waiting on idle clients. */
+    bool keep_alive = false;
 
     char *hdr_end = strstr(req, "\r\n\r\n");
     const char *body = hdr_end ? (hdr_end + 4) : "";
     size_t body_have = hdr_end ? (rlen - (size_t)(body - req)) : 0u;
     const char *cl_hdr = find_header_ci(req, "Content-Length");
-    size_t content_len = cl_hdr ? (size_t)atoi(cl_hdr) : 0u;
+    size_t content_len = 0u;
+    if (cl_hdr) {
+        if (!parse_content_length_hdr(cl_hdr, &content_len)) {
+            (void)send_simple_resp(cfd, 400, "Bad Request", "text/plain",
+                                   "bad content-length", 18u, NULL, false, false);
+            return false;
+        }
+        if (content_len > sizeof(req)) {
+            (void)send_simple_resp(cfd, 413, "Payload Too Large", "text/plain",
+                                   "payload too large", 17u, NULL, false, false);
+            return false;
+        }
+    }
     while (body_have < content_len && rlen + 1u < sizeof(req) && !s_http_stop) {
-        ssize_t n = recv(cfd, req + rlen, sizeof(req) - 1u - rlen, MSG_DONTWAIT);
+        ssize_t n = t_ssl ? (ssize_t)zvp_tls_read(t_ssl, req + rlen, sizeof(req) - 1u - rlen)
+                          : recv(cfd, req + rlen, sizeof(req) - 1u - rlen, MSG_DONTWAIT);
         if (n > 0) {
             rlen += (size_t)n;
             body_have += (size_t)n;
@@ -1072,14 +1157,67 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
         query = qmark + 1;
     }
 
+    char q_tok[24] = { 0 };
+    char h_tok[24] = { 0 };
+    (void)extract_query_param(query, "t", q_tok, sizeof(q_tok));
+    const char *h_tok_raw = find_header_ci(req, "X-ZVP-Token");
+    if (h_tok_raw) {
+        size_t ti_len = 0u;
+        while (h_tok_raw[ti_len] && h_tok_raw[ti_len] != '\r' && h_tok_raw[ti_len] != '\n' &&
+               ti_len + 1u < sizeof(h_tok)) {
+            h_tok[ti_len] = h_tok_raw[ti_len];
+            ti_len++;
+        }
+        while (ti_len > 0u && (h_tok[ti_len - 1u] == ' ' || h_tok[ti_len - 1u] == '\t')) {
+            ti_len--;
+        }
+        h_tok[ti_len] = '\0';
+    }
+    const char *cookie_hdr = find_header_ci(req, "Cookie");
+    bool tok_from_query = zvp_share_token_matches(ctx, q_tok);
+    bool authed = zvp_share_check_http_auth(ctx, q_tok, h_tok, cookie_hdr);
+
     __atomic_add_fetch(&ctx->http_active_reqs, 1u, __ATOMIC_RELAXED);
     bool cont = false;
 
     if (is_get && (strcmp(target, "/") == 0 || strcmp(target, "/index.html") == 0)) {
-        cont = send_simple_resp(cfd, 200, "OK", "text/html; charset=utf-8",
-                                g_zvp_share_index_html, sizeof(g_zvp_share_index_html) - 1u,
-                                "Cache-Control: no-store, no-cache, must-revalidate, max-age=0\r\nPragma: no-cache\r\n",
+        if (!authed) {
+            cont = send_simple_resp(cfd, 401, "Unauthorized", "text/html; charset=utf-8",
+                                    g_zvp_share_auth_html, sizeof(g_zvp_share_auth_html) - 1u,
+                                    "Cache-Control: no-store, no-cache, must-revalidate, max-age=0\r\n"
+                                    "Pragma: no-cache\r\nReferrer-Policy: no-referrer\r\n",
+                                    keep_alive, is_head);
+        } else if (tok_from_query) {
+            char redir_hdr[256];
+            snprintf(redir_hdr, sizeof(redir_hdr),
+                     "Location: /\r\n"
+                     "Set-Cookie: zvp_tok=%s; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict\r\n"
+                     "Cache-Control: no-store, no-cache, must-revalidate, max-age=0\r\n"
+                     "Pragma: no-cache\r\nReferrer-Policy: no-referrer\r\n",
+                     ctx->http_token);
+            cont = send_simple_resp(cfd, 302, "Found", "text/plain", "", 0u,
+                                    redir_hdr, keep_alive, is_head);
+        } else {
+            cont = send_simple_resp(cfd, 200, "OK", "text/html; charset=utf-8",
+                                    g_zvp_share_index_html, sizeof(g_zvp_share_index_html) - 1u,
+                                    "Cache-Control: no-store, no-cache, must-revalidate, max-age=0\r\n"
+                                    "Pragma: no-cache\r\nReferrer-Policy: no-referrer\r\n",
+                                    keep_alive, is_head);
+        }
+    } else if (!authed) {
+        static const char k_unauth[] = "{\"ok\":false,\"err\":\"unauthorized\"}";
+        cont = send_simple_resp(cfd, 401, "Unauthorized", "application/json; charset=utf-8",
+                                k_unauth, sizeof(k_unauth) - 1u,
+                                "Cache-Control: no-store\r\n",
                                 keep_alive, is_head);
+    } else if (strcmp(method, "POST") == 0 &&
+               !zvp_share_origin_matches_host(find_header_ci(req, "Origin"),
+                                              find_header_ci(req, "Host"))) {
+        static const char k_forbid[] = "{\"ok\":false,\"err\":\"forbidden origin\"}";
+        cont = send_simple_resp(cfd, 403, "Forbidden", "application/json; charset=utf-8",
+                                k_forbid, sizeof(k_forbid) - 1u,
+                                "Cache-Control: no-store\r\n",
+                                keep_alive, false);
     } else if (is_get && strcmp(target, "/api/status") == 0) {
         size_t slen = zvp_share_build_status_json(ctx, (char *)io_buf, io_cap);
         cont = send_simple_resp(cfd, 200, "OK", "application/json; charset=utf-8",
@@ -1135,10 +1273,19 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
         cont = send_simple_resp(cfd, 200, "OK", "application/json; charset=utf-8",
                                 io_buf, clen, NULL, keep_alive, is_head);
     } else if (strcmp(method, "POST") == 0 && strcmp(target, "/api/config") == 0) {
+        char old_tok[16];
+        snprintf(old_tok, sizeof(old_tok), "%s", ctx->http_token);
         int rc = zvp_share_apply_config_json(ctx, body, body_have);
         const char *ok_str = (rc == 0) ? "{\"ok\":true}" : "{\"ok\":false}";
+        char cookie_hdr[192] = { 0 };
+        if (rc == 0 && ctx->http_token[0] != '\0' && strcmp(old_tok, ctx->http_token) != 0) {
+            snprintf(cookie_hdr, sizeof(cookie_hdr),
+                     "Set-Cookie: zvp_tok=%s; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict\r\n"
+                     "Cache-Control: no-store\r\n",
+                     ctx->http_token);
+        }
         cont = send_simple_resp(cfd, 200, "OK", "application/json", ok_str, strlen(ok_str),
-                                NULL, keep_alive, false);
+                                cookie_hdr[0] ? cookie_hdr : NULL, keep_alive, false);
     } else if (is_get && strcmp(target, "/api/myip") == 0) {
         struct sockaddr_in peer;
         socklen_t plen = (socklen_t)sizeof(peer);
@@ -1243,9 +1390,24 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
     } else if (strcmp(method, "POST") == 0 && strcmp(target, "/api/remote/cmd") == 0) {
         char cmd_str[32] = { 0 };
         int32_t val = 0;
-        (void)extract_json_str_val(body, "cmd", cmd_str, sizeof(cmd_str));
-        (void)extract_json_int_val(body, "val", &val);
+        bool complete = body_have == content_len && strlen(body) == body_have &&
+                        body[strspn(body, " \r\n\t")] == '{' && strchr(body, '}') != NULL;
+        if (!complete || !extract_json_str_val(body, "cmd", cmd_str, sizeof(cmd_str))) cmd_str[0] = '\0';
+        bool has_val = extract_json_int_val(body, "val", &val);
+        const char *lut_key = NULL;
         zvp_remote_cmd_t rcmd = ZVP_RCMD_NONE;
+#if ZVP_FEAT_LUT
+        char key[ZVP_LUT_ID_BYTES];
+        bool add = strcmp(cmd_str, "lut_fav_add") == 0;
+        if (add || strcmp(cmd_str, "lut_fav_remove") == 0) {
+            if (has_val && extract_json_str_val(body, "key", key, sizeof(key)) && remote_fav_valid(val, key, add)) {
+                lut_key = key;
+                rcmd = add ? ZVP_RCMD_LUT_FAV_ADD : ZVP_RCMD_LUT_FAV_REMOVE;
+            }
+        }
+#else
+        (void)has_val;
+#endif
         if (strcmp(cmd_str, "shutter") == 0) rcmd = ZVP_RCMD_SHUTTER;
         else if (strcmp(cmd_str, "rec") == 0) rcmd = ZVP_RCMD_REC_TOGGLE;
         else if (strcmp(cmd_str, "lut") == 0) rcmd = ZVP_RCMD_SET_LUT;
@@ -1261,16 +1423,17 @@ static bool dispatch_one_request(int cfd, zvp_share_ctx_t *ctx, uint8_t *io_buf,
         else if (strcmp(cmd_str, "temp_osd") == 0) rcmd = ZVP_RCMD_SET_TEMP_OSD;
         else if (strcmp(cmd_str, "skip_sq") == 0) rcmd = ZVP_RCMD_SET_SKIP_SQ;
         else if (strcmp(cmd_str, "wifi_share") == 0) rcmd = ZVP_RCMD_SET_WIFI_SHARE;
-        bool queued = (rcmd != ZVP_RCMD_NONE) && zvp_runtime_enqueue_remote_cmd(rcmd, val);
+        bool queued = (rcmd != ZVP_RCMD_NONE) && zvp_runtime_enqueue_remote_cmd(rcmd, val, lut_key);
         const char *resp = queued ? "{\"ok\":true}" : "{\"ok\":false}";
         cont = send_simple_resp(cfd, 200, "OK", "application/json", resp, strlen(resp),
                                 NULL, keep_alive, false);
     } else if (strcmp(method, "POST") == 0 && strcmp(target, "/api/remote/profile_rename") == 0) {
         int32_t slot = -1;
         char pname[32] = { 0 };
-        (void)extract_json_int_val(body, "slot", &slot);
-        (void)extract_json_str_val(body, "name", pname, sizeof(pname));
-        bool queued = (slot >= 0 && slot < (int32_t)ZVP_PROFILE_SLOT_COUNT && pname[0] != '\0') &&
+        bool queued = body_have == content_len && strlen(body) == body_have &&
+                      extract_json_int_val(body, "slot", &slot) &&
+                      extract_json_str_val(body, "name", pname, sizeof(pname)) &&
+                      (slot >= 0 && slot < (int32_t)ZVP_PROFILE_SLOT_COUNT && pname[0] != '\0') &&
                       zvp_runtime_enqueue_remote_rename((uint8_t)slot, pname);
         const char *resp = queued ? "{\"ok\":true}" : "{\"ok\":false}";
         cont = send_simple_resp(cfd, 200, "OK", "application/json", resp, strlen(resp),
@@ -1331,11 +1494,36 @@ static void *http_worker_loop(void *arg)
         }
 
         tune_client_socket(cfd);
-        for (int req_i = 0; req_i < ZVP_HTTP_KA_MAX_REQS && !s_http_stop; ++req_i) {
-            if (!s_http_ctx || !dispatch_one_request(cfd, s_http_ctx, io_buf, io_cap, req_i == 0)) {
-                break;
+        /* 明文与 TLS 共用一个端口：TLS 记录层第一个字节恒为 0x16(handshake)，
+         * 而任何 HTTP 方法名的首字母都是可见 ASCII 字母，两者不会相撞。这样
+         * 升级之后旧书签、FTP 页里的 http:// 链接依然能用，不会把人挡在外面。
+         * 本分支采用单连接单请求（Connection: close），worker 每次只处理一条。 */
+        t_ssl = NULL;
+        if (zvp_tls_ready()) {
+            unsigned char first = 0;
+            int sniffed = -2; /* -2=未收到, -1=对端关闭/等待失败, >=0=首字节 */
+            for (int waited = 0; waited < 1500 && !s_http_stop; waited += 50) {
+                int wr = wait_fd(cfd, POLLIN, 50);
+                if (wr > 0) {
+                    ssize_t pn = recv(cfd, &first, 1, MSG_PEEK);
+                    sniffed = (pn == 1) ? (int)first : ((pn == 0) ? -1 : -2);
+                    break;
+                }
+                if (wr < 0) { sniffed = -1; break; }
+            }
+            if (s_http_stop || sniffed < 0) {
+                close(cfd);
+                continue;
+            }
+            if (sniffed == 0x16) {
+                t_ssl = zvp_tls_accept(cfd);
+                if (t_ssl == NULL) { close(cfd); continue; }   /* 握手失败/停止就别硬撑 */
             }
         }
+        if (s_http_ctx) {
+            (void)dispatch_one_request(cfd, s_http_ctx, io_buf, io_cap);
+        }
+        if (t_ssl != NULL) { zvp_tls_free(t_ssl); t_ssl = NULL; }
         close(cfd);
     }
 
@@ -1347,6 +1535,11 @@ int zvp_share_http_start(zvp_share_ctx_t *ctx, uint16_t port)
 {
     if (!ctx) return -EINVAL;
     zvp_share_http_stop();
+    ctx->https_on = false;
+
+    if (ctx->http_token[0] == '\0') {
+        zvp_share_rotate_token(ctx);
+    }
 
     pthread_mutex_lock(&s_http_ctl_lock);
     s_fn_sso = (fn_setsockopt_t)dlsym(RTLD_DEFAULT, "setsockopt");
@@ -1404,6 +1597,11 @@ int zvp_share_http_start(zvp_share_ctx_t *ctx, uint16_t port)
     bool use_attr = (fn_ai && fn_as && fn_ai(&attr) == 0);
     if (use_attr) (void)fn_as(&attr, ZVP_HTTP_STACK_SZ);
 
+    /* 证书绑定具体 IP（Safari 不看 CN，只认 subjectAltName），所以要在地址
+     * 确定之后、工作线程起来之前就备好。失败就安静地留在明文 HTTP —— 快传
+     * 照常可用，只是 iPhone 上没有一键入相册。 */
+    ctx->https_on = zvp_tls_start(ctx->active_ip);
+
     int started = 0;
     for (int i = 0; i < ZVP_HTTP_WORKERS; ++i) {
         if (fn_cr(&s_worker_tids[started], use_attr ? &attr : NULL, http_worker_loop, (void *)(intptr_t)i) == 0) {
@@ -1415,12 +1613,15 @@ int zvp_share_http_start(zvp_share_ctx_t *ctx, uint16_t port)
         s_http_stop = true;
         close(fd);
         __atomic_store_n(&s_listen_fd, -1, __ATOMIC_RELEASE);
+        zvp_tls_stop();
+        ctx->https_on = false;
+        s_http_ctx = NULL;
         pthread_mutex_unlock(&s_http_ctl_lock);
         return -EIO;
     }
     s_worker_started = started;
     pthread_mutex_unlock(&s_http_ctl_lock);
-    zvp_logf("[share] HTTP server listening on port %u (%d workers, poll+keepalive+256KB+ra512KB+cork+1MBsnd)",
+    zvp_logf("[share] HTTP server listening on port %u (%d workers, poll+close+256KB+ra512KB+cork+1MBsnd)",
              (unsigned)eport, started);
     return 0;
 }
@@ -1429,6 +1630,7 @@ void zvp_share_http_stop(void)
 {
     pthread_mutex_lock(&s_http_ctl_lock);
     s_http_stop = true;
+    zvp_tls_abort();
     int lfd = __atomic_exchange_n(&s_listen_fd, -1, __ATOMIC_ACQ_REL);
     if (lfd >= 0) {
         close(lfd);
@@ -1441,6 +1643,11 @@ void zvp_share_http_stop(void)
             }
         }
         s_worker_started = 0;
+    }
+    /* 工作线程已经 join 完，这时候释放 SSL_CTX 才不会被人半路用到。 */
+    zvp_tls_stop();
+    if (s_http_ctx) {
+        s_http_ctx->https_on = false;
     }
     s_http_ctx = NULL;
     pthread_mutex_unlock(&s_http_ctl_lock);

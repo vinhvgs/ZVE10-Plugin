@@ -490,13 +490,6 @@ static void toggle_cur_favorite(zvp_runtime_t *rt, uint32_t slot, const char *sr
     int rc = zvp_lut_toggle_favorite(&rt->lut, slot, &fav);
     zvp_logf("[lut] fav toggle(%s) slot=%u -> fav=%d rc=%d",
              src ? src : "?", (unsigned)slot, fav ? 1 : 0, rc);
-    if (s_drw.cat == ZVP_LUT_CAT_FAV) {
-        rebuild_visible_rows(&rt->lut);
-        if (!fav && s_drw.row_slots[0] == 0xFFu &&
-            rt->ui.focused_obj && lv_obj_get_parent(rt->ui.focused_obj) == s_drw.list) {
-            zvp_ui_set_focus_obj(&rt->ui, s_drw.btn_top_cat);
-        }
-    }
     zvp_ui_overlay_lut_drawer_refresh(&rt->ui, rt);
 }
 
@@ -1323,6 +1316,17 @@ void zvp_ui_overlay_lut_drawer_refresh(zvp_ui_t *ui, zvp_runtime_t *rt)
                               is_cur, ZVP_COLOR_WHITE, ZVP_COLOR_TEXT_SUB_B1);
         }
     } else {
+        /* A local or Remote star edit can move/hide the focused row. Keep
+         * keypad focus on the same look without applying another preview. */
+        uint32_t focused_slot = 0u;
+        if (s_drw.cat == ZVP_LUT_CAT_FAV && ui->focused_obj && !s_drw.top_expanded) {
+            for (uint32_t r = 0u; r < s_drw.visible_count; ++r) {
+                if (ui->focused_obj == s_drw.row_btns[r]) {
+                    focused_slot = s_drw.row_slots[r];
+                    break;
+                }
+            }
+        }
         rebuild_visible_rows(&rt->lut);
         for (uint32_t r = 0u; r < ZVP_LUT_NUM_SLOTS; r++) {
             lv_obj_t *row = s_drw.row_btns[r];
@@ -1369,6 +1373,10 @@ void zvp_ui_overlay_lut_drawer_refresh(zvp_ui_t *ui, zvp_runtime_t *rt)
             set_obj_hidden(s_drw.row_mod_dots[r], !is_mod);
             set_item_selected(row, s_drw.row_inds[r], s_drw.row_names[r],
                               is_active, ZVP_COLOR_WHITE, ZVP_COLOR_TEXT_SUB_B1);
+        }
+        if (focused_slot != 0u) {
+            int row = find_row_for_slot(focused_slot);
+            zvp_ui_set_focus_obj(ui, row >= 0 ? s_drw.row_btns[row] : s_drw.btn_top_cat);
         }
     }
 

@@ -4,7 +4,7 @@
 #include "zvp_core.h"
 #include "zvp_abi.h"
 #include "zvp_profiles.h"
-#if ZVP_FEAT_SOUND
+#if ZVP_FEAT_SOUND || ZVP_FEAT_FOCUS_BRACKET || ZVP_FEAT_FILM_BRACKET
 #include "zvp_sound.h"
 #endif
 #if ZVP_FEAT_ASPECT
@@ -120,6 +120,10 @@ int zvp_bridge_sync_movie_rec_preset(zvp_movie_spec_t spec);
 int zvp_bridge_restore_movie_rec_snapshot(void);
 /* 开机自愈：存在未还原的持久化录像 Backup 快照时立即回滚。返回 1=已回滚, 0=无需处理, <0=失败 */
 int zvp_bridge_movie_rec_recover_boot(void);
+/* 巡检当前机身原厂录像规格是否与已启用的 hires/OpenGate 不兼容：1=明确不兼容，0=兼容或无法判断 */
+int zvp_bridge_movie_spec_incompatible(uint8_t hires_mode, uint8_t og_mode);
+/* 用户手动改回原厂 4K/HD 后紧急退出 OpenGate 时丢弃旧快照，避免下次开机把用户选择还原掉 */
+void zvp_bridge_drop_movie_rec_snapshot(void);
 int zvp_bridge_init_opengate_ops(zvp_opengate_platform_ops_t *out_ops);
 #endif
 #if ZVP_FEAT_SAFETY_SHUTTER
@@ -448,7 +452,9 @@ typedef enum {
     ZVP_RCMD_SET_REC_LOCK = 12,
     ZVP_RCMD_SET_TEMP_OSD = 13,
     ZVP_RCMD_SET_SKIP_SQ = 14,
-    ZVP_RCMD_SET_WIFI_SHARE = 15
+    ZVP_RCMD_SET_WIFI_SHARE = 15,
+    ZVP_RCMD_LUT_FAV_ADD = 16,
+    ZVP_RCMD_LUT_FAV_REMOVE = 17
 } zvp_remote_cmd_t;
 
 typedef struct zvp_runtime {
@@ -547,6 +553,8 @@ typedef struct zvp_runtime {
     bool     lut_resume_pending;
     volatile bool lut_rearm_pending;
     uint8_t  lut_resume_retry_left;
+    uint8_t  lut_boot_preview_left;     /* 冷启动首启原生预览延迟重试剩余次数 (#193) */
+    uint64_t lut_boot_preview_next_ms;  /* 冷启动首启原生预览重试下次执行时刻 */
     uint64_t last_lut_probe_ms;
     uint64_t last_lut_restore_ms;
 #endif
@@ -580,6 +588,9 @@ typedef struct zvp_runtime {
     volatile uint32_t remote_cmd_pending;
     volatile uint32_t remote_cmd_type;
     volatile int32_t  remote_cmd_arg;
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    char              remote_cmd_lut_key[ZVP_LUT_ID_BYTES];
+#endif
     volatile uint32_t remote_rename_pending;
     uint8_t           remote_rename_slot;
     char              remote_rename_name[32];
@@ -684,6 +695,7 @@ void zvp_runtime_on_animate(void);
 void zvp_runtime_handle_action_mask(uint32_t act_mask);
 #if ZVP_FEAT_PALETTE
 int  zvp_runtime_sync_palette(uint64_t now_ms, bool force);
+int  zvp_runtime_sync_palette_ex(uint64_t now_ms, bool force, bool refresh_ui_preview);
 #endif
 int  zvp_runtime_inject_input_event(uint32_t ev_id);
 void zvp_runtime_set_virtual_shutter(bool s1_down, bool s2_down);
@@ -691,7 +703,10 @@ int  zvp_runtime_apply_profile(uint8_t slot_idx, const char *src);
 int  zvp_runtime_capture_profile(uint8_t slot_idx, const char *src);
 int  zvp_runtime_rename_profile(uint8_t slot_idx, const char *name);
 int  zvp_runtime_set_auto_restore_profile(uint8_t slot_idx);
-bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg);
+bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg, const char *lut_key);
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+void zvp_share_publish_remote_luts(const zvp_lut_ctx_t *lut);
+#endif
 bool zvp_runtime_enqueue_remote_rename(uint8_t slot_idx, const char *name);
 void zvp_ui_toggle_profiles_quick(zvp_ui_t *ui, zvp_runtime_t *rt);
 #if !defined(ZVP_HOST_TEST)

@@ -19,6 +19,33 @@
 #define ZVP_PROF_OPENGATE_OFF        0u
 #define ZVP_PROF_OPENGATE_BIN_30P    5u
 
+/* Match the v1.1.3 and v1.1.4 default catalogs by their stable look IDs.
+ * A custom SD pack keeps its own slot numbers, never this permutation. */
+static const uint8_t s_v3_slots[] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+    12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+    25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
+    37, 38, 39, 40, 41, 42, 43, 58, 44, 45, 46, 47,
+    48, 49, 50, 51, 52, 53, 54, 55, 56, 59, 60, 61,
+    62, 63, 64, 65, 66, 67, 24, 68, 57,
+};
+
+uint32_t zvp_profile_lut_slot(uint32_t stored, uint32_t digest)
+{
+    return digest == ZVP_PROFILE_V3_DIGEST && stored < sizeof(s_v3_slots)
+               ? s_v3_slots[stored] : stored;
+}
+
+uint32_t zvp_profile_lut_store(uint32_t slot, uint32_t digest)
+{
+    if (digest == ZVP_PROFILE_V3_DIGEST) {
+        for (uint32_t i = 0u; i < sizeof(s_v3_slots); ++i) {
+            if (s_v3_slots[i] == slot) return i;
+        }
+    }
+    return slot;
+}
+
 void zvp_profiles_init_defaults(zvp_profiles_store_t *st)
 {
     if (!st) {

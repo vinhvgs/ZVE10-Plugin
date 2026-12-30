@@ -1459,12 +1459,25 @@ int zvp_runtime_apply_profile(uint8_t slot_idx, const char *src)
     if (!p->valid) {
         return -ENOENT;
     }
+#if ZVP_FEAT_HIRES
+    /* As in restore_prefs, sync the Sony pipeline before touching OpenGate. */
+    if (p->hires_mode > ZVP_HIRES_MODE_OFF && p->hires_mode < ZVP_HIRES_MODE_COUNT &&
+        zvp_opengate_sanitize_mode(p->opengate_mode) != ZVP_OPENGATE_MODE_OFF) {
+        g_rt.movie_sync_rc = zvp_bridge_sync_movie_rec_preset(
+            zvp_hires_required_movie_spec(p->hires_mode, p->opengate_mode));
+        if (g_rt.movie_sync_rc != 0) {
+            zvp_logf("[profile] OpenGate blocked: HD sync rc=%d", g_rt.movie_sync_rc);
+            return g_rt.movie_sync_rc;
+        }
+    }
+#endif
     zvp_logf("[profile] apply slot=%u (%s) src=%s",
              (unsigned)slot_idx, p->name, src ? src : "?");
 
 #if ZVP_FEAT_LUT
-    if (p->lut_sel < g_rt.lut.num_slots) {
-        zvp_ui_lut_trigger_preview_slot(&g_rt, p->lut_sel, true, "profile");
+    uint32_t lut_slot = zvp_profile_lut_slot(p->lut_sel, g_rt.lut.bundle_digest);
+    if (lut_slot < g_rt.lut.num_slots) {
+        zvp_ui_lut_trigger_preview_slot(&g_rt, lut_slot, true, "profile");
     }
 #endif
 #if ZVP_FEAT_ASPECT
@@ -1548,7 +1561,7 @@ int zvp_runtime_capture_profile(uint8_t slot_idx, const char *src)
     zvp_scene_profile_t *p = &g_rt.profiles.slots[slot_idx];
     p->valid = 1u;
 #if ZVP_FEAT_LUT
-    p->lut_sel = g_rt.lut.active_sel;
+    p->lut_sel = zvp_profile_lut_store(g_rt.lut.active_sel, g_rt.lut.bundle_digest);
 #endif
 #if ZVP_FEAT_ASPECT
     p->aspect_enabled = g_rt.aspect.enabled ? 1u : 0u;
@@ -1625,11 +1638,21 @@ int zvp_runtime_set_auto_restore_profile(uint8_t slot_idx)
     return rc;
 }
 
-bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg)
+bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg, const char *lut_key)
 {
     if (cmd == ZVP_RCMD_NONE) {
         return false;
     }
+    bool is_fav = cmd == ZVP_RCMD_LUT_FAV_ADD || cmd == ZVP_RCMD_LUT_FAV_REMOVE;
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    if (is_fav && (arg <= 0 || (uint32_t)arg >= ZVP_LUT_NUM_SLOTS ||
+                   !lut_key || !lut_key[0] || strlen(lut_key) >= ZVP_LUT_ID_BYTES)) {
+        return false;
+    }
+#else
+    (void)lut_key;
+    if (is_fav) return false;
+#endif
     uint32_t expected = 0u;
     if (!__atomic_compare_exchange_n(&g_rt.remote_cmd_pending, &expected, 1u,
                                      false, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED)) {
@@ -1637,6 +1660,11 @@ bool zvp_runtime_enqueue_remote_cmd(zvp_remote_cmd_t cmd, int32_t arg)
     }
     __atomic_store_n(&g_rt.remote_cmd_type, (uint32_t)cmd, __ATOMIC_RELAXED);
     __atomic_store_n(&g_rt.remote_cmd_arg, arg, __ATOMIC_RELAXED);
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    if (is_fav) {
+        memcpy(g_rt.remote_cmd_lut_key, lut_key, strlen(lut_key) + 1u);
+    }
+#endif
     __atomic_store_n(&g_rt.remote_cmd_pending, 2u, __ATOMIC_RELEASE);
     return true;
 }
@@ -1670,6 +1698,10 @@ static void remote_cmd_tick(uint64_t now)
     if (__atomic_load_n(&g_rt.remote_cmd_pending, __ATOMIC_ACQUIRE) == 2u) {
         uint32_t cmd = __atomic_load_n(&g_rt.remote_cmd_type, __ATOMIC_RELAXED);
         int32_t  arg = __atomic_load_n(&g_rt.remote_cmd_arg, __ATOMIC_RELAXED);
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+        char lut_key[ZVP_LUT_ID_BYTES];
+        memcpy(lut_key, g_rt.remote_cmd_lut_key, sizeof(lut_key));
+#endif
         __atomic_store_n(&g_rt.remote_cmd_pending, 0u, __ATOMIC_RELEASE);
         zvp_logf("[remote] exec cmd=%u arg=%d", (unsigned)cmd, (int)arg);
         switch ((zvp_remote_cmd_t)cmd) {
@@ -1694,6 +1726,30 @@ static void remote_cmd_tick(uint64_t now)
             }
 #endif
             break;
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+        case ZVP_RCMD_LUT_FAV_ADD:
+        case ZVP_RCMD_LUT_FAV_REMOVE: {
+            /* The SD bundle may have been replaced since the HTTP snapshot. */
+            uint32_t slot = (uint32_t)arg;
+            bool want = cmd == ZVP_RCMD_LUT_FAV_ADD;
+            if (slot == 0u || slot >= g_rt.lut.num_slots || slot >= ZVP_LUT_NUM_SLOTS ||
+                !g_rt.lut.bundle_ready || !lut_key[0] || strcmp(lut_key, g_rt.lut.look_ids[slot]) != 0 ||
+                zvp_lut_is_favorite(&g_rt.lut, slot) == want) {
+                break;
+            }
+            int rc = zvp_lut_toggle_favorite(&g_rt.lut, slot, NULL);
+            if (rc != 0) {
+                zvp_logf("[remote] favorite slot=%u rc=%d", (unsigned)slot, rc);
+                /* A failed atomic write can leave the new flag in RAM. Retry via the normal flush. */
+                if (zvp_lut_is_favorite(&g_rt.lut, slot) == want) {
+                    g_rt.lut.cfg_dirty = true;
+                    g_rt.lut_cfg_dirty_ms = now;
+                }
+            }
+            if (g_rt.ui.built) zvp_ui_refresh(&g_rt.ui);
+            break;
+        }
+#endif
         case ZVP_RCMD_APPLY_PROFILE:
             if (arg >= 0 && (uint32_t)arg < ZVP_PROFILE_SLOT_COUNT) {
                 (void)zvp_runtime_apply_profile((uint8_t)arg, "web_remote");
@@ -1822,6 +1878,7 @@ static void remote_cmd_tick(uint64_t now)
 #if ZVP_FEAT_HIRES
 /* 本次开机是否已从持久化快照回滚上次遗留的录像 Backup（Issue #115） */
 static bool s_movie_boot_recovered = false;
+static bool s_profile_restore_blocked = false;
 #endif
 
 static void load_prefs_and_apply(void)
@@ -1981,6 +2038,7 @@ static void load_prefs_and_apply(void)
         g_rt.hires_trial_armed_ms = 0u;
         g_rt.hires.mode = ZVP_HIRES_MODE_OFF;
         g_rt.opengate.mode = ZVP_OPENGATE_MODE_OFF;
+        s_profile_restore_blocked = true;
         zvp_logf("[hires] trial guard tripped: previous reset under hires=%u og=%u -> downgraded to OFF",
                  (unsigned)cfg.hires_mode, (unsigned)cfg.opengate_mode);
         need_resave_prefs = true;
@@ -1989,6 +2047,23 @@ static void load_prefs_and_apply(void)
                            cfg.hires_mode < (uint8_t)ZVP_HIRES_MODE_COUNT);
         zvp_opengate_mode_t og_mode = zvp_opengate_sanitize_mode(cfg.opengate_mode);
         bool want_og = (og_mode != ZVP_OPENGATE_MODE_OFF);
+        bool og_restore_blocked = false;
+        if (want_og) {
+            /* #175/#181：恢复 OpenGate 前先把机身原厂录像规格切到 HD，
+             * 避免上次硬复位/手动改回 4K 后在 4K 管线上直接套用 OpenGate 位点。 */
+            zvp_movie_spec_t want_spec = zvp_hires_required_movie_spec(cfg.hires_mode,
+                                                                       (uint8_t)og_mode);
+            int mrc = zvp_bridge_sync_movie_rec_preset(want_spec);
+            g_rt.movie_sync_rc = mrc;
+            if (mrc != 0) {
+                zvp_logf("[opengate] restore skipped: HD sync rc=%d (want hires=%u og=%u)",
+                         mrc, (unsigned)cfg.hires_mode, (unsigned)og_mode);
+                want_hires = false;
+                want_og = false;
+                og_restore_blocked = true;
+                s_profile_restore_blocked = true;
+            }
+        }
         if (want_hires || want_og) {
             /* 写入硬件位点前先将试运行标志 fsync 落盘，防止硬复位进入死循环 (Issue #47) */
             g_rt.hires_trial_armed = true;
@@ -2008,7 +2083,7 @@ static void load_prefs_and_apply(void)
             int ogrc = zvp_opengate_set_mode(&g_rt.opengate, og_mode);
             zvp_logf("[opengate] restore prefs -> mode=%u rc=%d msg=%s",
                      (unsigned)og_mode, ogrc, g_rt.opengate.status_msg);
-        } else if (cfg.opengate_mode != (uint8_t)ZVP_OPENGATE_MODE_OFF) {
+        } else if (!og_restore_blocked && cfg.opengate_mode != (uint8_t)ZVP_OPENGATE_MODE_OFF) {
             g_rt.opengate.mode = ZVP_OPENGATE_MODE_OFF;
             zvp_logf("[opengate] legacy/invalid prefs mode=%u -> reset to OFF",
                      (unsigned)cfg.opengate_mode);
@@ -2152,7 +2227,7 @@ static void load_prefs_and_apply(void)
 }
 
 #if ZVP_FEAT_PALETTE
-int zvp_runtime_sync_palette(uint64_t now_ms, bool force)
+int zvp_runtime_sync_palette_ex(uint64_t now_ms, bool force, bool refresh_ui_preview)
 {
 #if ZVP_FEAT_FILM_BRACKET
     /* 胶片包围临时切槽期间：当前 SHM/硬件参数由包围状态机接管，
@@ -2177,7 +2252,7 @@ int zvp_runtime_sync_palette(uint64_t now_ms, bool force)
 
     int rc = 0;
     if (zvp_palette_is_neutral(&g_rt.palette)) {
-        rc = zvp_lut_apply_palette_override(&g_rt.lut, NULL, true);
+        rc = zvp_lut_apply_palette_override(&g_rt.lut, NULL, refresh_ui_preview);
     } else {
         zvp_lut_slot_packet_t base_pkt;
         zvp_lut_slot_packet_t adj_pkt;
@@ -2190,7 +2265,7 @@ int zvp_runtime_sync_palette(uint64_t now_ms, bool force)
                                                &adj_pkt);
         }
         zvp_palette_compose_packet(&g_rt.palette, has_base ? &adj_pkt : NULL, &comp_pkt);
-        rc = zvp_lut_apply_palette_override(&g_rt.lut, &comp_pkt, true);
+        rc = zvp_lut_apply_palette_override(&g_rt.lut, &comp_pkt, refresh_ui_preview);
     }
 
     if (rc == 0) {
@@ -2210,6 +2285,11 @@ int zvp_runtime_sync_palette(uint64_t now_ms, bool force)
         g_rt.palette.last_apply_ms = now_ms;
     }
     return rc;
+}
+
+int zvp_runtime_sync_palette(uint64_t now_ms, bool force)
+{
+    return zvp_runtime_sync_palette_ex(now_ms, force, true);
 }
 #endif /* ZVP_FEAT_PALETTE */
 
@@ -2444,6 +2524,9 @@ static void ensure_boot_evaluated_ui_thread(uint64_t now)
             (void)mods[i]->boot_activate(&g_rt);
         }
     }
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    zvp_share_publish_remote_luts(&g_rt.lut);
+#endif
 #if ZVP_FEAT_NATIVE_TOUCH
     g_rt.native_menu_touch_enabled = true;
 #endif
@@ -3051,12 +3134,21 @@ static void runtime_on_animate_at(uint64_t now)
         zvp_temp_monitor_launch();
         if (!g_rt.profiles_boot_applied && now >= 6000u) {
             g_rt.profiles_boot_applied = true;
-            if (g_rt.profiles.auto_restore_slot < ZVP_PROFILE_SLOT_COUNT) {
+            if (g_rt.profiles.auto_restore_slot < ZVP_PROFILE_SLOT_COUNT
+#if ZVP_FEAT_HIRES
+                && !s_movie_boot_recovered && !s_profile_restore_blocked
+#endif
+            ) {
                 (void)zvp_runtime_apply_profile(g_rt.profiles.auto_restore_slot, "boot_auto");
             }
         }
     }
     remote_cmd_tick(now);
+#if ZVP_FEAT_LUT && ZVP_FEAT_FILE_SHARE
+    if (g_rt.share.http_running || g_rt.share.desired_enabled) {
+        zvp_share_publish_remote_luts(&g_rt.lut);
+    }
+#endif
 #if !defined(ZVP_HOST_TEST)
     if (g_rt.rec_tally_enabled && g_rt.guard_cleared &&
         (g_rt.last_tally_poll_ms == 0u || now < g_rt.last_tally_poll_ms ||
@@ -3971,14 +4063,15 @@ bool zvp_runtime_on_exposure_osal_msg(uint32_t msg_id,
 {
     (void)msg_id;
     (void)src_tag;
-#if ZVP_FEAT_SOUND
+#if ZVP_FEAT_SOUND || ZVP_FEAT_FOCUS_BRACKET || ZVP_FEAT_FILM_BRACKET
     zvp_shutter_exp_pkt_t exp_pkt;
-    if (!zvp_shutter_parse_osal_exposure_pkt(pkt, pkt_len, &exp_pkt)) {
+    if (!zvp_osal_parse_exposure_pkt_inline(pkt, pkt_len, &exp_pkt)) {
         return false;
     }
 #if ZVP_FEAT_FOCUS_BRACKET || ZVP_FEAT_FILM_BRACKET
     __atomic_add_fetch(&g_rt.fb_exp_seq, 1u, __ATOMIC_RELEASE);
 #endif
+#if ZVP_FEAT_SOUND
     if (!g_rt.plugin_active || !g_rt.shutter_sound_enabled ||
         should_bypass_all() || zvp_runtime_is_power_quiescing()) {
         return false;
@@ -3988,21 +4081,9 @@ bool zvp_runtime_on_exposure_osal_msg(uint32_t msg_id,
         g_rt.last_shutter_trig_ms = now;
         return zvp_sound_play_prepared(&g_rt.sound, now);
     }
-    return false;
-#elif ZVP_FEAT_FOCUS_BRACKET || ZVP_FEAT_FILM_BRACKET
-    if (!pkt || pkt_len < 28u || pkt[0] != 4u) {
-        return false;
-    }
-    uint16_t cmd = (uint16_t)((uint16_t)pkt[2] | ((uint16_t)pkt[3] << 8));
-    if (cmd != 0x0502u && cmd != 0x0503u && cmd != 0x0504u) {
-        return false;
-    }
-    uint32_t flag = (uint32_t)pkt[8] | ((uint32_t)pkt[9] << 8) |
-                    ((uint32_t)pkt[10] << 16) | ((uint32_t)pkt[11] << 24);
-    if (flag != 0x00000101u) {
-        return false;
-    }
-    __atomic_add_fetch(&g_rt.fb_exp_seq, 1u, __ATOMIC_RELEASE);
+#else
+    (void)exp_pkt;
+#endif
     return false;
 #else
     (void)pkt;
@@ -5421,6 +5502,10 @@ static void notify_power_suspend_state(bool entering)
         return;
     }
     if (entering) {
+#if ZVP_FEAT_LUT
+        /* 休眠/关机前立即把色彩 SHM 切到 BYPASS 并归还原厂 EC 目录，避免 RTOS 色彩 thunk 在管线拆除窗口继续改写参数 (#192) */
+        zvp_lut_power_quiesce(&g_rt.lut);
+#endif
 #if ZVP_FEAT_CRAW
         /* 休眠/OFF 前立即非阻塞停录 W0 DMA 并卸载 LIRO VTable 兜底，避免浅休眠残留导致镜头不收回或唤醒黑屏 */
         if (g_rt.craw.liro_installed) {
@@ -5505,7 +5590,14 @@ int _ZN5MprIf7SuspendEb(void *self, bool param)
             __atomic_store_n(&real_fn, fn, __ATOMIC_RELEASE);
         }
     }
-    notify_power_suspend_state(true);
-    quiesce_share_on_suspend("MprIf::Suspend");
-    return fn ? fn(self, param) : 0;
+    /* param=true 进入挂起，false 为恢复：不能再无条件按进入休眠处理 */
+    if (param) {
+        notify_power_suspend_state(true);
+        quiesce_share_on_suspend("MprIf::Suspend");
+    }
+    int rc = fn ? fn(self, param) : 0;
+    if (!param) {
+        notify_power_suspend_state(false);
+    }
+    return rc;
 }

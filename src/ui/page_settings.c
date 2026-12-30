@@ -587,7 +587,11 @@ static void refresh_profiles_subpage(const zvp_runtime_t *rt)
 
         char dbuf[80];
         snprintf(dbuf, sizeof(dbuf), "LUT:%u · ASP:%s · RL:%u · V:%u%s%s",
+#if ZVP_FEAT_LUT
+                 (unsigned)zvp_profile_lut_slot(p->lut_sel, rt->lut.bundle_digest),
+#else
                  (unsigned)p->lut_sel,
+#endif
                  p->aspect_enabled ? "ON" : "OFF",
                  (unsigned)p->rec_lock_mode,
                  (unsigned)p->hires_mode,
