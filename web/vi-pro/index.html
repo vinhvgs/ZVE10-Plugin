@@ -24,6 +24,9 @@
 <button class="chip" onclick="setF('jpg',this)" id="c-jpg">JPG</button>
 <button class="chip" onclick="setF('arw',this)" id="c-arw">ARW</button>
 <button class="chip" onclick="setF('mp4',this)" id="c-mp4">MP4</button>
+<button class="chip" onclick="setF('double',this)" id="c-double">Kép</button>
+<button class="chip" onclick="setF('live',this)" id="c-live">Live</button>
+<button class="chip" onclick="setF('beauty',this)" id="c-beauty">Đẹp</button>
 <button class="chip fav" onclick="toggleFavOnly()" id="c-fav">★ Đã thích</button>
 <button class="chip" onclick="openSdMode(this)" id="c-sd">SD Card</button>
 </div>
@@ -87,7 +90,8 @@
 <h3>Wi-Fi Mode &amp; AP / Router</h3>
 <div class="row"><label>Chế độ</label><select id="wifi_mode"><option value="0">5G AP (Máy phát)</option><option value="1">STA (Router ngoài)</option></select></div>
 <div class="row"><label>AP SSID</label><input id="ap_ssid"></div>
-<div class="row"><label>AP Password (≥8 ký tự)</label><input id="ap_pass" type="password"></div>
+<div class="row"><label>AP Password (≥8 ký tự — lưu mặc định mọi lần mở máy)</label>
+<div style="display:flex;gap:6px;"><input id="ap_pass" type="password" style="flex:1"><button class="btn sm" type="button" onclick="togglePass('ap_pass',this)">Hiện</button></div></div>
 <div class="row"><label>AP Channel</label><select id="ap_channel">
 <option value="149">Ch.149 (5GHz)</option><option value="153">Ch.153 (5GHz)</option>
 <option value="157">Ch.157 (5GHz)</option><option value="161">Ch.161 (5GHz)</option>
@@ -100,8 +104,10 @@
 <div class="row"><label>Router Password (STA)</label><input id="sta_pass" type="password"></div>
 </div>
 <div class="card">
-<h3>Truy cập Web</h3>
-<div class="row"><label for="http_pin">PIN cố định · 6 chữ số</label><input id="http_pin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="6" placeholder="Để trống để dùng PIN ngẫu nhiên"></div>
+<h3>Truy cập Web &amp; Tự động bật</h3>
+<div class="sw"><span>Tự bật Wi-Fi chia sẻ khi mở máy</span><input type="checkbox" id="auto_start"></div>
+<div class="row"><label for="http_pin">PIN mặc định (6 số — cố định mỗi lần mở; trống = ngẫu nhiên)</label>
+<div style="display:flex;gap:6px;"><input id="http_pin" type="password" autocomplete="new-password" inputmode="numeric" maxlength="6" placeholder="Để trống = PIN ngẫu nhiên" style="flex:1"><button class="btn sm" type="button" onclick="togglePass('http_pin',this)">Hiện</button></div></div>
 <div class="sw" id="share-state" role="status"></div>
 <h3>FTP Auto-Push</h3>
 <div class="sw"><span>Bật FTP Push</span><input type="checkbox" id="ftp_enabled"></div>
@@ -195,11 +201,14 @@
 <option value="3">2.35:1</option><option value="4">21:9</option><option value="5">16:9</option>
 <option value="6">3:2</option><option value="7">7:6</option><option value="8">5:4</option>
 <option value="9">1:1</option><option value="10">4:5</option><option value="11">9:16</option>
+<option value="12">4:3</option><option value="13">1.85:1</option><option value="14">2:1</option>
+<option value="15">1.66:1</option><option value="16">14:9</option><option value="17">2:3</option>
 </select></div>
 <div class="row" style="margin:0;"><label>Lưới / Safe-Zone</label>
 <select id="r-asp-gd" onchange="sendCmd('aspect_guide',+this.value)">
 <option value="0">Không</option><option value="1">Viền trắng</option>
 <option value="2">Lưới 3×3</option><option value="3">TikTok Safe</option><option value="4">TikTok Shop</option>
+<option value="5">Tâm (+)</option><option value="6">An toàn 90%</option><option value="7">Khung 9:16</option>
 </select></div>
 </div>
 <div class="row"><label>Khóa phơi sáng khi quay (Rec Lock)</label>

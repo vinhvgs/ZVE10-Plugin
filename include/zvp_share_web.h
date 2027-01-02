@@ -12,184 +12,191 @@
 #define ZVP_WEB_DICT_ZH \
     "{\"app.title\":\"Sony ZV-E10 无线快传\",\"auth.doctitle\":\"ZV-E10 无线快传 · 访问验证\",\"auth.hint\":\"请扫描相机上的二维码自动登录，或输入相机屏幕显示的 6 位数字 PIN 码。\",\"auth.placehold" \
     "er\":\"输入 6 位数字 PIN 码\",\"auth.submit\":\"解锁访问\",\"auth.title\":\"无线快传验证\",\"bar.deselectAll\":\"取消全选\",\"bar.refresh\":\"刷新\",\"bar.selectAll\":\"全选\"" \
-    ",\"cfg.ap.channel\":\"AP 信道（推荐 149 / 36 / 6）\",\"cfg.ap.pass\":\"AP 热点密码（至少 8 位）\",\"cfg.ap.ssid\":\"AP 热点名称（SSID）\",\"cfg.ftp.auto\":\"边拍边推（新拍自动入队）\"" \
-    ",\"cfg.ftp.dir\":\"远端存储目录\",\"cfg.ftp.enable\":\"启用 FTP/HTTP 推图\",\"cfg.ftp.fillIp\":\"填入本机 IP\",\"cfg.ftp.pass\":\"密码\",\"cfg.ftp.pushNow\":\"立即推送未传照" \
-    "片\",\"cfg.ftp.raw\":\"同时推送 ARW 原片\",\"cfg.ftp.stat\":\"FTP：{s} · 成功 {ok} · 队列 {q}{p}{k}\",\"cfg.ftp.title\":\"FTP 后台自动推图\",\"cfg.ftp.url\":\"FTP / HTT" \
-    "P 服务器地址\",\"cfg.ftp.user\":\"账号\",\"cfg.pass.keep\":\"已设置，留空则保持不变\",\"cfg.pass.none\":\"未设置\",\"cfg.pin.hint\":\"设置后固定保存到相机；留空则每次开启无线共享时随机生成，并显示在相机「网页" \
-    "快传码」弹窗中。\",\"cfg.pin.label\":\"访问 PIN（6 位数字）\",\"cfg.pin.ph\":\"6 位数字，留空则每次随机\",\"cfg.save\":\"仅保存至相机\",\"cfg.saveApply\":\"保存并重启 Wi-Fi\",\"cfg.sta.pa" \
-    "ss\":\"外部路由器密码\",\"cfg.sta.pass.ph\":\"无密码请留空\",\"cfg.sta.ssid\":\"外部路由器名称（STA SSID）\",\"cfg.sta.ssid.ph\":\"输入家中 / 影棚 Wi-Fi 名称\",\"cfg.wifi.ap\":\"5G" \
-    " AP 相机自建热点\",\"cfg.wifi.mode\":\"工作模式\",\"cfg.wifi.sta\":\"STA 接入外部路由器（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi 模式与热点 / 路由器设置\",\"date.all\":\"全部日期\",\"date" \
-    ".unknown\":\"未知日期\",\"dl.cancel\":\"取消\",\"dl.each\":\"逐张下载\",\"dl.sub\":\"已选 {n} 项，请选择下载方式\",\"dl.title\":\"下载方式\",\"dl.zip\":\"打包下载 (ZIP)\",\"dock.s" \
-    "elected\":\"已选 {n} 项\",\"filter.all\":\"全部\",\"filter.sd\":\"SD 卡\",\"fs.download\":\"下载\",\"fs.empty\":\"此目录为空。\",\"fs.folder\":\"文件夹\",\"fs.up\":\"上" \
-    "一级\",\"grid.empty\":\"当前分类暂无文件。\",\"grid.end\":\"已到底部\",\"grid.loadMore\":\"加载更多\",\"group.byDate\":\"按日期分组\",\"group.dayCount\":\"{n} 个文件\",\"group.f" \
-    "lat\":\"平铺列表\",\"group.selectDay\":\"选当天\",\"lb.close\":\"关闭\",\"lb.download\":\"下载原图\",\"lb.downloadVideo\":\"下载视频\",\"sel.cancel\":\"取消\",\"sel.down" \
-    "load\":\"下载\",\"sel.push\":\"推到 FTP\",\"stat.media\":\"{n} 个文件（{j} JPG / {a} ARW / {v} MP4）\",\"stat.offline\":\"服务未启动\",\"stat.online\":\"服务已启动\",\"t" \
-    "ab.gallery\":\"相册\",\"tab.settings\":\"配网 / FTP\",\"theme.toggle\":\"主题\",\"toast.apPassShort\":\"AP 热点密码至少需要 8 位。\",\"toast.cfgApply\":\"配置已保存，正在重启相机" \
-    " Wi-Fi…\",\"toast.cfgFail\":\"保存失败。\",\"toast.cfgSaved\":\"已保存到相机 /setting/zvc/share.ini。\",\"toast.dirFail\":\"读取目录失败。\",\"toast.dirRefreshed\":\"目录已" \
-    "刷新。\",\"toast.ftpNeedUrl\":\"请先填写 FTP 地址。\",\"toast.ftpQueued\":\"已加入 FTP 队列（{n} 项）。\",\"toast.galRefreshed\":\"相册已刷新。\",\"toast.ipFail\":\"无法识别当前设备 I" \
-    "P。\",\"toast.ipFilled\":\"已填入 {ip}。\",\"toast.loadFail\":\"加载失败，请检查 Wi-Fi 连接。\",\"toast.netErr\":\"网络异常。\",\"toast.pinInvalid\":\"PIN 必须是 6 位数字\",\"to" \
-    "ast.scanning\":\"正在扫描 SD 卡…\",\"toast.theme.auto\":\"主题：跟随系统\",\"toast.theme.dark\":\"主题：深色\",\"toast.theme.light\":\"主题：浅色\",\"toast.zipFail\":\"打包 Z" \
-    "IP 失败，请重试。\",\"zip.progress\":\"正在打包 ZIP {i}/{n}…\"}"
+    ",\"cfg.ap.channel\":\"AP 信道（推荐 149 / 36 / 6）\",\"cfg.ap.pass\":\"AP 热点密码（至少 8 位）\",\"cfg.ap.ssid\":\"AP 热点名称（SSID）\",\"cfg.autoStart\":\"开机自动开启文件共享\"," \
+    "\"cfg.ftp.auto\":\"边拍边推（新拍自动入队）\",\"cfg.ftp.dir\":\"远端存储目录\",\"cfg.ftp.enable\":\"启用 FTP/HTTP 推图\",\"cfg.ftp.fillIp\":\"填入本机 IP\",\"cfg.ftp.pass\":\"密" \
+    "码\",\"cfg.ftp.pushNow\":\"立即推送未传照片\",\"cfg.ftp.raw\":\"同时推送 ARW 原片\",\"cfg.ftp.stat\":\"FTP：{s} · 成功 {ok} · 队列 {q}{p}{k}\",\"cfg.ftp.title\":\"FTP 后台自" \
+    "动推图\",\"cfg.ftp.url\":\"FTP / HTTP 服务器地址\",\"cfg.ftp.user\":\"账号\",\"cfg.pass.keep\":\"已设置，留空则保持不变\",\"cfg.pass.none\":\"未设置\",\"cfg.pin.hint\":\"设置后固" \
+    "定保存到相机；留空则每次开启无线共享时随机生成，并显示在相机「网页快传码」弹窗中。\",\"cfg.pin.label\":\"访问 PIN（6 位数字）\",\"cfg.pin.ph\":\"6 位数字，留空则每次随机\",\"cfg.save\":\"仅保存至相机\",\"cfg.saveApp" \
+    "ly\":\"保存并重启 Wi-Fi\",\"cfg.sta.pass\":\"外部路由器密码\",\"cfg.sta.pass.ph\":\"无密码请留空\",\"cfg.sta.ssid\":\"外部路由器名称（STA SSID）\",\"cfg.sta.ssid.ph\":\"输入家中 / 影" \
+    "棚 Wi-Fi 名称\",\"cfg.wifi.ap\":\"5G AP 相机自建热点\",\"cfg.wifi.mode\":\"工作模式\",\"cfg.wifi.sta\":\"STA 接入外部路由器（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi 模式与热点 / 路由器" \
+    "设置\",\"date.all\":\"全部日期\",\"date.unknown\":\"未知日期\",\"dl.cancel\":\"取消\",\"dl.each\":\"逐张下载\",\"dl.sub\":\"已选 {n} 项，请选择下载方式\",\"dl.title\":\"下载方式\",\"" \
+    "dl.zip\":\"打包下载 (ZIP)\",\"dock.selected\":\"已选 {n} 项\",\"filter.all\":\"全部\",\"filter.beauty\":\"美颜\",\"filter.double\":\"双重曝光\",\"filter.live\":\"Liv" \
+    "e\",\"filter.sd\":\"SD 卡\",\"fs.download\":\"下载\",\"fs.empty\":\"此目录为空。\",\"fs.folder\":\"文件夹\",\"fs.up\":\"上一级\",\"grid.empty\":\"当前分类暂无文件。\",\"grid." \
+    "end\":\"已到底部\",\"grid.loadMore\":\"加载更多\",\"group.byDate\":\"按日期分组\",\"group.dayCount\":\"{n} 个文件\",\"group.flat\":\"平铺列表\",\"group.selectDay\":\"选当天\"" \
+    ",\"lb.close\":\"关闭\",\"lb.download\":\"下载原图\",\"lb.downloadVideo\":\"下载视频\",\"sel.cancel\":\"取消\",\"sel.download\":\"下载\",\"sel.push\":\"推到 FTP\",\"st" \
+    "at.media\":\"{n} 个文件（{j} JPG / {a} ARW / {v} MP4）\",\"stat.offline\":\"服务未启动\",\"stat.online\":\"服务已启动\",\"tab.gallery\":\"相册\",\"tab.settings\":\"配网 " \
+    "/ FTP\",\"theme.toggle\":\"主题\",\"toast.apPassShort\":\"AP 热点密码至少需要 8 位。\",\"toast.cfgApply\":\"配置已保存，正在重启相机 Wi-Fi…\",\"toast.cfgFail\":\"保存失败。\",\"to" \
+    "ast.cfgSaved\":\"已保存到相机 /setting/zvc/share.ini。\",\"toast.dirFail\":\"读取目录失败。\",\"toast.dirRefreshed\":\"目录已刷新。\",\"toast.ftpNeedUrl\":\"请先填写 FTP 地址。\"" \
+    ",\"toast.ftpQueued\":\"已加入 FTP 队列（{n} 项）。\",\"toast.galRefreshed\":\"相册已刷新。\",\"toast.ipFail\":\"无法识别当前设备 IP。\",\"toast.ipFilled\":\"已填入 {ip}。\",\"toa" \
+    "st.loadFail\":\"加载失败，请检查 Wi-Fi 连接。\",\"toast.netErr\":\"网络异常。\",\"toast.pinInvalid\":\"PIN 必须是 6 位数字\",\"toast.scanning\":\"正在扫描 SD 卡…\",\"toast.theme" \
+    ".auto\":\"主题：跟随系统\",\"toast.theme.dark\":\"主题：深色\",\"toast.theme.light\":\"主题：浅色\",\"toast.zipFail\":\"打包 ZIP 失败，请重试。\",\"zip.progress\":\"正在打包 ZIP {i" \
+    "}/{n}…\"}"
 
 #define ZVP_WEB_DICT_TW \
     "{\"app.title\":\"Sony ZV-E10 無線快傳\",\"auth.doctitle\":\"ZV-E10 無線快傳 · 存取驗證\",\"auth.hint\":\"請掃描相機上的 QR 碼自動登入，或輸入相機螢幕顯示的 6 位數字 PIN 碼。\",\"auth.placeho" \
     "lder\":\"輸入 6 位數字 PIN 碼\",\"auth.submit\":\"解鎖存取\",\"auth.title\":\"無線快傳驗證\",\"bar.deselectAll\":\"取消全選\",\"bar.refresh\":\"重新整理\",\"bar.selectAll\":\"" \
-    "全選\",\"cfg.ap.channel\":\"AP 頻道（建議 149 / 36 / 6）\",\"cfg.ap.pass\":\"AP 熱點密碼（至少 8 位）\",\"cfg.ap.ssid\":\"AP 熱點名稱（SSID）\",\"cfg.ftp.auto\":\"邊拍邊推（新拍自動排" \
-    "隊）\",\"cfg.ftp.dir\":\"遠端儲存目錄\",\"cfg.ftp.enable\":\"啟用 FTP/HTTP 推圖\",\"cfg.ftp.fillIp\":\"填入本機 IP\",\"cfg.ftp.pass\":\"密碼\",\"cfg.ftp.pushNow\":\"立即推" \
-    "送未傳照片\",\"cfg.ftp.raw\":\"同時推送 ARW 原始檔\",\"cfg.ftp.stat\":\"FTP：{s} · 成功 {ok} · 佇列 {q}{p}{k}\",\"cfg.ftp.title\":\"FTP 背景自動推圖\",\"cfg.ftp.url\":\"FTP " \
-    "/ HTTP 伺服器位址\",\"cfg.ftp.user\":\"帳號\",\"cfg.pass.keep\":\"已設定，留空則保持不變\",\"cfg.pass.none\":\"未設定\",\"cfg.pin.hint\":\"設定後固定儲存到相機；留空則每次開啟無線共享時隨機產生，並顯示在" \
-    "相機「網頁快傳碼」彈窗中。\",\"cfg.pin.label\":\"存取 PIN（6 位數字）\",\"cfg.pin.ph\":\"6 位數字，留空則每次隨機\",\"cfg.save\":\"僅儲存至相機\",\"cfg.saveApply\":\"儲存並重啟 Wi-Fi\",\"cfg.s" \
-    "ta.pass\":\"外部路由器密碼\",\"cfg.sta.pass.ph\":\"無密碼請留空\",\"cfg.sta.ssid\":\"外部路由器名稱（STA SSID）\",\"cfg.sta.ssid.ph\":\"輸入家中 / 攝影棚 Wi-Fi 名稱\",\"cfg.wifi.ap\"" \
-    ":\"5G AP 相機自建熱點\",\"cfg.wifi.mode\":\"運作模式\",\"cfg.wifi.sta\":\"STA 連線外部路由器（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi 模式與熱點 / 路由器設定\",\"date.all\":\"全部日期\",\"" \
-    "date.unknown\":\"未知日期\",\"dl.cancel\":\"取消\",\"dl.each\":\"逐張下載\",\"dl.sub\":\"已選 {n} 項，請選擇下載方式\",\"dl.title\":\"下載方式\",\"dl.zip\":\"打包下載 (ZIP)\",\"do" \
-    "ck.selected\":\"已選 {n} 項\",\"filter.all\":\"全部\",\"filter.sd\":\"SD 卡\",\"fs.download\":\"下載\",\"fs.empty\":\"此資料夾是空的。\",\"fs.folder\":\"資料夾\",\"fs.up" \
-    "\":\"上一層\",\"grid.empty\":\"目前分類沒有檔案。\",\"grid.end\":\"已到底部\",\"grid.loadMore\":\"載入更多\",\"group.byDate\":\"依日期分組\",\"group.dayCount\":\"{n} 個檔案\",\"g" \
-    "roup.flat\":\"平鋪清單\",\"group.selectDay\":\"選當天\",\"lb.close\":\"關閉\",\"lb.download\":\"下載原圖\",\"lb.downloadVideo\":\"下載影片\",\"sel.cancel\":\"取消\",\"se" \
-    "l.download\":\"下載\",\"sel.push\":\"推到 FTP\",\"stat.media\":\"{n} 個檔案（{j} JPG / {a} ARW / {v} MP4）\",\"stat.offline\":\"服務未啟動\",\"stat.online\":\"服務已啟動" \
-    "\",\"tab.gallery\":\"相簿\",\"tab.settings\":\"配網 / FTP\",\"theme.toggle\":\"主題\",\"toast.apPassShort\":\"AP 熱點密碼至少需要 8 位。\",\"toast.cfgApply\":\"設定已儲存，" \
-    "正在重啟相機 Wi-Fi…\",\"toast.cfgFail\":\"儲存失敗。\",\"toast.cfgSaved\":\"已儲存到相機 /setting/zvc/share.ini。\",\"toast.dirFail\":\"讀取目錄失敗。\",\"toast.dirRefreshed\"" \
-    ":\"目錄已重新整理。\",\"toast.ftpNeedUrl\":\"請先填寫 FTP 位址。\",\"toast.ftpQueued\":\"已加入 FTP 佇列（{n} 項）。\",\"toast.galRefreshed\":\"相簿已重新整理。\",\"toast.ipFail\":\"" \
-    "無法辨識目前裝置 IP。\",\"toast.ipFilled\":\"已填入 {ip}。\",\"toast.loadFail\":\"載入失敗，請檢查 Wi-Fi 連線。\",\"toast.netErr\":\"網路異常。\",\"toast.pinInvalid\":\"PIN 必須是 6 " \
-    "位數字\",\"toast.scanning\":\"正在掃描 SD 卡…\",\"toast.theme.auto\":\"主題：跟隨系統\",\"toast.theme.dark\":\"主題：深色\",\"toast.theme.light\":\"主題：淺色\",\"toast.zipFai" \
-    "l\":\"打包 ZIP 失敗，請重試。\",\"zip.progress\":\"正在打包 ZIP {i}/{n}…\"}"
+    "全選\",\"cfg.ap.channel\":\"AP 頻道（建議 149 / 36 / 6）\",\"cfg.ap.pass\":\"AP 熱點密碼（至少 8 位）\",\"cfg.ap.ssid\":\"AP 熱點名稱（SSID）\",\"cfg.autoStart\":\"開機自動開啟檔案共" \
+    "享\",\"cfg.ftp.auto\":\"邊拍邊推（新拍自動排隊）\",\"cfg.ftp.dir\":\"遠端儲存目錄\",\"cfg.ftp.enable\":\"啟用 FTP/HTTP 推圖\",\"cfg.ftp.fillIp\":\"填入本機 IP\",\"cfg.ftp.pass\"" \
+    ":\"密碼\",\"cfg.ftp.pushNow\":\"立即推送未傳照片\",\"cfg.ftp.raw\":\"同時推送 ARW 原始檔\",\"cfg.ftp.stat\":\"FTP：{s} · 成功 {ok} · 佇列 {q}{p}{k}\",\"cfg.ftp.title\":\"FT" \
+    "P 背景自動推圖\",\"cfg.ftp.url\":\"FTP / HTTP 伺服器位址\",\"cfg.ftp.user\":\"帳號\",\"cfg.pass.keep\":\"已設定，留空則保持不變\",\"cfg.pass.none\":\"未設定\",\"cfg.pin.hint\":\"" \
+    "設定後固定儲存到相機；留空則每次開啟無線共享時隨機產生，並顯示在相機「網頁快傳碼」彈窗中。\",\"cfg.pin.label\":\"存取 PIN（6 位數字）\",\"cfg.pin.ph\":\"6 位數字，留空則每次隨機\",\"cfg.save\":\"僅儲存至相機\",\"cfg.sav" \
+    "eApply\":\"儲存並重啟 Wi-Fi\",\"cfg.sta.pass\":\"外部路由器密碼\",\"cfg.sta.pass.ph\":\"無密碼請留空\",\"cfg.sta.ssid\":\"外部路由器名稱（STA SSID）\",\"cfg.sta.ssid.ph\":\"輸入家中" \
+    " / 攝影棚 Wi-Fi 名稱\",\"cfg.wifi.ap\":\"5G AP 相機自建熱點\",\"cfg.wifi.mode\":\"運作模式\",\"cfg.wifi.sta\":\"STA 連線外部路由器（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi 模式與熱點 " \
+    "/ 路由器設定\",\"date.all\":\"全部日期\",\"date.unknown\":\"未知日期\",\"dl.cancel\":\"取消\",\"dl.each\":\"逐張下載\",\"dl.sub\":\"已選 {n} 項，請選擇下載方式\",\"dl.title\":\"下載方" \
+    "式\",\"dl.zip\":\"打包下載 (ZIP)\",\"dock.selected\":\"已選 {n} 項\",\"filter.all\":\"全部\",\"filter.beauty\":\"美顏\",\"filter.double\":\"雙重曝光\",\"filter.live\"" \
+    ":\"Live\",\"filter.sd\":\"SD 卡\",\"fs.download\":\"下載\",\"fs.empty\":\"此資料夾是空的。\",\"fs.folder\":\"資料夾\",\"fs.up\":\"上一層\",\"grid.empty\":\"目前分類沒有檔案。\"" \
+    ",\"grid.end\":\"已到底部\",\"grid.loadMore\":\"載入更多\",\"group.byDate\":\"依日期分組\",\"group.dayCount\":\"{n} 個檔案\",\"group.flat\":\"平鋪清單\",\"group.selectDay\"" \
+    ":\"選當天\",\"lb.close\":\"關閉\",\"lb.download\":\"下載原圖\",\"lb.downloadVideo\":\"下載影片\",\"sel.cancel\":\"取消\",\"sel.download\":\"下載\",\"sel.push\":\"推到 FT" \
+    "P\",\"stat.media\":\"{n} 個檔案（{j} JPG / {a} ARW / {v} MP4）\",\"stat.offline\":\"服務未啟動\",\"stat.online\":\"服務已啟動\",\"tab.gallery\":\"相簿\",\"tab.settings" \
+    "\":\"配網 / FTP\",\"theme.toggle\":\"主題\",\"toast.apPassShort\":\"AP 熱點密碼至少需要 8 位。\",\"toast.cfgApply\":\"設定已儲存，正在重啟相機 Wi-Fi…\",\"toast.cfgFail\":\"儲存失敗" \
+    "。\",\"toast.cfgSaved\":\"已儲存到相機 /setting/zvc/share.ini。\",\"toast.dirFail\":\"讀取目錄失敗。\",\"toast.dirRefreshed\":\"目錄已重新整理。\",\"toast.ftpNeedUrl\":\"請先填" \
+    "寫 FTP 位址。\",\"toast.ftpQueued\":\"已加入 FTP 佇列（{n} 項）。\",\"toast.galRefreshed\":\"相簿已重新整理。\",\"toast.ipFail\":\"無法辨識目前裝置 IP。\",\"toast.ipFilled\":\"已填入 " \
+    "{ip}。\",\"toast.loadFail\":\"載入失敗，請檢查 Wi-Fi 連線。\",\"toast.netErr\":\"網路異常。\",\"toast.pinInvalid\":\"PIN 必須是 6 位數字\",\"toast.scanning\":\"正在掃描 SD 卡…\"," \
+    "\"toast.theme.auto\":\"主題：跟隨系統\",\"toast.theme.dark\":\"主題：深色\",\"toast.theme.light\":\"主題：淺色\",\"toast.zipFail\":\"打包 ZIP 失敗，請重試。\",\"zip.progress\":" \
+    "\"正在打包 ZIP {i}/{n}…\"}"
 
 #define ZVP_WEB_DICT_EN \
     "{\"app.title\":\"ZV-E10 Wireless Share\",\"auth.doctitle\":\"ZV-E10 Wireless Share · Verification\",\"auth.hint\":\"Scan the QR code on the camera to " \
     "sign in automatically, or type the 6-digit PIN shown on the camera screen.\",\"auth.placeholder\":\"Enter the 6-digit PIN\",\"auth.submit\":\"Unlock\"" \
     ",\"auth.title\":\"Wireless share verification\",\"bar.deselectAll\":\"Clear all\",\"bar.refresh\":\"Refresh\",\"bar.selectAll\":\"Select all\",\"cfg.a" \
     "p.channel\":\"Hotspot channel (149 / 36 / 6 recommended)\",\"cfg.ap.pass\":\"Hotspot password (8 characters or more)\",\"cfg.ap.ssid\":\"Hotspot name " \
-    "(SSID)\",\"cfg.ftp.auto\":\"Upload while shooting\",\"cfg.ftp.dir\":\"Remote folder\",\"cfg.ftp.enable\":\"Enable FTP/HTTP upload\",\"cfg.ftp.fillIp\"" \
-    ":\"Use my IP\",\"cfg.ftp.pass\":\"Password\",\"cfg.ftp.pushNow\":\"Upload everything pending now\",\"cfg.ftp.raw\":\"Also upload ARW originals\",\"cfg" \
-    ".ftp.stat\":\"FTP: {s} · sent {ok} · queued {q}{p}{k}\",\"cfg.ftp.title\":\"Background FTP upload\",\"cfg.ftp.url\":\"FTP / HTTP server\",\"cfg.ftp.us" \
-    "er\":\"User\",\"cfg.pass.keep\":\"Set — leave blank to keep it\",\"cfg.pass.none\":\"Not set\",\"cfg.pin.hint\":\"Saved to the camera and kept fixed. " \
-    "Leave blank to generate a random PIN each time sharing starts (shown in the camera's QR Connect popup).\",\"cfg.pin.label\":\"Access PIN (6 digits)\"," \
-    "\"cfg.pin.ph\":\"6 digits; leave blank to randomize each time\",\"cfg.save\":\"Save to camera\",\"cfg.saveApply\":\"Save and restart Wi-Fi\",\"cfg.sta" \
-    ".pass\":\"Router password\",\"cfg.sta.pass.ph\":\"Leave empty for an open network\",\"cfg.sta.ssid\":\"Router name (STA SSID)\",\"cfg.sta.ssid.ph\":\"" \
-    "Your home or studio Wi-Fi\",\"cfg.wifi.ap\":\"5G AP — camera creates the hotspot\",\"cfg.wifi.mode\":\"Mode\",\"cfg.wifi.sta\":\"STA — join an existin" \
-    "g router (DHCP)\",\"cfg.wifi.title\":\"Wi-Fi mode, hotspot and router\",\"date.all\":\"All dates\",\"date.unknown\":\"No date\",\"dl.cancel\":\"Cancel" \
-    "\",\"dl.each\":\"Download one by one\",\"dl.sub\":\"{n} items selected — choose how to download.\",\"dl.title\":\"Download method\",\"dl.zip\":\"Downl" \
-    "oad as ZIP\",\"dock.selected\":\"{n} selected\",\"filter.all\":\"All\",\"filter.sd\":\"SD card\",\"fs.download\":\"Download\",\"fs.empty\":\"This fold" \
-    "er is empty.\",\"fs.folder\":\"Folder\",\"fs.up\":\"Up\",\"grid.empty\":\"No files in this category.\",\"grid.end\":\"End of list\",\"grid.loadMore\":" \
-    "\"Load more\",\"group.byDate\":\"Grouped by date\",\"group.dayCount\":\"{n} files\",\"group.flat\":\"Flat list\",\"group.selectDay\":\"Select day\",\"" \
-    "lb.close\":\"Close\",\"lb.download\":\"Download original\",\"lb.downloadVideo\":\"Download video\",\"sel.cancel\":\"Cancel\",\"sel.download\":\"Downlo" \
-    "ad\",\"sel.push\":\"To FTP\",\"stat.media\":\"{n} files ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"Offline\",\"stat.online\":\"Online\",\"tab." \
-    "gallery\":\"Gallery\",\"tab.settings\":\"Wi-Fi / FTP\",\"theme.toggle\":\"Theme\",\"toast.apPassShort\":\"The hotspot password needs 8 characters or m" \
-    "ore.\",\"toast.cfgApply\":\"Saved. Restarting the camera Wi-Fi…\",\"toast.cfgFail\":\"Could not save.\",\"toast.cfgSaved\":\"Saved to /setting/zvc/sha" \
-    "re.ini on the camera.\",\"toast.dirFail\":\"Could not read the folder.\",\"toast.dirRefreshed\":\"Folder refreshed.\",\"toast.ftpNeedUrl\":\"Set the F" \
-    "TP address first.\",\"toast.ftpQueued\":\"Queued {n} file(s) for FTP.\",\"toast.galRefreshed\":\"Gallery refreshed.\",\"toast.ipFail\":\"Could not det" \
-    "ect this device's IP.\",\"toast.ipFilled\":\"Filled in {ip}.\",\"toast.loadFail\":\"Could not load. Check the Wi-Fi connection.\",\"toast.netErr\":\"N" \
-    "etwork error.\",\"toast.pinInvalid\":\"PIN must be exactly 6 digits.\",\"toast.scanning\":\"Scanning the SD card…\",\"toast.theme.auto\":\"Theme: foll" \
-    "ow the system\",\"toast.theme.dark\":\"Theme: dark\",\"toast.theme.light\":\"Theme: light\",\"toast.zipFail\":\"Could not create the ZIP file.\",\"zip" \
-    ".progress\":\"Packing ZIP {i}/{n}…\"}"
+    "(SSID)\",\"cfg.autoStart\":\"Auto-start wireless share on boot\",\"cfg.ftp.auto\":\"Upload while shooting\",\"cfg.ftp.dir\":\"Remote folder\",\"cfg.ft" \
+    "p.enable\":\"Enable FTP/HTTP upload\",\"cfg.ftp.fillIp\":\"Use my IP\",\"cfg.ftp.pass\":\"Password\",\"cfg.ftp.pushNow\":\"Upload everything pending n" \
+    "ow\",\"cfg.ftp.raw\":\"Also upload ARW originals\",\"cfg.ftp.stat\":\"FTP: {s} · sent {ok} · queued {q}{p}{k}\",\"cfg.ftp.title\":\"Background FTP upl" \
+    "oad\",\"cfg.ftp.url\":\"FTP / HTTP server\",\"cfg.ftp.user\":\"User\",\"cfg.pass.keep\":\"Set — leave blank to keep it\",\"cfg.pass.none\":\"Not set\"" \
+    ",\"cfg.pin.hint\":\"Saved to the camera and kept fixed. Leave blank to generate a random PIN each time sharing starts (shown in the camera's QR Connec" \
+    "t popup).\",\"cfg.pin.label\":\"Access PIN (6 digits)\",\"cfg.pin.ph\":\"6 digits; leave blank to randomize each time\",\"cfg.save\":\"Save to camera\"" \
+    ",\"cfg.saveApply\":\"Save and restart Wi-Fi\",\"cfg.sta.pass\":\"Router password\",\"cfg.sta.pass.ph\":\"Leave empty for an open network\",\"cfg.sta.s" \
+    "sid\":\"Router name (STA SSID)\",\"cfg.sta.ssid.ph\":\"Your home or studio Wi-Fi\",\"cfg.wifi.ap\":\"5G AP — camera creates the hotspot\",\"cfg.wifi.m" \
+    "ode\":\"Mode\",\"cfg.wifi.sta\":\"STA — join an existing router (DHCP)\",\"cfg.wifi.title\":\"Wi-Fi mode, hotspot and router\",\"date.all\":\"All date" \
+    "s\",\"date.unknown\":\"No date\",\"dl.cancel\":\"Cancel\",\"dl.each\":\"Download one by one\",\"dl.sub\":\"{n} items selected — choose how to download" \
+    ".\",\"dl.title\":\"Download method\",\"dl.zip\":\"Download as ZIP\",\"dock.selected\":\"{n} selected\",\"filter.all\":\"All\",\"filter.beauty\":\"Beau" \
+    "ty\",\"filter.double\":\"Double\",\"filter.live\":\"Live\",\"filter.sd\":\"SD card\",\"fs.download\":\"Download\",\"fs.empty\":\"This folder is empty." \
+    "\",\"fs.folder\":\"Folder\",\"fs.up\":\"Up\",\"grid.empty\":\"No files in this category.\",\"grid.end\":\"End of list\",\"grid.loadMore\":\"Load more\"" \
+    ",\"group.byDate\":\"Grouped by date\",\"group.dayCount\":\"{n} files\",\"group.flat\":\"Flat list\",\"group.selectDay\":\"Select day\",\"lb.close\":\"" \
+    "Close\",\"lb.download\":\"Download original\",\"lb.downloadVideo\":\"Download video\",\"sel.cancel\":\"Cancel\",\"sel.download\":\"Download\",\"sel.pu" \
+    "sh\":\"To FTP\",\"stat.media\":\"{n} files ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"Offline\",\"stat.online\":\"Online\",\"tab.gallery\":\"G" \
+    "allery\",\"tab.settings\":\"Wi-Fi / FTP\",\"theme.toggle\":\"Theme\",\"toast.apPassShort\":\"The hotspot password needs 8 characters or more.\",\"toas" \
+    "t.cfgApply\":\"Saved. Restarting the camera Wi-Fi…\",\"toast.cfgFail\":\"Could not save.\",\"toast.cfgSaved\":\"Saved to /setting/zvc/share.ini on the" \
+    " camera.\",\"toast.dirFail\":\"Could not read the folder.\",\"toast.dirRefreshed\":\"Folder refreshed.\",\"toast.ftpNeedUrl\":\"Set the FTP address fi" \
+    "rst.\",\"toast.ftpQueued\":\"Queued {n} file(s) for FTP.\",\"toast.galRefreshed\":\"Gallery refreshed.\",\"toast.ipFail\":\"Could not detect this devi" \
+    "ce's IP.\",\"toast.ipFilled\":\"Filled in {ip}.\",\"toast.loadFail\":\"Could not load. Check the Wi-Fi connection.\",\"toast.netErr\":\"Network error." \
+    "\",\"toast.pinInvalid\":\"PIN must be exactly 6 digits.\",\"toast.scanning\":\"Scanning the SD card…\",\"toast.theme.auto\":\"Theme: follow the system" \
+    "\",\"toast.theme.dark\":\"Theme: dark\",\"toast.theme.light\":\"Theme: light\",\"toast.zipFail\":\"Could not create the ZIP file.\",\"zip.progress\":\"" \
+    "Packing ZIP {i}/{n}…\"}"
 
 #define ZVP_WEB_DICT_VI \
     "{\"app.title\":\"ZV-E10 Chia sẻ không dây\",\"auth.doctitle\":\"ZV-E10 Chia sẻ không dây · Xác thực\",\"auth.hint\":\"Quét mã QR trên máy ảnh để vào t" \
     "hẳng, hoặc nhập mã PIN 6 chữ số hiện trên màn hình máy ảnh.\",\"auth.placeholder\":\"Nhập mã PIN 6 chữ số\",\"auth.submit\":\"Mở khoá\",\"auth.title\"" \
     ":\"Xác thực chia sẻ không dây\",\"bar.deselectAll\":\"Bỏ chọn hết\",\"bar.refresh\":\"Làm mới\",\"bar.selectAll\":\"Chọn tất cả\",\"cfg.ap.channel\":\"" \
-    "Kênh phát (nên dùng 149 / 36 / 6)\",\"cfg.ap.pass\":\"Mật khẩu điểm phát (từ 8 ký tự)\",\"cfg.ap.ssid\":\"Tên điểm phát (SSID)\",\"cfg.ftp.auto\":\"Vừ" \
-    "a chụp vừa đẩy\",\"cfg.ftp.dir\":\"Thư mục đích\",\"cfg.ftp.enable\":\"Bật đẩy FTP/HTTP\",\"cfg.ftp.fillIp\":\"Điền IP máy tôi\",\"cfg.ftp.pass\":\"Mậ" \
-    "t khẩu\",\"cfg.ftp.pushNow\":\"Đẩy ngay những ảnh còn tồn\",\"cfg.ftp.raw\":\"Đẩy kèm file ARW gốc\",\"cfg.ftp.stat\":\"FTP: {s} · đã gửi {ok} · hàng " \
-    "đợi {q}{p}{k}\",\"cfg.ftp.title\":\"Tự động đẩy ảnh lên FTP\",\"cfg.ftp.url\":\"Địa chỉ máy chủ FTP / HTTP\",\"cfg.ftp.user\":\"Tài khoản\",\"cfg.pass" \
-    ".keep\":\"Đã đặt — để trống nếu giữ nguyên\",\"cfg.pass.none\":\"Chưa đặt\",\"cfg.pin.hint\":\"Lưu cố định vào máy ảnh; để trống để tạo PIN ngẫu nhiên" \
-    " mỗi lần bật chia sẻ (hiện trong hộp QR trên máy ảnh).\",\"cfg.pin.label\":\"Mã PIN truy cập (6 chữ số)\",\"cfg.pin.ph\":\"6 chữ số; để trống để ngẫu " \
-    "nhiên mỗi lần\",\"cfg.save\":\"Chỉ lưu vào máy ảnh\",\"cfg.saveApply\":\"Lưu và khởi động lại Wi-Fi\",\"cfg.sta.pass\":\"Mật khẩu router\",\"cfg.sta.p" \
-    "ass.ph\":\"Để trống nếu mạng không mật khẩu\",\"cfg.sta.ssid\":\"Tên router (STA SSID)\",\"cfg.sta.ssid.ph\":\"Wi-Fi nhà hoặc studio của bạn\",\"cfg.w" \
-    "ifi.ap\":\"5G AP — máy ảnh tự phát sóng\",\"cfg.wifi.mode\":\"Chế độ\",\"cfg.wifi.sta\":\"STA — vào router có sẵn (DHCP)\",\"cfg.wifi.title\":\"Chế độ" \
-    " Wi-Fi, điểm phát và router\",\"date.all\":\"Mọi ngày\",\"date.unknown\":\"Không rõ ngày\",\"dl.cancel\":\"Hủy\",\"dl.each\":\"Tải từng tệp\",\"dl.sub" \
-    "\":\"Đã chọn {n} mục — chọn cách tải xuống.\",\"dl.title\":\"Cách tải xuống\",\"dl.zip\":\"Tải dạng ZIP\",\"dock.selected\":\"Đã chọn {n}\",\"filter.a" \
-    "ll\":\"Tất cả\",\"filter.sd\":\"Thẻ SD\",\"fs.download\":\"Tải\",\"fs.empty\":\"Thư mục này trống.\",\"fs.folder\":\"Thư mục\",\"fs.up\":\"Lên một cấp" \
-    "\",\"grid.empty\":\"Chưa có tệp nào trong mục này.\",\"grid.end\":\"Đã hết danh sách\",\"grid.loadMore\":\"Tải thêm\",\"group.byDate\":\"Nhóm theo ngà" \
-    "y\",\"group.dayCount\":\"{n} tệp\",\"group.flat\":\"Danh sách phẳng\",\"group.selectDay\":\"Chọn cả ngày\",\"lb.close\":\"Đóng\",\"lb.download\":\"Tải" \
-    " ảnh gốc\",\"lb.downloadVideo\":\"Tải video\",\"sel.cancel\":\"Bỏ chọn\",\"sel.download\":\"Tải về\",\"sel.push\":\"Đẩy FTP\",\"stat.media\":\"{n} tệp" \
-    " ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"Đã tắt\",\"stat.online\":\"Đang chạy\",\"tab.gallery\":\"Thư viện\",\"tab.settings\":\"Wi-Fi / FTP" \
-    "\",\"theme.toggle\":\"Giao diện\",\"toast.apPassShort\":\"Mật khẩu điểm phát phải từ 8 ký tự.\",\"toast.cfgApply\":\"Đã lưu. Đang khởi động lại Wi-Fi " \
-    "máy ảnh…\",\"toast.cfgFail\":\"Lưu không thành công.\",\"toast.cfgSaved\":\"Đã lưu vào /setting/zvc/share.ini trên máy ảnh.\",\"toast.dirFail\":\"Khôn" \
-    "g đọc được thư mục.\",\"toast.dirRefreshed\":\"Đã làm mới thư mục.\",\"toast.ftpNeedUrl\":\"Hãy điền địa chỉ FTP trước.\",\"toast.ftpQueued\":\"Đã xếp" \
-    " {n} tệp vào hàng đợi FTP.\",\"toast.galRefreshed\":\"Đã làm mới thư viện.\",\"toast.ipFail\":\"Không nhận ra IP của thiết bị này.\",\"toast.ipFilled\"" \
-    ":\"Đã điền {ip}.\",\"toast.loadFail\":\"Không tải được. Kiểm tra lại kết nối Wi-Fi.\",\"toast.netErr\":\"Lỗi mạng.\",\"toast.pinInvalid\":\"PIN phải g" \
-    "ồm đúng 6 chữ số.\",\"toast.scanning\":\"Đang quét thẻ SD…\",\"toast.theme.auto\":\"Giao diện: theo hệ thống\",\"toast.theme.dark\":\"Giao diện: tối\"" \
-    ",\"toast.theme.light\":\"Giao diện: sáng\",\"toast.zipFail\":\"Không thể tạo tệp ZIP.\",\"zip.progress\":\"Đang đóng gói ZIP {i}/{n}…\"}"
+    "Kênh phát (nên dùng 149 / 36 / 6)\",\"cfg.ap.pass\":\"Mật khẩu điểm phát (từ 8 ký tự)\",\"cfg.ap.ssid\":\"Tên điểm phát (SSID)\",\"cfg.autoStart\":\"T" \
+    "ự bật chia sẻ khi khởi động\",\"cfg.ftp.auto\":\"Vừa chụp vừa đẩy\",\"cfg.ftp.dir\":\"Thư mục đích\",\"cfg.ftp.enable\":\"Bật đẩy FTP/HTTP\",\"cfg.ftp" \
+    ".fillIp\":\"Điền IP máy tôi\",\"cfg.ftp.pass\":\"Mật khẩu\",\"cfg.ftp.pushNow\":\"Đẩy ngay những ảnh còn tồn\",\"cfg.ftp.raw\":\"Đẩy kèm file ARW gốc\"" \
+    ",\"cfg.ftp.stat\":\"FTP: {s} · đã gửi {ok} · hàng đợi {q}{p}{k}\",\"cfg.ftp.title\":\"Tự động đẩy ảnh lên FTP\",\"cfg.ftp.url\":\"Địa chỉ máy chủ FTP " \
+    "/ HTTP\",\"cfg.ftp.user\":\"Tài khoản\",\"cfg.pass.keep\":\"Đã đặt — để trống nếu giữ nguyên\",\"cfg.pass.none\":\"Chưa đặt\",\"cfg.pin.hint\":\"Lưu c" \
+    "ố định vào máy ảnh; để trống để tạo PIN ngẫu nhiên mỗi lần bật chia sẻ (hiện trong hộp QR trên máy ảnh).\",\"cfg.pin.label\":\"Mã PIN truy cập (6 chữ " \
+    "số)\",\"cfg.pin.ph\":\"6 chữ số; để trống để ngẫu nhiên mỗi lần\",\"cfg.save\":\"Chỉ lưu vào máy ảnh\",\"cfg.saveApply\":\"Lưu và khởi động lại Wi-Fi\"" \
+    ",\"cfg.sta.pass\":\"Mật khẩu router\",\"cfg.sta.pass.ph\":\"Để trống nếu mạng không mật khẩu\",\"cfg.sta.ssid\":\"Tên router (STA SSID)\",\"cfg.sta.ss" \
+    "id.ph\":\"Wi-Fi nhà hoặc studio của bạn\",\"cfg.wifi.ap\":\"5G AP — máy ảnh tự phát sóng\",\"cfg.wifi.mode\":\"Chế độ\",\"cfg.wifi.sta\":\"STA — vào r" \
+    "outer có sẵn (DHCP)\",\"cfg.wifi.title\":\"Chế độ Wi-Fi, điểm phát và router\",\"date.all\":\"Mọi ngày\",\"date.unknown\":\"Không rõ ngày\",\"dl.cance" \
+    "l\":\"Hủy\",\"dl.each\":\"Tải từng tệp\",\"dl.sub\":\"Đã chọn {n} mục — chọn cách tải xuống.\",\"dl.title\":\"Cách tải xuống\",\"dl.zip\":\"Tải dạng Z" \
+    "IP\",\"dock.selected\":\"Đã chọn {n}\",\"filter.all\":\"Tất cả\",\"filter.beauty\":\"Làm đẹp\",\"filter.double\":\"Phơi kép\",\"filter.live\":\"Live\"" \
+    ",\"filter.sd\":\"Thẻ SD\",\"fs.download\":\"Tải\",\"fs.empty\":\"Thư mục này trống.\",\"fs.folder\":\"Thư mục\",\"fs.up\":\"Lên một cấp\",\"grid.empty" \
+    "\":\"Chưa có tệp nào trong mục này.\",\"grid.end\":\"Đã hết danh sách\",\"grid.loadMore\":\"Tải thêm\",\"group.byDate\":\"Nhóm theo ngày\",\"group.day" \
+    "Count\":\"{n} tệp\",\"group.flat\":\"Danh sách phẳng\",\"group.selectDay\":\"Chọn cả ngày\",\"lb.close\":\"Đóng\",\"lb.download\":\"Tải ảnh gốc\",\"lb" \
+    ".downloadVideo\":\"Tải video\",\"sel.cancel\":\"Bỏ chọn\",\"sel.download\":\"Tải về\",\"sel.push\":\"Đẩy FTP\",\"stat.media\":\"{n} tệp ({j} JPG / {a}" \
+    " ARW / {v} MP4)\",\"stat.offline\":\"Đã tắt\",\"stat.online\":\"Đang chạy\",\"tab.gallery\":\"Thư viện\",\"tab.settings\":\"Wi-Fi / FTP\",\"theme.togg" \
+    "le\":\"Giao diện\",\"toast.apPassShort\":\"Mật khẩu điểm phát phải từ 8 ký tự.\",\"toast.cfgApply\":\"Đã lưu. Đang khởi động lại Wi-Fi máy ảnh…\",\"to" \
+    "ast.cfgFail\":\"Lưu không thành công.\",\"toast.cfgSaved\":\"Đã lưu vào /setting/zvc/share.ini trên máy ảnh.\",\"toast.dirFail\":\"Không đọc được thư " \
+    "mục.\",\"toast.dirRefreshed\":\"Đã làm mới thư mục.\",\"toast.ftpNeedUrl\":\"Hãy điền địa chỉ FTP trước.\",\"toast.ftpQueued\":\"Đã xếp {n} tệp vào hà" \
+    "ng đợi FTP.\",\"toast.galRefreshed\":\"Đã làm mới thư viện.\",\"toast.ipFail\":\"Không nhận ra IP của thiết bị này.\",\"toast.ipFilled\":\"Đã điền {ip" \
+    "}.\",\"toast.loadFail\":\"Không tải được. Kiểm tra lại kết nối Wi-Fi.\",\"toast.netErr\":\"Lỗi mạng.\",\"toast.pinInvalid\":\"PIN phải gồm đúng 6 chữ " \
+    "số.\",\"toast.scanning\":\"Đang quét thẻ SD…\",\"toast.theme.auto\":\"Giao diện: theo hệ thống\",\"toast.theme.dark\":\"Giao diện: tối\",\"toast.theme" \
+    ".light\":\"Giao diện: sáng\",\"toast.zipFail\":\"Không thể tạo tệp ZIP.\",\"zip.progress\":\"Đang đóng gói ZIP {i}/{n}…\"}"
 
 #define ZVP_WEB_DICT_JA \
     "{\"app.title\":\"ZV-E10 ワイヤレス転送\",\"auth.doctitle\":\"ZV-E10 ワイヤレス転送 · 認証\",\"auth.hint\":\"カメラの QR コードを読み取ると自動でログインします。またはカメラ画面に表示された 6 桁の PIN を入力してく" \
     "ださい。\",\"auth.placeholder\":\"6 桁の PIN を入力\",\"auth.submit\":\"ロック解除\",\"auth.title\":\"ワイヤレス転送の認証\",\"bar.deselectAll\":\"選択解除\",\"bar.refresh\":\"更新" \
     "\",\"bar.selectAll\":\"全選択\",\"cfg.ap.channel\":\"チャンネル（149 / 36 / 6 推奨）\",\"cfg.ap.pass\":\"アクセスポイントのパスワード（8 文字以上）\",\"cfg.ap.ssid\":\"アクセスポイント名（SSID" \
-    "）\",\"cfg.ftp.auto\":\"撮影しながら転送\",\"cfg.ftp.dir\":\"保存先フォルダー\",\"cfg.ftp.enable\":\"FTP/HTTP 転送を有効にする\",\"cfg.ftp.fillIp\":\"この端末の IP\",\"cfg.ftp.pass" \
-    "\":\"パスワード\",\"cfg.ftp.pushNow\":\"未転送の写真をいま送る\",\"cfg.ftp.raw\":\"ARW の元ファイルも転送\",\"cfg.ftp.stat\":\"FTP: {s} · 成功 {ok} · 待機 {q}{p}{k}\",\"cfg.ftp.ti" \
-    "tle\":\"FTP バックグラウンド転送\",\"cfg.ftp.url\":\"FTP / HTTP サーバーアドレス\",\"cfg.ftp.user\":\"ユーザー名\",\"cfg.pass.keep\":\"設定済み — 空欄のままで変更しません\",\"cfg.pass.none\"" \
-    ":\"未設定\",\"cfg.pin.hint\":\"保存すると固定されます。空欄の場合は共有を開始するたびにランダム生成され、カメラの「QR接続」画面に表示されます。\",\"cfg.pin.label\":\"アクセス PIN（6桁の数字）\",\"cfg.pin.ph\":\"6桁の数字（空" \
-    "欄なら毎回ランダム）\",\"cfg.save\":\"カメラに保存のみ\",\"cfg.saveApply\":\"保存して Wi-Fi を再起動\",\"cfg.sta.pass\":\"ルーターのパスワード\",\"cfg.sta.pass.ph\":\"パスワードなしの場合は空欄\",\"c" \
-    "fg.sta.ssid\":\"ルーター名（STA SSID）\",\"cfg.sta.ssid.ph\":\"自宅やスタジオの Wi-Fi 名\",\"cfg.wifi.ap\":\"5G AP — カメラがアクセスポイントになる\",\"cfg.wifi.mode\":\"動作モード\",\"c" \
-    "fg.wifi.sta\":\"STA — 既存のルーターに接続（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi モードとアクセスポイント / ルーター\",\"date.all\":\"すべての日付\",\"date.unknown\":\"日付不明\",\"dl.cance" \
-    "l\":\"キャンセル\",\"dl.each\":\"1 枚ずつダウンロード\",\"dl.sub\":\"{n} 件選択中 — ダウンロード方法を選択してください。\",\"dl.title\":\"ダウンロード方法\",\"dl.zip\":\"ZIP でまとめてダウンロード\",\"dock" \
-    ".selected\":\"{n} 件を選択\",\"filter.all\":\"すべて\",\"filter.sd\":\"SD カード\",\"fs.download\":\"保存\",\"fs.empty\":\"このフォルダーは空です。\",\"fs.folder\":\"フォルダー\"," \
-    "\"fs.up\":\"上の階層へ\",\"grid.empty\":\"このカテゴリにファイルはありません。\",\"grid.end\":\"最後まで表示しました\",\"grid.loadMore\":\"さらに読み込む\",\"group.byDate\":\"日付ごと\",\"group." \
-    "dayCount\":\"{n} 件\",\"group.flat\":\"一覧表示\",\"group.selectDay\":\"この日を選択\",\"lb.close\":\"閉じる\",\"lb.download\":\"元画像をダウンロード\",\"lb.downloadVideo\":\"" \
-    "動画をダウンロード\",\"sel.cancel\":\"キャンセル\",\"sel.download\":\"ダウンロード\",\"sel.push\":\"FTP へ送信\",\"stat.media\":\"{n} 件（JPG {j} / ARW {a} / MP4 {v}）\",\"stat" \
-    ".offline\":\"停止中\",\"stat.online\":\"稼働中\",\"tab.gallery\":\"アルバム\",\"tab.settings\":\"Wi-Fi / FTP\",\"theme.toggle\":\"テーマ\",\"toast.apPassShort\":\"" \
-    "アクセスポイントのパスワードは 8 文字以上にしてください。\",\"toast.cfgApply\":\"保存しました。カメラの Wi-Fi を再起動しています…\",\"toast.cfgFail\":\"保存できませんでした。\",\"toast.cfgSaved\":\"カメラの /sett" \
-    "ing/zvc/share.ini に保存しました。\",\"toast.dirFail\":\"フォルダーを読み込めませんでした。\",\"toast.dirRefreshed\":\"フォルダーを更新しました。\",\"toast.ftpNeedUrl\":\"先に FTP アドレスを入力してく" \
-    "ださい。\",\"toast.ftpQueued\":\"{n} 件を FTP キューに追加しました。\",\"toast.galRefreshed\":\"アルバムを更新しました。\",\"toast.ipFail\":\"この端末の IP を取得できませんでした。\",\"toast.ipFil" \
-    "led\":\"{ip} を入力しました。\",\"toast.loadFail\":\"読み込めませんでした。Wi-Fi 接続を確認してください。\",\"toast.netErr\":\"通信エラーです。\",\"toast.pinInvalid\":\"PIN は 6 桁の数字で入力してくださ" \
-    "い。\",\"toast.scanning\":\"SD カードをスキャン中…\",\"toast.theme.auto\":\"テーマ：システムに合わせる\",\"toast.theme.dark\":\"テーマ：ダーク\",\"toast.theme.light\":\"テーマ：ライト\",\"" \
-    "toast.zipFail\":\"ZIP ファイルを作成できませんでした。\",\"zip.progress\":\"ZIP をまとめています {i}/{n}…\"}"
+    "）\",\"cfg.autoStart\":\"起動時に自動でファイル共有を開始\",\"cfg.ftp.auto\":\"撮影しながら転送\",\"cfg.ftp.dir\":\"保存先フォルダー\",\"cfg.ftp.enable\":\"FTP/HTTP 転送を有効にする\",\"cfg.f" \
+    "tp.fillIp\":\"この端末の IP\",\"cfg.ftp.pass\":\"パスワード\",\"cfg.ftp.pushNow\":\"未転送の写真をいま送る\",\"cfg.ftp.raw\":\"ARW の元ファイルも転送\",\"cfg.ftp.stat\":\"FTP: {s} " \
+    "· 成功 {ok} · 待機 {q}{p}{k}\",\"cfg.ftp.title\":\"FTP バックグラウンド転送\",\"cfg.ftp.url\":\"FTP / HTTP サーバーアドレス\",\"cfg.ftp.user\":\"ユーザー名\",\"cfg.pass.keep\":\"" \
+    "設定済み — 空欄のままで変更しません\",\"cfg.pass.none\":\"未設定\",\"cfg.pin.hint\":\"保存すると固定されます。空欄の場合は共有を開始するたびにランダム生成され、カメラの「QR接続」画面に表示されます。\",\"cfg.pin.label\":\"アクセ" \
+    "ス PIN（6桁の数字）\",\"cfg.pin.ph\":\"6桁の数字（空欄なら毎回ランダム）\",\"cfg.save\":\"カメラに保存のみ\",\"cfg.saveApply\":\"保存して Wi-Fi を再起動\",\"cfg.sta.pass\":\"ルーターのパスワード\",\"" \
+    "cfg.sta.pass.ph\":\"パスワードなしの場合は空欄\",\"cfg.sta.ssid\":\"ルーター名（STA SSID）\",\"cfg.sta.ssid.ph\":\"自宅やスタジオの Wi-Fi 名\",\"cfg.wifi.ap\":\"5G AP — カメラがアクセスポイ" \
+    "ントになる\",\"cfg.wifi.mode\":\"動作モード\",\"cfg.wifi.sta\":\"STA — 既存のルーターに接続（DHCP）\",\"cfg.wifi.title\":\"Wi-Fi モードとアクセスポイント / ルーター\",\"date.all\":\"すべての日付" \
+    "\",\"date.unknown\":\"日付不明\",\"dl.cancel\":\"キャンセル\",\"dl.each\":\"1 枚ずつダウンロード\",\"dl.sub\":\"{n} 件選択中 — ダウンロード方法を選択してください。\",\"dl.title\":\"ダウンロード方法\"" \
+    ",\"dl.zip\":\"ZIP でまとめてダウンロード\",\"dock.selected\":\"{n} 件を選択\",\"filter.all\":\"すべて\",\"filter.beauty\":\"美顔\",\"filter.double\":\"多重露光\",\"filter.liv" \
+    "e\":\"Live\",\"filter.sd\":\"SD カード\",\"fs.download\":\"保存\",\"fs.empty\":\"このフォルダーは空です。\",\"fs.folder\":\"フォルダー\",\"fs.up\":\"上の階層へ\",\"grid.empty\":" \
+    "\"このカテゴリにファイルはありません。\",\"grid.end\":\"最後まで表示しました\",\"grid.loadMore\":\"さらに読み込む\",\"group.byDate\":\"日付ごと\",\"group.dayCount\":\"{n} 件\",\"group.flat\"" \
+    ":\"一覧表示\",\"group.selectDay\":\"この日を選択\",\"lb.close\":\"閉じる\",\"lb.download\":\"元画像をダウンロード\",\"lb.downloadVideo\":\"動画をダウンロード\",\"sel.cancel\":\"キャンセル" \
+    "\",\"sel.download\":\"ダウンロード\",\"sel.push\":\"FTP へ送信\",\"stat.media\":\"{n} 件（JPG {j} / ARW {a} / MP4 {v}）\",\"stat.offline\":\"停止中\",\"stat.online\"" \
+    ":\"稼働中\",\"tab.gallery\":\"アルバム\",\"tab.settings\":\"Wi-Fi / FTP\",\"theme.toggle\":\"テーマ\",\"toast.apPassShort\":\"アクセスポイントのパスワードは 8 文字以上にしてください。\",\"" \
+    "toast.cfgApply\":\"保存しました。カメラの Wi-Fi を再起動しています…\",\"toast.cfgFail\":\"保存できませんでした。\",\"toast.cfgSaved\":\"カメラの /setting/zvc/share.ini に保存しました。\",\"toas" \
+    "t.dirFail\":\"フォルダーを読み込めませんでした。\",\"toast.dirRefreshed\":\"フォルダーを更新しました。\",\"toast.ftpNeedUrl\":\"先に FTP アドレスを入力してください。\",\"toast.ftpQueued\":\"{n} 件を" \
+    " FTP キューに追加しました。\",\"toast.galRefreshed\":\"アルバムを更新しました。\",\"toast.ipFail\":\"この端末の IP を取得できませんでした。\",\"toast.ipFilled\":\"{ip} を入力しました。\",\"toast.loa" \
+    "dFail\":\"読み込めませんでした。Wi-Fi 接続を確認してください。\",\"toast.netErr\":\"通信エラーです。\",\"toast.pinInvalid\":\"PIN は 6 桁の数字で入力してください。\",\"toast.scanning\":\"SD カードをスキ" \
+    "ャン中…\",\"toast.theme.auto\":\"テーマ：システムに合わせる\",\"toast.theme.dark\":\"テーマ：ダーク\",\"toast.theme.light\":\"テーマ：ライト\",\"toast.zipFail\":\"ZIP ファイルを作成できませんで" \
+    "した。\",\"zip.progress\":\"ZIP をまとめています {i}/{n}…\"}"
 
 #define ZVP_WEB_DICT_TH \
     "{\"app.title\":\"ZV-E10 แชร์ไฟล์ไร้สาย\",\"auth.doctitle\":\"ZV-E10 แชร์ไร้สาย · ยืนยันตัวตน\",\"auth.hint\":\"สแกนคิวอาร์โค้ดบนกล้องเพื่อเข้าสู่ระบบอ" \
     "ัตโนมัติ หรือกรอกรหัส PIN 6 หลักที่แสดงบนหน้าจอกล้อง\",\"auth.placeholder\":\"กรอกรหัส PIN 6 หลัก\",\"auth.submit\":\"ปลดล็อก\",\"auth.title\":\"ยืนยั" \
     "นการแชร์ไร้สาย\",\"bar.deselectAll\":\"ยกเลิกการเลือก\",\"bar.refresh\":\"รีเฟรช\",\"bar.selectAll\":\"เลือกทั้งหมด\",\"cfg.ap.channel\":\"ช่องสัญญาณ " \
-    "(แนะนำ 149 / 36 / 6)\",\"cfg.ap.pass\":\"รหัสผ่านฮอตสปอต (อย่างน้อย 8 ตัว)\",\"cfg.ap.ssid\":\"ชื่อฮอตสปอต (SSID)\",\"cfg.ftp.auto\":\"ถ่ายไปส่งไป\",\"" \
-    "cfg.ftp.dir\":\"โฟลเดอร์ปลายทาง\",\"cfg.ftp.enable\":\"เปิดการส่ง FTP/HTTP\",\"cfg.ftp.fillIp\":\"ใส่ IP เครื่องนี้\",\"cfg.ftp.pass\":\"รหัสผ่าน\",\"" \
-    "cfg.ftp.pushNow\":\"ส่งรูปที่ค้างอยู่ทันที\",\"cfg.ftp.raw\":\"ส่งไฟล์ ARW ต้นฉบับด้วย\",\"cfg.ftp.stat\":\"FTP: {s} · สำเร็จ {ok} · คิว {q}{p}{k}\",\"" \
-    "cfg.ftp.title\":\"ส่งไฟล์ขึ้น FTP เบื้องหลัง\",\"cfg.ftp.url\":\"ที่อยู่เซิร์ฟเวอร์ FTP / HTTP\",\"cfg.ftp.user\":\"ชื่อผู้ใช้\",\"cfg.pass.keep\":\"ต" \
-    "ั้งไว้แล้ว — เว้นว่างเพื่อคงเดิม\",\"cfg.pass.none\":\"ยังไม่ได้ตั้ง\",\"cfg.pin.hint\":\"บันทึกถาวรไว้ในกล้อง; เว้นว่างเพื่อสุ่มรหัสทุกครั้งที่เปิดกา" \
-    "รแชร์ (แสดงในหน้าต่าง QR บนกล้อง)\",\"cfg.pin.label\":\"PIN สำหรับเข้าถึง (6 หลัก)\",\"cfg.pin.ph\":\"6 หลัก เว้นว่างเพื่อสุ่มทุกครั้ง\",\"cfg.save\":" \
-    "\"บันทึกไว้ในกล้องเท่านั้น\",\"cfg.saveApply\":\"บันทึกแล้วรีสตาร์ท Wi-Fi\",\"cfg.sta.pass\":\"รหัสผ่านเราเตอร์\",\"cfg.sta.pass.ph\":\"เว้นว่างถ้าไม่" \
-    "มีรหัสผ่าน\",\"cfg.sta.ssid\":\"ชื่อเราเตอร์ (STA SSID)\",\"cfg.sta.ssid.ph\":\"Wi-Fi ที่บ้านหรือสตูดิโอ\",\"cfg.wifi.ap\":\"5G AP — กล้องปล่อยฮอตสปอต" \
-    "เอง\",\"cfg.wifi.mode\":\"โหมดทำงาน\",\"cfg.wifi.sta\":\"STA — เข้าเราเตอร์ที่มีอยู่ (DHCP)\",\"cfg.wifi.title\":\"โหมด Wi-Fi ฮอตสปอตและเราเตอร์\",\"d" \
-    "ate.all\":\"ทุกวันที่\",\"date.unknown\":\"ไม่ทราบวันที่\",\"dl.cancel\":\"ยกเลิก\",\"dl.each\":\"ดาวน์โหลดทีละไฟล์\",\"dl.sub\":\"เลือก {n} รายการ — " \
-    "เลือกวิธีดาวน์โหลด\",\"dl.title\":\"วิธีดาวน์โหลด\",\"dl.zip\":\"ดาวน์โหลดเป็น ZIP\",\"dock.selected\":\"เลือกไว้ {n} รายการ\",\"filter.all\":\"ทั้งหม" \
-    "ด\",\"filter.sd\":\"การ์ด SD\",\"fs.download\":\"ดาวน์โหลด\",\"fs.empty\":\"โฟลเดอร์นี้ว่างเปล่า\",\"fs.folder\":\"โฟลเดอร์\",\"fs.up\":\"ขึ้นหนึ่งระด" \
-    "ับ\",\"grid.empty\":\"ยังไม่มีไฟล์ในหมวดนี้\",\"grid.end\":\"สิ้นสุดรายการ\",\"grid.loadMore\":\"โหลดเพิ่ม\",\"group.byDate\":\"จัดกลุ่มตามวันที่\",\"" \
-    "group.dayCount\":\"{n} ไฟล์\",\"group.flat\":\"แสดงเรียงต่อกัน\",\"group.selectDay\":\"เลือกทั้งวัน\",\"lb.close\":\"ปิด\",\"lb.download\":\"ดาวน์โหลด" \
-    "ไฟล์ต้นฉบับ\",\"lb.downloadVideo\":\"ดาวน์โหลดวิดีโอ\",\"sel.cancel\":\"ยกเลิก\",\"sel.download\":\"ดาวน์โหลด\",\"sel.push\":\"ส่งขึ้น FTP\",\"stat.me" \
-    "dia\":\"{n} ไฟล์ ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"หยุดทำงาน\",\"stat.online\":\"กำลังทำงาน\",\"tab.gallery\":\"อัลบั้ม\",\"tab.setti" \
-    "ngs\":\"Wi-Fi / FTP\",\"theme.toggle\":\"ธีม\",\"toast.apPassShort\":\"รหัสผ่านฮอตสปอตต้องยาวอย่างน้อย 8 ตัว\",\"toast.cfgApply\":\"บันทึกแล้ว กำลังรี" \
-    "สตาร์ท Wi-Fi ของกล้อง…\",\"toast.cfgFail\":\"บันทึกไม่สำเร็จ\",\"toast.cfgSaved\":\"บันทึกลง /setting/zvc/share.ini ในกล้องแล้ว\",\"toast.dirFail\":\"" \
-    "อ่านโฟลเดอร์ไม่สำเร็จ\",\"toast.dirRefreshed\":\"รีเฟรชโฟลเดอร์แล้ว\",\"toast.ftpNeedUrl\":\"กรุณากรอกที่อยู่ FTP ก่อน\",\"toast.ftpQueued\":\"เพิ่ม {" \
-    "n} ไฟล์เข้าคิว FTP แล้ว\",\"toast.galRefreshed\":\"รีเฟรชอัลบั้มแล้ว\",\"toast.ipFail\":\"ไม่พบ IP ของอุปกรณ์นี้\",\"toast.ipFilled\":\"ใส่ {ip} แล้ว\"" \
-    ",\"toast.loadFail\":\"โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อ Wi-Fi\",\"toast.netErr\":\"เครือข่ายมีปัญหา\",\"toast.pinInvalid\":\"PIN ต้องเป็นตัวเลข 6 หลัก" \
-    "\",\"toast.scanning\":\"กำลังสแกนการ์ด SD…\",\"toast.theme.auto\":\"ธีม: ตามระบบ\",\"toast.theme.dark\":\"ธีม: มืด\",\"toast.theme.light\":\"ธีม: สว่า" \
-    "ง\",\"toast.zipFail\":\"สร้างไฟล์ ZIP ไม่สำเร็จ\",\"zip.progress\":\"กำลังรวมไฟล์ ZIP {i}/{n}…\"}"
+    "(แนะนำ 149 / 36 / 6)\",\"cfg.ap.pass\":\"รหัสผ่านฮอตสปอต (อย่างน้อย 8 ตัว)\",\"cfg.ap.ssid\":\"ชื่อฮอตสปอต (SSID)\",\"cfg.autoStart\":\"เปิดแชร์ไฟล์อั" \
+    "ตโนมัติเมื่อเปิดกล้อง\",\"cfg.ftp.auto\":\"ถ่ายไปส่งไป\",\"cfg.ftp.dir\":\"โฟลเดอร์ปลายทาง\",\"cfg.ftp.enable\":\"เปิดการส่ง FTP/HTTP\",\"cfg.ftp.fill" \
+    "Ip\":\"ใส่ IP เครื่องนี้\",\"cfg.ftp.pass\":\"รหัสผ่าน\",\"cfg.ftp.pushNow\":\"ส่งรูปที่ค้างอยู่ทันที\",\"cfg.ftp.raw\":\"ส่งไฟล์ ARW ต้นฉบับด้วย\",\"" \
+    "cfg.ftp.stat\":\"FTP: {s} · สำเร็จ {ok} · คิว {q}{p}{k}\",\"cfg.ftp.title\":\"ส่งไฟล์ขึ้น FTP เบื้องหลัง\",\"cfg.ftp.url\":\"ที่อยู่เซิร์ฟเวอร์ FTP / " \
+    "HTTP\",\"cfg.ftp.user\":\"ชื่อผู้ใช้\",\"cfg.pass.keep\":\"ตั้งไว้แล้ว — เว้นว่างเพื่อคงเดิม\",\"cfg.pass.none\":\"ยังไม่ได้ตั้ง\",\"cfg.pin.hint\":\"" \
+    "บันทึกถาวรไว้ในกล้อง; เว้นว่างเพื่อสุ่มรหัสทุกครั้งที่เปิดการแชร์ (แสดงในหน้าต่าง QR บนกล้อง)\",\"cfg.pin.label\":\"PIN สำหรับเข้าถึง (6 หลัก)\",\"cfg" \
+    ".pin.ph\":\"6 หลัก เว้นว่างเพื่อสุ่มทุกครั้ง\",\"cfg.save\":\"บันทึกไว้ในกล้องเท่านั้น\",\"cfg.saveApply\":\"บันทึกแล้วรีสตาร์ท Wi-Fi\",\"cfg.sta.pass" \
+    "\":\"รหัสผ่านเราเตอร์\",\"cfg.sta.pass.ph\":\"เว้นว่างถ้าไม่มีรหัสผ่าน\",\"cfg.sta.ssid\":\"ชื่อเราเตอร์ (STA SSID)\",\"cfg.sta.ssid.ph\":\"Wi-Fi ที่บ" \
+    "้านหรือสตูดิโอ\",\"cfg.wifi.ap\":\"5G AP — กล้องปล่อยฮอตสปอตเอง\",\"cfg.wifi.mode\":\"โหมดทำงาน\",\"cfg.wifi.sta\":\"STA — เข้าเราเตอร์ที่มีอยู่ (DHCP" \
+    ")\",\"cfg.wifi.title\":\"โหมด Wi-Fi ฮอตสปอตและเราเตอร์\",\"date.all\":\"ทุกวันที่\",\"date.unknown\":\"ไม่ทราบวันที่\",\"dl.cancel\":\"ยกเลิก\",\"dl.e" \
+    "ach\":\"ดาวน์โหลดทีละไฟล์\",\"dl.sub\":\"เลือก {n} รายการ — เลือกวิธีดาวน์โหลด\",\"dl.title\":\"วิธีดาวน์โหลด\",\"dl.zip\":\"ดาวน์โหลดเป็น ZIP\",\"doc" \
+    "k.selected\":\"เลือกไว้ {n} รายการ\",\"filter.all\":\"ทั้งหมด\",\"filter.beauty\":\"หน้าสวย\",\"filter.double\":\"ภาพซ้อน\",\"filter.live\":\"Live\",\"" \
+    "filter.sd\":\"การ์ด SD\",\"fs.download\":\"ดาวน์โหลด\",\"fs.empty\":\"โฟลเดอร์นี้ว่างเปล่า\",\"fs.folder\":\"โฟลเดอร์\",\"fs.up\":\"ขึ้นหนึ่งระดับ\",\"" \
+    "grid.empty\":\"ยังไม่มีไฟล์ในหมวดนี้\",\"grid.end\":\"สิ้นสุดรายการ\",\"grid.loadMore\":\"โหลดเพิ่ม\",\"group.byDate\":\"จัดกลุ่มตามวันที่\",\"group.d" \
+    "ayCount\":\"{n} ไฟล์\",\"group.flat\":\"แสดงเรียงต่อกัน\",\"group.selectDay\":\"เลือกทั้งวัน\",\"lb.close\":\"ปิด\",\"lb.download\":\"ดาวน์โหลดไฟล์ต้น" \
+    "ฉบับ\",\"lb.downloadVideo\":\"ดาวน์โหลดวิดีโอ\",\"sel.cancel\":\"ยกเลิก\",\"sel.download\":\"ดาวน์โหลด\",\"sel.push\":\"ส่งขึ้น FTP\",\"stat.media\":\"" \
+    "{n} ไฟล์ ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"หยุดทำงาน\",\"stat.online\":\"กำลังทำงาน\",\"tab.gallery\":\"อัลบั้ม\",\"tab.settings\":\"" \
+    "Wi-Fi / FTP\",\"theme.toggle\":\"ธีม\",\"toast.apPassShort\":\"รหัสผ่านฮอตสปอตต้องยาวอย่างน้อย 8 ตัว\",\"toast.cfgApply\":\"บันทึกแล้ว กำลังรีสตาร์ท W" \
+    "i-Fi ของกล้อง…\",\"toast.cfgFail\":\"บันทึกไม่สำเร็จ\",\"toast.cfgSaved\":\"บันทึกลง /setting/zvc/share.ini ในกล้องแล้ว\",\"toast.dirFail\":\"อ่านโฟลเ" \
+    "ดอร์ไม่สำเร็จ\",\"toast.dirRefreshed\":\"รีเฟรชโฟลเดอร์แล้ว\",\"toast.ftpNeedUrl\":\"กรุณากรอกที่อยู่ FTP ก่อน\",\"toast.ftpQueued\":\"เพิ่ม {n} ไฟล์เ" \
+    "ข้าคิว FTP แล้ว\",\"toast.galRefreshed\":\"รีเฟรชอัลบั้มแล้ว\",\"toast.ipFail\":\"ไม่พบ IP ของอุปกรณ์นี้\",\"toast.ipFilled\":\"ใส่ {ip} แล้ว\",\"toas" \
+    "t.loadFail\":\"โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อ Wi-Fi\",\"toast.netErr\":\"เครือข่ายมีปัญหา\",\"toast.pinInvalid\":\"PIN ต้องเป็นตัวเลข 6 หลัก\",\"to" \
+    "ast.scanning\":\"กำลังสแกนการ์ด SD…\",\"toast.theme.auto\":\"ธีม: ตามระบบ\",\"toast.theme.dark\":\"ธีม: มืด\",\"toast.theme.light\":\"ธีม: สว่าง\",\"t" \
+    "oast.zipFail\":\"สร้างไฟล์ ZIP ไม่สำเร็จ\",\"zip.progress\":\"กำลังรวมไฟล์ ZIP {i}/{n}…\"}"
 
 #define ZVP_WEB_DICT_ID \
     "{\"app.title\":\"ZV-E10 Berbagi Nirkabel\",\"auth.doctitle\":\"ZV-E10 Berbagi Nirkabel · Verifikasi\",\"auth.hint\":\"Pindai kode QR pada kamera untuk" \
     " masuk otomatis, atau masukkan PIN 6 digit yang tampil di layar kamera.\",\"auth.placeholder\":\"Masukkan PIN 6 digit\",\"auth.submit\":\"Buka kunci\"" \
     ",\"auth.title\":\"Verifikasi berbagi nirkabel\",\"bar.deselectAll\":\"Batal pilih\",\"bar.refresh\":\"Segarkan\",\"bar.selectAll\":\"Pilih semua\",\"c" \
     "fg.ap.channel\":\"Kanal hotspot (disarankan 149 / 36 / 6)\",\"cfg.ap.pass\":\"Kata sandi hotspot (minimal 8 karakter)\",\"cfg.ap.ssid\":\"Nama hotspot" \
-    " (SSID)\",\"cfg.ftp.auto\":\"Unggah sambil memotret\",\"cfg.ftp.dir\":\"Folder tujuan\",\"cfg.ftp.enable\":\"Aktifkan unggah FTP/HTTP\",\"cfg.ftp.fill" \
-    "Ip\":\"Pakai IP saya\",\"cfg.ftp.pass\":\"Kata sandi\",\"cfg.ftp.pushNow\":\"Unggah sekarang yang masih tertunda\",\"cfg.ftp.raw\":\"Ikut unggah berka" \
-    "s ARW asli\",\"cfg.ftp.stat\":\"FTP: {s} · terkirim {ok} · antrean {q}{p}{k}\",\"cfg.ftp.title\":\"Unggah FTP di latar belakang\",\"cfg.ftp.url\":\"Al" \
-    "amat server FTP / HTTP\",\"cfg.ftp.user\":\"Pengguna\",\"cfg.pass.keep\":\"Sudah diatur — kosongkan untuk tetap\",\"cfg.pass.none\":\"Belum diatur\",\"" \
-    "cfg.pin.hint\":\"Disimpan permanen di kamera; kosongkan untuk membuat PIN acak setiap kali berbagi dimulai (ditampilkan di jendela QR kamera).\",\"cfg" \
-    ".pin.label\":\"PIN akses (6 digit)\",\"cfg.pin.ph\":\"6 digit; kosongkan untuk acak setiap kali\",\"cfg.save\":\"Simpan ke kamera saja\",\"cfg.saveApp" \
-    "ly\":\"Simpan dan mulai ulang Wi-Fi\",\"cfg.sta.pass\":\"Kata sandi router\",\"cfg.sta.pass.ph\":\"Kosongkan untuk jaringan terbuka\",\"cfg.sta.ssid\"" \
-    ":\"Nama router (STA SSID)\",\"cfg.sta.ssid.ph\":\"Wi-Fi rumah atau studio Anda\",\"cfg.wifi.ap\":\"5G AP — kamera membuat hotspot sendiri\",\"cfg.wifi" \
-    ".mode\":\"Mode kerja\",\"cfg.wifi.sta\":\"STA — bergabung ke router yang ada (DHCP)\",\"cfg.wifi.title\":\"Mode Wi-Fi, hotspot, dan router\",\"date.al" \
-    "l\":\"Semua tanggal\",\"date.unknown\":\"Tanpa tanggal\",\"dl.cancel\":\"Batal\",\"dl.each\":\"Unduh satu per satu\",\"dl.sub\":\"{n} item dipilih — p" \
-    "ilih cara mengunduh.\",\"dl.title\":\"Cara mengunduh\",\"dl.zip\":\"Unduh sebagai ZIP\",\"dock.selected\":\"{n} dipilih\",\"filter.all\":\"Semua\",\"f" \
-    "ilter.sd\":\"Kartu SD\",\"fs.download\":\"Unduh\",\"fs.empty\":\"Folder ini kosong.\",\"fs.folder\":\"Folder\",\"fs.up\":\"Naik satu tingkat\",\"grid." \
-    "empty\":\"Belum ada berkas di kategori ini.\",\"grid.end\":\"Akhir daftar\",\"grid.loadMore\":\"Muat lagi\",\"group.byDate\":\"Dikelompokkan per tangg" \
-    "al\",\"group.dayCount\":\"{n} berkas\",\"group.flat\":\"Daftar datar\",\"group.selectDay\":\"Pilih hari ini\",\"lb.close\":\"Tutup\",\"lb.download\":\"" \
-    "Unduh berkas asli\",\"lb.downloadVideo\":\"Unduh video\",\"sel.cancel\":\"Batal\",\"sel.download\":\"Unduh\",\"sel.push\":\"Kirim ke FTP\",\"stat.medi" \
-    "a\":\"{n} berkas ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"Nonaktif\",\"stat.online\":\"Aktif\",\"tab.gallery\":\"Galeri\",\"tab.settings\":\"" \
-    "Wi-Fi / FTP\",\"theme.toggle\":\"Tema\",\"toast.apPassShort\":\"Kata sandi hotspot minimal 8 karakter.\",\"toast.cfgApply\":\"Tersimpan. Memulai ulang" \
-    " Wi-Fi kamera…\",\"toast.cfgFail\":\"Gagal menyimpan.\",\"toast.cfgSaved\":\"Tersimpan ke /setting/zvc/share.ini di kamera.\",\"toast.dirFail\":\"Gaga" \
-    "l membaca folder.\",\"toast.dirRefreshed\":\"Folder disegarkan.\",\"toast.ftpNeedUrl\":\"Isi dulu alamat FTP-nya.\",\"toast.ftpQueued\":\"{n} berkas m" \
-    "asuk antrean FTP.\",\"toast.galRefreshed\":\"Galeri disegarkan.\",\"toast.ipFail\":\"IP perangkat ini tidak terdeteksi.\",\"toast.ipFilled\":\"{ip} su" \
-    "dah diisikan.\",\"toast.loadFail\":\"Gagal memuat. Periksa koneksi Wi-Fi.\",\"toast.netErr\":\"Gangguan jaringan.\",\"toast.pinInvalid\":\"PIN harus 6" \
-    " digit angka.\",\"toast.scanning\":\"Memindai kartu SD…\",\"toast.theme.auto\":\"Tema: mengikuti sistem\",\"toast.theme.dark\":\"Tema: gelap\",\"toast" \
-    ".theme.light\":\"Tema: terang\",\"toast.zipFail\":\"Gagal membuat file ZIP.\",\"zip.progress\":\"Mengemas ZIP {i}/{n}…\"}"
+    " (SSID)\",\"cfg.autoStart\":\"Otomatis aktifkan berbagi saat kamera menyala\",\"cfg.ftp.auto\":\"Unggah sambil memotret\",\"cfg.ftp.dir\":\"Folder tuj" \
+    "uan\",\"cfg.ftp.enable\":\"Aktifkan unggah FTP/HTTP\",\"cfg.ftp.fillIp\":\"Pakai IP saya\",\"cfg.ftp.pass\":\"Kata sandi\",\"cfg.ftp.pushNow\":\"Ungga" \
+    "h sekarang yang masih tertunda\",\"cfg.ftp.raw\":\"Ikut unggah berkas ARW asli\",\"cfg.ftp.stat\":\"FTP: {s} · terkirim {ok} · antrean {q}{p}{k}\",\"c" \
+    "fg.ftp.title\":\"Unggah FTP di latar belakang\",\"cfg.ftp.url\":\"Alamat server FTP / HTTP\",\"cfg.ftp.user\":\"Pengguna\",\"cfg.pass.keep\":\"Sudah d" \
+    "iatur — kosongkan untuk tetap\",\"cfg.pass.none\":\"Belum diatur\",\"cfg.pin.hint\":\"Disimpan permanen di kamera; kosongkan untuk membuat PIN acak se" \
+    "tiap kali berbagi dimulai (ditampilkan di jendela QR kamera).\",\"cfg.pin.label\":\"PIN akses (6 digit)\",\"cfg.pin.ph\":\"6 digit; kosongkan untuk ac" \
+    "ak setiap kali\",\"cfg.save\":\"Simpan ke kamera saja\",\"cfg.saveApply\":\"Simpan dan mulai ulang Wi-Fi\",\"cfg.sta.pass\":\"Kata sandi router\",\"cf" \
+    "g.sta.pass.ph\":\"Kosongkan untuk jaringan terbuka\",\"cfg.sta.ssid\":\"Nama router (STA SSID)\",\"cfg.sta.ssid.ph\":\"Wi-Fi rumah atau studio Anda\"," \
+    "\"cfg.wifi.ap\":\"5G AP — kamera membuat hotspot sendiri\",\"cfg.wifi.mode\":\"Mode kerja\",\"cfg.wifi.sta\":\"STA — bergabung ke router yang ada (DHC" \
+    "P)\",\"cfg.wifi.title\":\"Mode Wi-Fi, hotspot, dan router\",\"date.all\":\"Semua tanggal\",\"date.unknown\":\"Tanpa tanggal\",\"dl.cancel\":\"Batal\"," \
+    "\"dl.each\":\"Unduh satu per satu\",\"dl.sub\":\"{n} item dipilih — pilih cara mengunduh.\",\"dl.title\":\"Cara mengunduh\",\"dl.zip\":\"Unduh sebagai" \
+    " ZIP\",\"dock.selected\":\"{n} dipilih\",\"filter.all\":\"Semua\",\"filter.beauty\":\"Beauty\",\"filter.double\":\"Ganda\",\"filter.live\":\"Live\",\"" \
+    "filter.sd\":\"Kartu SD\",\"fs.download\":\"Unduh\",\"fs.empty\":\"Folder ini kosong.\",\"fs.folder\":\"Folder\",\"fs.up\":\"Naik satu tingkat\",\"grid" \
+    ".empty\":\"Belum ada berkas di kategori ini.\",\"grid.end\":\"Akhir daftar\",\"grid.loadMore\":\"Muat lagi\",\"group.byDate\":\"Dikelompokkan per tang" \
+    "gal\",\"group.dayCount\":\"{n} berkas\",\"group.flat\":\"Daftar datar\",\"group.selectDay\":\"Pilih hari ini\",\"lb.close\":\"Tutup\",\"lb.download\":" \
+    "\"Unduh berkas asli\",\"lb.downloadVideo\":\"Unduh video\",\"sel.cancel\":\"Batal\",\"sel.download\":\"Unduh\",\"sel.push\":\"Kirim ke FTP\",\"stat.me" \
+    "dia\":\"{n} berkas ({j} JPG / {a} ARW / {v} MP4)\",\"stat.offline\":\"Nonaktif\",\"stat.online\":\"Aktif\",\"tab.gallery\":\"Galeri\",\"tab.settings\"" \
+    ":\"Wi-Fi / FTP\",\"theme.toggle\":\"Tema\",\"toast.apPassShort\":\"Kata sandi hotspot minimal 8 karakter.\",\"toast.cfgApply\":\"Tersimpan. Memulai ul" \
+    "ang Wi-Fi kamera…\",\"toast.cfgFail\":\"Gagal menyimpan.\",\"toast.cfgSaved\":\"Tersimpan ke /setting/zvc/share.ini di kamera.\",\"toast.dirFail\":\"G" \
+    "agal membaca folder.\",\"toast.dirRefreshed\":\"Folder disegarkan.\",\"toast.ftpNeedUrl\":\"Isi dulu alamat FTP-nya.\",\"toast.ftpQueued\":\"{n} berka" \
+    "s masuk antrean FTP.\",\"toast.galRefreshed\":\"Galeri disegarkan.\",\"toast.ipFail\":\"IP perangkat ini tidak terdeteksi.\",\"toast.ipFilled\":\"{ip}" \
+    " sudah diisikan.\",\"toast.loadFail\":\"Gagal memuat. Periksa koneksi Wi-Fi.\",\"toast.netErr\":\"Gangguan jaringan.\",\"toast.pinInvalid\":\"PIN haru" \
+    "s 6 digit angka.\",\"toast.scanning\":\"Memindai kartu SD…\",\"toast.theme.auto\":\"Tema: mengikuti sistem\",\"toast.theme.dark\":\"Tema: gelap\",\"to" \
+    "ast.theme.light\":\"Tema: terang\",\"toast.zipFail\":\"Gagal membuat file ZIP.\",\"zip.progress\":\"Mengemas ZIP {i}/{n}…\"}"
 
 /* The PIN page, one copy per language. Only the copy the #if chain below
  * selects is referenced, so the other six cost nothing in the .so. */
@@ -472,150 +479,157 @@ static const char g_zvp_share_index_html[] =
     "class=\"tab\" id=\"t-rem\" onclick=\"swTab(2)\">Remote / Tether</button></div></header><div id=\"v-gal\"><div class=\"bar\"><div class=\"chips\"><butt"
     "on class=\"chip on\" onclick=\"setF('all',this)\" id=\"c-all\">Tất cả</button><button class=\"chip\" onclick=\"setF('jpg',this)\" id=\"c-jpg\">JPG</bu"
     "tton><button class=\"chip\" onclick=\"setF('arw',this)\" id=\"c-arw\">ARW</button><button class=\"chip\" onclick=\"setF('mp4',this)\" id=\"c-mp4\">MP4"
-    "</button><button class=\"chip fav\" onclick=\"toggleFavOnly()\" id=\"c-fav\">★ Đã thích</button><button class=\"chip\" onclick=\"openSdMode(this)\" id"
-    "=\"c-sd\">SD Card</button></div><div style=\"display:flex;gap:5px;flex-wrap:wrap;\"><button class=\"btn\" id=\"btn-dir\" onclick=\"pickFolder()\">📁 Ch"
-    "ọn thư mục</button><button class=\"btn\" onclick=\"refreshCur()\">Làm mới</button><button class=\"btn\" onclick=\"toggleAll()\">Chọn hết</button></div"
-    "></div><div id=\"v-grid-wrap\"><div class=\"subbar\"><input class=\"srch\" id=\"q-search\" type=\"search\" placeholder=\"Tìm tên file (DSC, C2075)...\""
-    " oninput=\"applyFilters()\"><select class=\"sel-in\" id=\"sort-sel\" onchange=\"applyFilters()\"><option value=\"newest\">Mới nhất</option><option val"
-    "ue=\"oldest\">Cũ nhất</option><option value=\"size_desc\">Nặng nhất</option><option value=\"size_asc\">Nhẹ nhất</option><option value=\"name_asc\">Tên"
-    " A→Z</option><option value=\"rating\">Sao cao nhất</option><option value=\"label\">Theo nhãn màu</option></select><select class=\"sel-in\" id=\"date-s"
-    "el\" onchange=\"setDate(this.value)\"><option value=\"\">Tất cả ngày</option></select><button class=\"chip on\" id=\"btn-grp\" onclick=\"toggleGrp()\""
-    ">Theo ngày</button><select class=\"sel-in\" id=\"view-sel\" onchange=\"setView(this.value)\"><option value=\"md\">Lưới vừa</option><option value=\"sm\""
-    ">Lưới nhỏ</option><option value=\"lg\">Lưới to</option><option value=\"tbl\">Dạng bảng</option></select><span class=\"stat\" id=\"gal-stat\"></span></"
-    "div><details id=\"gp-tools\"><summary>Gallery Pro 2.0 · Sao, màu và EXIF <span id=\"gp-active\"></span></summary><div class=\"gp-row\"><select class=\""
-    "sel-in\" id=\"gp-rating\" aria-label=\"Lọc số sao\" onchange=\"applyFilters()\"></select><select class=\"sel-in\" id=\"gp-color\" aria-label=\"Lọc nhã"
-    "n màu\" onchange=\"applyFilters()\"></select><button class=\"btn sm\" onclick=\"galleryPro.reset()\">Xóa bộ lọc Pro</button><span>Sao và nhãn chỉ lưu "
-    "trên trình duyệt này.</span></div><div class=\"gp-row\"><button class=\"btn sm\" id=\"gp-scan\" onclick=\"galleryPro.scan()\">Quét EXIF · tối đa 24 ản"
-    "h</button><select class=\"sel-in\" id=\"gp-iso\" aria-label=\"Lọc ISO\" onchange=\"applyFilters()\"><option value=\"\">Mọi ISO</option></select><selec"
-    "t class=\"sel-in\" id=\"gp-lens\" aria-label=\"Lọc ống kính\" onchange=\"applyFilters()\"><option value=\"\">Mọi ống kính</option></select><span id=\""
-    "gp-status\" role=\"status\">Chỉ quét ảnh đang hiển thị, tối đa 64 KiB/ảnh.</span></div></details><div id=\"gal-body\"></div><div style=\"text-align:ce"
-    "nter;padding:16px;\"><button class=\"btn\" id=\"btn-more\" onclick=\"loadMore()\" style=\"display:none\">Tải thêm</button></div></div><div id=\"v-fs\""
-    " style=\"display:none;\"><div class=\"fsbar\"><button class=\"btn\" id=\"fs-up\" onclick=\"fsUp()\">Lên</button><div class=\"chips\" id=\"fs-drives\">"
-    "</div><div class=\"fspath\" id=\"fs-path\">A:/</div></div><div class=\"fslist\" id=\"fs-list\"></div></div></div><div id=\"v-cfg\" class=\"panel\"><di"
-    "v class=\"card\"><h3>Wi-Fi Mode &amp; AP / Router</h3><div class=\"row\"><label>Chế độ</label><select id=\"wifi_mode\"><option value=\"0\">5G AP (Máy "
-    "phát)</option><option value=\"1\">STA (Router ngoài)</option></select></div><div class=\"row\"><label>AP SSID</label><input id=\"ap_ssid\"></div><div "
-    "class=\"row\"><label>AP Password (≥8 ký tự)</label><input id=\"ap_pass\" type=\"password\"></div><div class=\"row\"><label>AP Channel</label><select i"
-    "d=\"ap_channel\"><option value=\"149\">Ch.149 (5GHz)</option><option value=\"153\">Ch.153 (5GHz)</option><option value=\"157\">Ch.157 (5GHz)</option><"
-    "option value=\"161\">Ch.161 (5GHz)</option><option value=\"165\">Ch.165 (5GHz)</option><option value=\"36\">Ch.36 (5GHz)</option><option value=\"40\">"
-    "Ch.40 (5GHz)</option><option value=\"44\">Ch.44 (5GHz)</option><option value=\"48\">Ch.48 (5GHz)</option><option value=\"6\">Ch.6 (2.4GHz)</option><op"
-    "tion value=\"1\">Ch.1 (2.4GHz)</option><option value=\"11\">Ch.11 (2.4GHz)</option></select></div><div class=\"row\"><label>Router SSID (STA)</label><"
-    "input id=\"sta_ssid\"></div><div class=\"row\"><label>Router Password (STA)</label><input id=\"sta_pass\" type=\"password\"></div></div><div class=\"c"
-    "ard\"><h3>Truy cập Web</h3><div class=\"row\"><label for=\"http_pin\">PIN cố định · 6 chữ số</label><input id=\"http_pin\" type=\"password\" autocompl"
-    "ete=\"new-password\" inputmode=\"numeric\" maxlength=\"6\" placeholder=\"Để trống để dùng PIN ngẫu nhiên\"></div><div class=\"sw\" id=\"share-state\" "
-    "role=\"status\"></div><h3>FTP Auto-Push</h3><div class=\"sw\"><span>Bật FTP Push</span><input type=\"checkbox\" id=\"ftp_enabled\"></div><div class=\""
-    "sw\"><span>Chụp phát tự đẩy (Auto-Push)</span><input type=\"checkbox\" id=\"ftp_auto_push\"></div><div class=\"sw\"><span>Đẩy cả file ARW</span><input"
-    " type=\"checkbox\" id=\"ftp_include_raw\"></div><div class=\"row\"><label>FTP URL (vd: ftp://192.168.1.100:2121)</label><div style=\"display:flex;gap:"
-    "6px;\"><input id=\"ftp_url\" style=\"flex:1\"><button class=\"btn\" type=\"button\" onclick=\"fillMyIp()\">Lấy IP máy này</button></div></div><div cla"
-    "ss=\"row\"><label>User</label><input id=\"ftp_user\"></div><div class=\"row\"><label>Password</label><input id=\"ftp_pass\" type=\"password\"></div><d"
-    "iv class=\"row\"><label>Remote dir</label><input id=\"ftp_remote_dir\" placeholder=\"/DCIM\"></div><div id=\"ftp-st\" style=\"font-size:12px;color:var"
-    "(--sub);margin:6px 0\">FTP: ...</div><button class=\"btn\" style=\"width:100%;margin-top:4px\" onclick=\"pushPending()\">Đẩy ngay file chưa gửi</butto"
-    "n></div><div style=\"display:flex;gap:10px;\"><button class=\"btn pri\" style=\"flex:1\" onclick=\"saveCfg(false)\">Chỉ lưu</button><button class=\"bt"
-    "n ok\" style=\"flex:1\" onclick=\"saveCfg(true)\">Lưu &amp; khởi động lại Wi-Fi</button></div></div><div id=\"v-rem\" class=\"panel wide\"><div class="
-    "\"rem-grid\"><div class=\"mon-card\"><div class=\"mon-bar\"><div style=\"display:flex;align-items:center;gap:6px;min-width:0;\"><b id=\"t-name\" style"
-    "=\"font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">Live Tether Monitor</b><span class=\"hd-b\" id=\"t-hd\">--</span></div>"
-    "<div style=\"display:flex;gap:5px;flex-wrap:wrap;align-items:center;\"><select class=\"sel-in\" id=\"t-guide\" onchange=\"applyTetherOverlay()\"><opti"
-    "on value=\"0\">Guide: Tắt</option><option value=\"1\">Lưới 3×3</option><option value=\"2\">Khung 9:16</option><option value=\"3\">TikTok Safe</option>"
-    "</select><button class=\"btn sm\" id=\"t-zbtn\" onclick=\"toggleTZoom()\">Zoom 1x</button><button class=\"btn sm\" id=\"t-rbtn\" onclick=\"rotTether()"
-    "\">Xoay 0°</button><button class=\"btn sm\" id=\"t-hbtn\" onclick=\"toggleHist()\">Hist</button><button class=\"btn sm\" id=\"t-fav\" onclick=\"favTet"
-    "her()\">★</button><button class=\"btn sm\" onclick=\"openTetherInMod()\">Lightbox</button><a class=\"btn sm pri\" id=\"t-link\" style=\"display:none;\""
-    " download>Tải gốc</a></div></div><div class=\"tstage\" id=\"tstage\"><div class=\"t-empty\" id=\"t-empty\">Đang chờ ảnh mới từ máy ảnh...</div><img id"
-    "=\"t-img\" draggable=\"false\" style=\"display:none;\"><div class=\"t-ov\" id=\"t-ov\"></div><canvas class=\"t-hist\" id=\"t-hist\" width=\"180\" heig"
-    "ht=\"68\"></canvas><div class=\"t-cntdn\" id=\"t-cntdn\">3</div></div><div class=\"mon-exif\" id=\"t-exif\">Chưa có thông số EXIF</div><div class=\"fi"
-    "lmstrip\" id=\"t-strip\"></div></div><div><div class=\"card\"><div class=\"kpis\"><div class=\"kpi\"><b id=\"r-tbox\">--</b><small>Nhiệt thân</small><"
-    "/div><div class=\"kpi\"><b id=\"r-tbatt\">--</b><small>Nhiệt pin</small></div><div class=\"kpi\"><b id=\"r-rec\" style=\"color:#22c55e;\">STBY</b><sma"
-    "ll id=\"r-rectm\">Trạng thái</small></div><div class=\"kpi\"><b id=\"r-cnt\">0</b><small>Tệp SD</small></div></div><div style=\"font-size:11px;color:v"
-    "ar(--sub);margin-top:6px;\" id=\"r-meta\">LUT: --</div></div><div id=\"lens-controls\" class=\"card\"></div><div class=\"card\"><h3>Chụp / Quay &amp; "
-    "Hẹn giờ</h3><div class=\"inline2\" style=\"margin-bottom:8px;\"><button class=\"btn pri\" style=\"padding:10px;\" onclick=\"triggerShutter()\">📷 Chụp "
-    "ảnh</button><button class=\"btn rec\" id=\"r-btn-rec\" style=\"padding:10px;\" onclick=\"sendCmd('rec',0)\">● Quay / Dừng REC</button></div><div class"
-    "=\"sw\"><span>Hẹn giờ chụp (Self-Timer)</span><select class=\"sel-in\" id=\"r-timer\"><option value=\"0\">Tắt</option><option value=\"3\">3 giây</opti"
-    "on><option value=\"5\">5 giây</option><option value=\"10\">10 giây</option></select></div><hr style=\"border:0;border-top:1px solid var(--bd);margin:7"
-    "px 0;\"><div class=\"inline3\" style=\"justify-content:space-between;\"><span style=\"font-size:12px;\">Timelapse:</span><label style=\"font-size:11px"
-    ";color:var(--sub);\">Mỗi <input id=\"iv-sec\" type=\"number\" min=\"2\" max=\"3600\" value=\"5\"> s</label><label style=\"font-size:11px;color:var(--s"
-    "ub);\">× <input id=\"iv-cnt\" type=\"number\" min=\"1\" max=\"999\" value=\"10\"> tấm</label></div><button class=\"btn\" id=\"iv-btn\" style=\"width:1"
-    "00%;margin-top:7px;\" onclick=\"toggleInterval()\">▶ Bắt đầu Intervalometer</button></div><div class=\"card\"><h3>Khung hình, Màu &amp; Khóa phơi sáng"
-    "</h3><div class=\"sw\"><span>Bật khung tỉ lệ trên màn máy</span><input type=\"checkbox\" id=\"r-asp-en\" onchange=\"sendCmd('aspect_en',this.checked\?"
-    "1:0)\"></div><div class=\"inline2\" style=\"margin:6px 0;\"><div class=\"row\" style=\"margin:0;\"><label>Tỉ lệ khung</label><select id=\"r-asp-pre\" "
-    "onchange=\"sendCmd('aspect_pre',+this.value)\"><option value=\"0\">17:6</option><option value=\"1\">65:24</option><option value=\"2\">2.39:1</option><"
-    "option value=\"3\">2.35:1</option><option value=\"4\">21:9</option><option value=\"5\">16:9</option><option value=\"6\">3:2</option><option value=\"7\""
-    ">7:6</option><option value=\"8\">5:4</option><option value=\"9\">1:1</option><option value=\"10\">4:5</option><option value=\"11\">9:16</option></sele"
-    "ct></div><div class=\"row\" style=\"margin:0;\"><label>Lưới / Safe-Zone</label><select id=\"r-asp-gd\" onchange=\"sendCmd('aspect_guide',+this.value)\""
-    "><option value=\"0\">Không</option><option value=\"1\">Viền trắng</option><option value=\"2\">Lưới 3×3</option><option value=\"3\">TikTok Safe</option"
-    "><option value=\"4\">TikTok Shop</option></select></div></div><div class=\"row\"><label>Khóa phơi sáng khi quay (Rec Lock)</label><select id=\"r-rlock"
-    "\" onchange=\"sendCmd('rec_lock',+this.value)\"><option value=\"0\">Tắt</option><option value=\"1\">Chỉ AWB</option><option value=\"2\">Chỉ AE</option"
-    "><option value=\"3\">AWB + AE</option></select></div><div class=\"row\" style=\"margin:0;\"><label>Bộ lọc màu (LUT)</label><div style=\"display:flex;g"
-    "ap:5px;\"><button class=\"btn sm\" onclick=\"stepLut(-1)\">‹</button><select id=\"r-lut\" aria-label=\"Bộ lọc màu\" style=\"flex:1;min-width:0\" oncha"
-    "nge=\"selectLut(this.value)\"></select><button class=\"btn sm\" onclick=\"stepLut(1)\">›</button></div></div><div class=\"lut-tools\"><button class=\""
-    "btn sm\" id=\"lut-star\" type=\"button\" onclick=\"setLutFavorite()\" aria-pressed=\"false\" disabled>★ Yêu thích</button><label><input type=\"checkbo"
-    "x\" id=\"lut-only\" onchange=\"renderLuts()\"> Chỉ yêu thích <span id=\"lut-count\"></span></label></div></div><div class=\"card\"><h3>Scene Profiles "
-    "(4 Slot)</h3><div id=\"r-profs\"></div><div class=\"sw\" style=\"margin-top:4px;padding-bottom:0;\"><span>Tự áp dụng khi mở máy</span><select class=\""
-    "sel-in\" id=\"r-pauto\" onchange=\"sendCmd('auto_profile',+this.value)\"><option value=\"255\">Tắt</option><option value=\"0\">Slot 1</option><option "
-    "value=\"1\">Slot 2</option><option value=\"2\">Slot 3</option><option value=\"3\">Slot 4</option></select></div></div><div class=\"card\"><h3>Tiện ích"
-    " &amp; Tự động tải</h3><div class=\"sw\"><span>Viền đỏ REC toàn màn hình</span><input type=\"checkbox\" id=\"r-tally\" onchange=\"sendCmd('tally',this"
-    ".checked\?1:0)\"></div><div class=\"sw\"><span>Hiện nhiệt độ trên màn máy</span><input type=\"checkbox\" id=\"r-tosd\" onchange=\"sendCmd('temp_osd',t"
-    "his.checked\?1:0)\"></div><div class=\"sw\"><span>Bỏ qua chế độ S&amp;Q</span><input type=\"checkbox\" id=\"r-nosq\" onchange=\"sendCmd('skip_sq',this"
-    ".checked\?1:0)\"></div><div class=\"sw\"><span>Màu giao diện (Theme)</span><select class=\"sel-in\" id=\"r-theme\" onchange=\"onThemeSel(+this.value)\""
-    "><option value=\"0\">Amber</option><option value=\"1\">Cyan</option><option value=\"2\">Emerald</option><option value=\"3\">Crimson</option></select><"
-    "/div><button class=\"btn rec\" style=\"width:100%;margin:6px 0;\" onclick=\"if(confirm('Tắt Wi-Fi máy ảnh để tiết kiệm pin\?'))sendCmd('wifi_share',0)"
-    "\">Tắt Wi-Fi máy ảnh</button><hr style=\"border:0;border-top:1px solid var(--bd);margin:7px 0;\"><div class=\"sw\"><span>Tự kiểm tra ảnh mới (1.5s)</s"
-    "pan><input type=\"checkbox\" id=\"t-on\" checked></div><div class=\"sw\"><span>Tự tải ảnh mới về PC</span><input type=\"checkbox\" id=\"t-dl\"></div><"
-    "div class=\"sw\"><span>Thư mục lưu trực tiếp</span><button class=\"btn sm\" id=\"btn-dir2\" onclick=\"pickFolder()\">📁 Chọn thư mục</button></div></di"
-    "v></div></div></div><div class=\"dlbar\" id=\"dlbar\"><div style=\"display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8p"
-    "x;\"><b id=\"dl-title\">Đang tải...</b><span id=\"dl-stat\" style=\"color:var(--sub)\">0%</span><button class=\"btn sm\" onclick=\"cancelDl()\">Hủy</b"
-    "utton></div><div class=\"dltrack\"><div class=\"dlfill\" id=\"dl-fill\"></div></div><div style=\"font-size:11px;color:var(--sub);\" id=\"dl-cur\"></di"
-    "v></div><div class=\"dock\" id=\"dock\"><span id=\"sel-cnt\" style=\"font-size:12px;font-weight:600;\">Đã chọn 0</span><div style=\"display:flex;gap:5"
-    "px;flex-wrap:wrap;\"><button class=\"btn\" onclick=\"clearSel()\">Hủy</button><button class=\"btn\" id=\"btn-cmp\" onclick=\"openCompare()\" disabled>"
-    "So sánh (2–4)</button><label id=\"gp-folder\" hidden><input type=\"checkbox\" id=\"gp-date\" checked> Thư mục theo ngày</label><button class=\"btn\" i"
-    "d=\"gp-retry\" hidden onclick=\"galleryPro.retry()\">Thử lại</button><button class=\"btn ok\" onclick=\"pushSel()\">Đẩy FTP</button><button class=\"bt"
-    "n\" onclick=\"openPsTip()\">Lệnh PC</button><button class=\"btn\" id=\"dl-zip\" onclick=\"downloadZip()\" title=\"Gộp các tệp đã chọn (tối đa 256 MiB)"
-    "\">Tải ZIP</button><button class=\"btn pri\" id=\"btn-dl-main\" onclick=\"dlSel()\">Tải gốc</button></div></div><div class=\"modal\" id=\"mod\" onclic"
-    "k=\"if(event.target===this)closeMod()\"><div class=\"mhead\"><div style=\"display:flex;align-items:center;gap:8px;min-width:0;\"><b id=\"mod-name\" st"
-    "yle=\"font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\"></b><span id=\"mod-idx\" style=\"font-size:11px;color:var(--sub);\">"
-    "</span><span class=\"hd-b\" id=\"mod-hd\">--</span></div><div style=\"display:flex;gap:5px;flex-wrap:wrap;\"><button class=\"btn sm\" id=\"mod-fav\" o"
-    "nclick=\"toggleCurFav()\" title=\"Phím F\">★</button><button class=\"btn sm\" id=\"mod-sel\" onclick=\"toggleCurSel()\" title=\"Phím Space\">☐ Chọn</b"
-    "utton><button class=\"btn sm\" id=\"mod-zoom\" onclick=\"toggleZoom()\" title=\"Phím Z\">Zoom 1x</button><button class=\"btn sm\" id=\"mod-rot\" oncli"
-    "ck=\"rotateMedia()\" title=\"Phím R\">Xoay 0°</button><button class=\"btn sm\" onclick=\"closeMod()\" title=\"Phím Esc\">✕</button></div></div><div cl"
-    "ass=\"mbody\"><div class=\"mstage\" id=\"mstage\"><button class=\"navbtn l\" id=\"nav-prev\" onclick=\"stepMod(-1)\">‹</button><img id=\"mod-img\" dra"
-    "ggable=\"false\"><video id=\"mod-vid\" controls playsinline preload=\"metadata\" crossorigin=\"anonymous\" style=\"display:none\"></video><button clas"
-    "s=\"navbtn r\" id=\"nav-next\" onclick=\"stepMod(1)\">›</button></div><aside class=\"mside\" id=\"mside\"><h4>Thông số / EXIF</h4><div id=\"exif-body\""
-    "><div style=\"color:var(--sub)\">Đang đọc...</div></div></aside></div><div class=\"mfoot\"><span id=\"vid-tools\" style=\"display:none;gap:5px;align-i"
-    "tems:center;\"><select class=\"sel-in\" id=\"vid-spd\" onchange=\"setVidSpd(+this.value)\"><option value=\"0.5\">0.5x</option><option value=\"1\" sele"
-    "cted>1x</option><option value=\"1.5\">1.5x</option><option value=\"2\">2x</option></select><button class=\"btn sm\" onclick=\"snapVideoFrame()\">Chụp "
-    "ảnh bìa PNG</button></span><a class=\"btn pri sm\" id=\"mod-dl\" download>Tải file gốc</a><span style=\"font-size:10px;color:var(--sub);\">←/→ Chuyển "
-    "· Space Chọn · F Thích · Z Zoom · R Xoay · Esc Đóng</span></div></div><div class=\"modal\" id=\"cmp-mod\"><div class=\"mhead\"><b id=\"gp-title\">So s"
-    "ánh ảnh HD</b><button class=\"btn sm\" onclick=\"closeCompare()\">✕ Đóng</button></div><div class=\"cmp-grid\"><div class=\"cmp-pane\"><div class=\"cm"
-    "p-stage\"><img id=\"cmp-img-0\" onclick=\"this.classList.toggle('zm')\"></div><div class=\"cmp-info\"><span id=\"cmp-meta-0\"></span><span class=\"hd-"
-    "b\" id=\"cmp-hd-0\">--</span><span style=\"display:flex;gap:5px;\"><button class=\"btn sm\" id=\"cmp-fav-0\" onclick=\"cmpFav(0)\">★</button><a class="
-    "\"btn pri sm\" id=\"cmp-dl-0\" download>Tải</a></span></div></div><div class=\"cmp-pane\"><div class=\"cmp-stage\"><img id=\"cmp-img-1\" onclick=\"thi"
-    "s.classList.toggle('zm')\"></div><div class=\"cmp-info\"><span id=\"cmp-meta-1\"></span><span class=\"hd-b\" id=\"cmp-hd-1\">--</span><span style=\"di"
-    "splay:flex;gap:5px;\"><button class=\"btn sm\" id=\"cmp-fav-1\" onclick=\"cmpFav(1)\">★</button><a class=\"btn pri sm\" id=\"cmp-dl-1\" download>Tải</"
-    "a></span></div></div></div></div><div class=\"smod\" id=\"tip-mod\" onclick=\"if(event.target===this)closeTip()\"><div class=\"sbox\"><h3 id=\"tip-tit"
-    "le\">Lưu thẳng vào thư mục PC</h3><div id=\"tip-body\"></div><div style=\"display:flex;justify-content:flex-end;gap:8px;margin-top:12px;\"><button cla"
-    "ss=\"btn pri\" onclick=\"closeTip()\">Đóng</button></div></div></div><div class=\"toast\" id=\"toast\"></div><section id=\"v-color\" class=\"panel stu"
-    "dio\"><div class=\"st-head\"><div><small>MÀU SẮC / ZV-E10</small><h2>Color Studio</h2></div><span class=\"st-pill\" id=\"cs-state\" role=\"status\">Đa"
-    "ng kết nối</span></div><div class=\"card\"><div class=\"st-row\"><label for=\"cs-lut\">LUT trên máy</label><select class=\"sel-in\" id=\"cs-lut\" disa"
-    "bled></select><button class=\"btn\" id=\"cs-refresh\">Đọc lại</button></div><p class=\"st-note\" id=\"cs-info\">Chọn LUT để chỉnh màu. Xem kết quả trê"
-    "n màn hình máy ảnh.</p></div><div id=\"cs-sliders\"></div><div class=\"st-actions\"><button class=\"btn\" id=\"cs-reset\" disabled>Mặc định LUT</butto"
-    "n><button class=\"btn\" id=\"cs-cancel\" disabled>Hoàn tác</button><button class=\"btn pri\" id=\"cs-save\" disabled>Lưu vào LUT</button></div><p clas"
-    "s=\"st-note\">Chỉ nút Lưu ghi tinh chỉnh vào LUT đang dùng, không tạo profile mới. Bản xem thử tự hoàn tác sau 40 giây không liên lạc. Hai trục màu ch"
-    "ỉ chỉnh LUT, không đổi cân bằng trắng gốc của Sony.</p></section><section id=\"v-live\" class=\"panel studio\"><div class=\"st-head\"><div><small>GIÁM"
-    " SÁT / ZV-E10</small><h2>Live Studio</h2></div><span class=\"st-pill\" id=\"live-link\" role=\"status\">Đang kết nối</span></div><div class=\"st-grid\""
-    "><div class=\"card\"><small>THÂN MÁY · ƯỚC TÍNH</small><strong id=\"live-box\">—</strong><span id=\"live-rate\">Chưa đủ dữ liệu</span></div><div class"
-    "=\"card\"><small>PIN</small><strong id=\"live-batt\">—</strong><span id=\"live-rec\">REC chưa rõ</span></div><div class=\"card\"><small>ĐỒNG HỒ PHIÊN<"
-    "/small><strong id=\"live-clock\">00:00:00</strong><div class=\"st-row\"><button class=\"btn sm\" id=\"live-start\">Bắt đầu</button><button class=\"btn"
-    " sm\" id=\"live-clear\">Đặt lại</button></div></div></div><div id=\"live-alert\" role=\"alert\" hidden></div><div class=\"card\"><div class=\"st-head\""
-    "><div class=\"st-row\"><span class=\"st-body\">Thân máy</span><span class=\"st-battery\">Pin</span></div><select class=\"sel-in\" id=\"live-range\" ar"
-    "ia-label=\"Thời gian biểu đồ\"><option value=\"15\">15 phút</option><option value=\"30\">30 phút</option><option value=\"60\">60 phút</option></select"
-    "></div><canvas id=\"live-chart\" role=\"img\" aria-label=\"Biểu đồ nhiệt độ theo thời gian\"></canvas><div class=\"st-row\"><label>Thân máy ≥ <input i"
-    "d=\"live-box-max\" type=\"number\" min=\"25\" max=\"80\" value=\"50\"> °C</label><label>Pin ≥ <input id=\"live-batt-max\" type=\"number\" min=\"25\" m"
-    "ax=\"80\" value=\"45\"> °C</label><label><input id=\"live-sound\" type=\"checkbox\"> Báo âm trên trình duyệt</label></div><p class=\"st-note\">Ngưỡng "
-    "nhắc cá nhân, không phải giới hạn an toàn của Sony. Cảnh báo khi thân máy tăng ≥ 3 °C trong 5 phút. Giữ trang mở để giám sát. Đồng hồ độc lập với TikT"
-    "ok và REC.</p></div><div class=\"card\"><h3 id=\"live-profile\">Profile · —</h3><div class=\"st-row\"><span id=\"live-look\">LUT · —</span><button cla"
-    "ss=\"btn\" onclick=\"swTab(3)\">Chỉnh màu</button><button class=\"btn\" onclick=\"swTab(2)\">Điều khiển máy</button></div><div class=\"st-row\" id=\"l"
-    "ive-quick\"></div></div></section><template id=\"lens-template\"><h3>Ống kính &amp; cân bằng trắng <span id=\"lens-state\" class=\"st-pill\">Đang đọc<"
-    "/span></h3><p id=\"lens-meta\" class=\"st-note\">Chờ máy ảnh</p><div class=\"st-row\"><button class=\"btn\" id=\"lens-near\" disabled>Nét gần hơn</but"
-    "ton><button class=\"btn\" id=\"lens-far\" disabled>Nét xa hơn</button><button class=\"btn\" id=\"lens-awb\" disabled>Khóa AWB</button></div><p class=\""
-    "st-note\" id=\"lens-note\">Chuyển ống kính sang MF để tinh chỉnh từng bước. Dùng WB tự động để khóa màu.</p><p id=\"lens-result\" role=\"status\"></p>"
-    "</template><script>"
+    "</button><button class=\"chip\" onclick=\"setF('double',this)\" id=\"c-double\">Kép</button><button class=\"chip\" onclick=\"setF('live',this)\" id=\""
+    "c-live\">Live</button><button class=\"chip\" onclick=\"setF('beauty',this)\" id=\"c-beauty\">Đẹp</button><button class=\"chip fav\" onclick=\"toggleFa"
+    "vOnly()\" id=\"c-fav\">★ Đã thích</button><button class=\"chip\" onclick=\"openSdMode(this)\" id=\"c-sd\">SD Card</button></div><div style=\"display:f"
+    "lex;gap:5px;flex-wrap:wrap;\"><button class=\"btn\" id=\"btn-dir\" onclick=\"pickFolder()\">📁 Chọn thư mục</button><button class=\"btn\" onclick=\"ref"
+    "reshCur()\">Làm mới</button><button class=\"btn\" onclick=\"toggleAll()\">Chọn hết</button></div></div><div id=\"v-grid-wrap\"><div class=\"subbar\"><"
+    "input class=\"srch\" id=\"q-search\" type=\"search\" placeholder=\"Tìm tên file (DSC, C2075)...\" oninput=\"applyFilters()\"><select class=\"sel-in\" "
+    "id=\"sort-sel\" onchange=\"applyFilters()\"><option value=\"newest\">Mới nhất</option><option value=\"oldest\">Cũ nhất</option><option value=\"size_de"
+    "sc\">Nặng nhất</option><option value=\"size_asc\">Nhẹ nhất</option><option value=\"name_asc\">Tên A→Z</option><option value=\"rating\">Sao cao nhất</o"
+    "ption><option value=\"label\">Theo nhãn màu</option></select><select class=\"sel-in\" id=\"date-sel\" onchange=\"setDate(this.value)\"><option value=\""
+    "\">Tất cả ngày</option></select><button class=\"chip on\" id=\"btn-grp\" onclick=\"toggleGrp()\">Theo ngày</button><select class=\"sel-in\" id=\"view-"
+    "sel\" onchange=\"setView(this.value)\"><option value=\"md\">Lưới vừa</option><option value=\"sm\">Lưới nhỏ</option><option value=\"lg\">Lưới to</optio"
+    "n><option value=\"tbl\">Dạng bảng</option></select><span class=\"stat\" id=\"gal-stat\"></span></div><details id=\"gp-tools\"><summary>Gallery Pro 2.0"
+    " · Sao, màu và EXIF <span id=\"gp-active\"></span></summary><div class=\"gp-row\"><select class=\"sel-in\" id=\"gp-rating\" aria-label=\"Lọc số sao\" "
+    "onchange=\"applyFilters()\"></select><select class=\"sel-in\" id=\"gp-color\" aria-label=\"Lọc nhãn màu\" onchange=\"applyFilters()\"></select><button"
+    " class=\"btn sm\" onclick=\"galleryPro.reset()\">Xóa bộ lọc Pro</button><span>Sao và nhãn chỉ lưu trên trình duyệt này.</span></div><div class=\"gp-ro"
+    "w\"><button class=\"btn sm\" id=\"gp-scan\" onclick=\"galleryPro.scan()\">Quét EXIF · tối đa 24 ảnh</button><select class=\"sel-in\" id=\"gp-iso\" ari"
+    "a-label=\"Lọc ISO\" onchange=\"applyFilters()\"><option value=\"\">Mọi ISO</option></select><select class=\"sel-in\" id=\"gp-lens\" aria-label=\"Lọc ố"
+    "ng kính\" onchange=\"applyFilters()\"><option value=\"\">Mọi ống kính</option></select><span id=\"gp-status\" role=\"status\">Chỉ quét ảnh đang hiển t"
+    "hị, tối đa 64 KiB/ảnh.</span></div></details><div id=\"gal-body\"></div><div style=\"text-align:center;padding:16px;\"><button class=\"btn\" id=\"btn-"
+    "more\" onclick=\"loadMore()\" style=\"display:none\">Tải thêm</button></div></div><div id=\"v-fs\" style=\"display:none;\"><div class=\"fsbar\"><butto"
+    "n class=\"btn\" id=\"fs-up\" onclick=\"fsUp()\">Lên</button><div class=\"chips\" id=\"fs-drives\"></div><div class=\"fspath\" id=\"fs-path\">A:/</div>"
+    "</div><div class=\"fslist\" id=\"fs-list\"></div></div></div><div id=\"v-cfg\" class=\"panel\"><div class=\"card\"><h3>Wi-Fi Mode &amp; AP / Router</h"
+    "3><div class=\"row\"><label>Chế độ</label><select id=\"wifi_mode\"><option value=\"0\">5G AP (Máy phát)</option><option value=\"1\">STA (Router ngoài)"
+    "</option></select></div><div class=\"row\"><label>AP SSID</label><input id=\"ap_ssid\"></div><div class=\"row\"><label>AP Password (≥8 ký tự — lưu mặc"
+    " định mọi lần mở máy)</label><div style=\"display:flex;gap:6px;\"><input id=\"ap_pass\" type=\"password\" style=\"flex:1\"><button class=\"btn sm\" ty"
+    "pe=\"button\" onclick=\"togglePass('ap_pass',this)\">Hiện</button></div></div><div class=\"row\"><label>AP Channel</label><select id=\"ap_channel\"><o"
+    "ption value=\"149\">Ch.149 (5GHz)</option><option value=\"153\">Ch.153 (5GHz)</option><option value=\"157\">Ch.157 (5GHz)</option><option value=\"161\""
+    ">Ch.161 (5GHz)</option><option value=\"165\">Ch.165 (5GHz)</option><option value=\"36\">Ch.36 (5GHz)</option><option value=\"40\">Ch.40 (5GHz)</option"
+    "><option value=\"44\">Ch.44 (5GHz)</option><option value=\"48\">Ch.48 (5GHz)</option><option value=\"6\">Ch.6 (2.4GHz)</option><option value=\"1\">Ch."
+    "1 (2.4GHz)</option><option value=\"11\">Ch.11 (2.4GHz)</option></select></div><div class=\"row\"><label>Router SSID (STA)</label><input id=\"sta_ssid\""
+    "></div><div class=\"row\"><label>Router Password (STA)</label><input id=\"sta_pass\" type=\"password\"></div></div><div class=\"card\"><h3>Truy cập We"
+    "b &amp; Tự động bật</h3><div class=\"sw\"><span>Tự bật Wi-Fi chia sẻ khi mở máy</span><input type=\"checkbox\" id=\"auto_start\"></div><div class=\"ro"
+    "w\"><label for=\"http_pin\">PIN mặc định (6 số — cố định mỗi lần mở; trống = ngẫu nhiên)</label><div style=\"display:flex;gap:6px;\"><input id=\"http_"
+    "pin\" type=\"password\" autocomplete=\"new-password\" inputmode=\"numeric\" maxlength=\"6\" placeholder=\"Để trống = PIN ngẫu nhiên\" style=\"flex:1\""
+    "><button class=\"btn sm\" type=\"button\" onclick=\"togglePass('http_pin',this)\">Hiện</button></div></div><div class=\"sw\" id=\"share-state\" role=\""
+    "status\"></div><h3>FTP Auto-Push</h3><div class=\"sw\"><span>Bật FTP Push</span><input type=\"checkbox\" id=\"ftp_enabled\"></div><div class=\"sw\"><s"
+    "pan>Chụp phát tự đẩy (Auto-Push)</span><input type=\"checkbox\" id=\"ftp_auto_push\"></div><div class=\"sw\"><span>Đẩy cả file ARW</span><input type=\""
+    "checkbox\" id=\"ftp_include_raw\"></div><div class=\"row\"><label>FTP URL (vd: ftp://192.168.1.100:2121)</label><div style=\"display:flex;gap:6px;\"><"
+    "input id=\"ftp_url\" style=\"flex:1\"><button class=\"btn\" type=\"button\" onclick=\"fillMyIp()\">Lấy IP máy này</button></div></div><div class=\"row"
+    "\"><label>User</label><input id=\"ftp_user\"></div><div class=\"row\"><label>Password</label><input id=\"ftp_pass\" type=\"password\"></div><div class"
+    "=\"row\"><label>Remote dir</label><input id=\"ftp_remote_dir\" placeholder=\"/DCIM\"></div><div id=\"ftp-st\" style=\"font-size:12px;color:var(--sub);"
+    "margin:6px 0\">FTP: ...</div><button class=\"btn\" style=\"width:100%;margin-top:4px\" onclick=\"pushPending()\">Đẩy ngay file chưa gửi</button></div>"
+    "<div style=\"display:flex;gap:10px;\"><button class=\"btn pri\" style=\"flex:1\" onclick=\"saveCfg(false)\">Chỉ lưu</button><button class=\"btn ok\" s"
+    "tyle=\"flex:1\" onclick=\"saveCfg(true)\">Lưu &amp; khởi động lại Wi-Fi</button></div></div><div id=\"v-rem\" class=\"panel wide\"><div class=\"rem-gr"
+    "id\"><div class=\"mon-card\"><div class=\"mon-bar\"><div style=\"display:flex;align-items:center;gap:6px;min-width:0;\"><b id=\"t-name\" style=\"font-"
+    "size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">Live Tether Monitor</b><span class=\"hd-b\" id=\"t-hd\">--</span></div><div sty"
+    "le=\"display:flex;gap:5px;flex-wrap:wrap;align-items:center;\"><select class=\"sel-in\" id=\"t-guide\" onchange=\"applyTetherOverlay()\"><option value"
+    "=\"0\">Guide: Tắt</option><option value=\"1\">Lưới 3×3</option><option value=\"2\">Khung 9:16</option><option value=\"3\">TikTok Safe</option></select"
+    "><button class=\"btn sm\" id=\"t-zbtn\" onclick=\"toggleTZoom()\">Zoom 1x</button><button class=\"btn sm\" id=\"t-rbtn\" onclick=\"rotTether()\">Xoay "
+    "0°</button><button class=\"btn sm\" id=\"t-hbtn\" onclick=\"toggleHist()\">Hist</button><button class=\"btn sm\" id=\"t-fav\" onclick=\"favTether()\">"
+    "★</button><button class=\"btn sm\" onclick=\"openTetherInMod()\">Lightbox</button><a class=\"btn sm pri\" id=\"t-link\" style=\"display:none;\" downlo"
+    "ad>Tải gốc</a></div></div><div class=\"tstage\" id=\"tstage\"><div class=\"t-empty\" id=\"t-empty\">Đang chờ ảnh mới từ máy ảnh...</div><img id=\"t-im"
+    "g\" draggable=\"false\" style=\"display:none;\"><div class=\"t-ov\" id=\"t-ov\"></div><canvas class=\"t-hist\" id=\"t-hist\" width=\"180\" height=\"68"
+    "\"></canvas><div class=\"t-cntdn\" id=\"t-cntdn\">3</div></div><div class=\"mon-exif\" id=\"t-exif\">Chưa có thông số EXIF</div><div class=\"filmstrip"
+    "\" id=\"t-strip\"></div></div><div><div class=\"card\"><div class=\"kpis\"><div class=\"kpi\"><b id=\"r-tbox\">--</b><small>Nhiệt thân</small></div><d"
+    "iv class=\"kpi\"><b id=\"r-tbatt\">--</b><small>Nhiệt pin</small></div><div class=\"kpi\"><b id=\"r-rec\" style=\"color:#22c55e;\">STBY</b><small id=\""
+    "r-rectm\">Trạng thái</small></div><div class=\"kpi\"><b id=\"r-cnt\">0</b><small>Tệp SD</small></div></div><div style=\"font-size:11px;color:var(--sub"
+    ");margin-top:6px;\" id=\"r-meta\">LUT: --</div></div><div id=\"lens-controls\" class=\"card\"></div><div class=\"card\"><h3>Chụp / Quay &amp; Hẹn giờ<"
+    "/h3><div class=\"inline2\" style=\"margin-bottom:8px;\"><button class=\"btn pri\" style=\"padding:10px;\" onclick=\"triggerShutter()\">📷 Chụp ảnh</but"
+    "ton><button class=\"btn rec\" id=\"r-btn-rec\" style=\"padding:10px;\" onclick=\"sendCmd('rec',0)\">● Quay / Dừng REC</button></div><div class=\"sw\">"
+    "<span>Hẹn giờ chụp (Self-Timer)</span><select class=\"sel-in\" id=\"r-timer\"><option value=\"0\">Tắt</option><option value=\"3\">3 giây</option><opti"
+    "on value=\"5\">5 giây</option><option value=\"10\">10 giây</option></select></div><hr style=\"border:0;border-top:1px solid var(--bd);margin:7px 0;\">"
+    "<div class=\"inline3\" style=\"justify-content:space-between;\"><span style=\"font-size:12px;\">Timelapse:</span><label style=\"font-size:11px;color:v"
+    "ar(--sub);\">Mỗi <input id=\"iv-sec\" type=\"number\" min=\"2\" max=\"3600\" value=\"5\"> s</label><label style=\"font-size:11px;color:var(--sub);\">×"
+    " <input id=\"iv-cnt\" type=\"number\" min=\"1\" max=\"999\" value=\"10\"> tấm</label></div><button class=\"btn\" id=\"iv-btn\" style=\"width:100%;marg"
+    "in-top:7px;\" onclick=\"toggleInterval()\">▶ Bắt đầu Intervalometer</button></div><div class=\"card\"><h3>Khung hình, Màu &amp; Khóa phơi sáng</h3><di"
+    "v class=\"sw\"><span>Bật khung tỉ lệ trên màn máy</span><input type=\"checkbox\" id=\"r-asp-en\" onchange=\"sendCmd('aspect_en',this.checked\?1:0)\"><"
+    "/div><div class=\"inline2\" style=\"margin:6px 0;\"><div class=\"row\" style=\"margin:0;\"><label>Tỉ lệ khung</label><select id=\"r-asp-pre\" onchange"
+    "=\"sendCmd('aspect_pre',+this.value)\"><option value=\"0\">17:6</option><option value=\"1\">65:24</option><option value=\"2\">2.39:1</option><option v"
+    "alue=\"3\">2.35:1</option><option value=\"4\">21:9</option><option value=\"5\">16:9</option><option value=\"6\">3:2</option><option value=\"7\">7:6</o"
+    "ption><option value=\"8\">5:4</option><option value=\"9\">1:1</option><option value=\"10\">4:5</option><option value=\"11\">9:16</option><option value"
+    "=\"12\">4:3</option><option value=\"13\">1.85:1</option><option value=\"14\">2:1</option><option value=\"15\">1.66:1</option><option value=\"16\">14:9"
+    "</option><option value=\"17\">2:3</option></select></div><div class=\"row\" style=\"margin:0;\"><label>Lưới / Safe-Zone</label><select id=\"r-asp-gd\""
+    " onchange=\"sendCmd('aspect_guide',+this.value)\"><option value=\"0\">Không</option><option value=\"1\">Viền trắng</option><option value=\"2\">Lưới 3×"
+    "3</option><option value=\"3\">TikTok Safe</option><option value=\"4\">TikTok Shop</option><option value=\"5\">Tâm (+)</option><option value=\"6\">An t"
+    "oàn 90%</option><option value=\"7\">Khung 9:16</option></select></div></div><div class=\"row\"><label>Khóa phơi sáng khi quay (Rec Lock)</label><selec"
+    "t id=\"r-rlock\" onchange=\"sendCmd('rec_lock',+this.value)\"><option value=\"0\">Tắt</option><option value=\"1\">Chỉ AWB</option><option value=\"2\">"
+    "Chỉ AE</option><option value=\"3\">AWB + AE</option></select></div><div class=\"row\" style=\"margin:0;\"><label>Bộ lọc màu (LUT)</label><div style=\""
+    "display:flex;gap:5px;\"><button class=\"btn sm\" onclick=\"stepLut(-1)\">‹</button><select id=\"r-lut\" aria-label=\"Bộ lọc màu\" style=\"flex:1;min-w"
+    "idth:0\" onchange=\"selectLut(this.value)\"></select><button class=\"btn sm\" onclick=\"stepLut(1)\">›</button></div></div><div class=\"lut-tools\"><b"
+    "utton class=\"btn sm\" id=\"lut-star\" type=\"button\" onclick=\"setLutFavorite()\" aria-pressed=\"false\" disabled>★ Yêu thích</button><label><input "
+    "type=\"checkbox\" id=\"lut-only\" onchange=\"renderLuts()\"> Chỉ yêu thích <span id=\"lut-count\"></span></label></div></div><div class=\"card\"><h3>S"
+    "cene Profiles (4 Slot)</h3><div id=\"r-profs\"></div><div class=\"sw\" style=\"margin-top:4px;padding-bottom:0;\"><span>Tự áp dụng khi mở máy</span><s"
+    "elect class=\"sel-in\" id=\"r-pauto\" onchange=\"sendCmd('auto_profile',+this.value)\"><option value=\"255\">Tắt</option><option value=\"0\">Slot 1</o"
+    "ption><option value=\"1\">Slot 2</option><option value=\"2\">Slot 3</option><option value=\"3\">Slot 4</option></select></div></div><div class=\"card\""
+    "><h3>Tiện ích &amp; Tự động tải</h3><div class=\"sw\"><span>Viền đỏ REC toàn màn hình</span><input type=\"checkbox\" id=\"r-tally\" onchange=\"sendCmd"
+    "('tally',this.checked\?1:0)\"></div><div class=\"sw\"><span>Hiện nhiệt độ trên màn máy</span><input type=\"checkbox\" id=\"r-tosd\" onchange=\"sendCmd"
+    "('temp_osd',this.checked\?1:0)\"></div><div class=\"sw\"><span>Bỏ qua chế độ S&amp;Q</span><input type=\"checkbox\" id=\"r-nosq\" onchange=\"sendCmd('"
+    "skip_sq',this.checked\?1:0)\"></div><div class=\"sw\"><span>Màu giao diện (Theme)</span><select class=\"sel-in\" id=\"r-theme\" onchange=\"onThemeSel("
+    "+this.value)\"><option value=\"0\">Amber</option><option value=\"1\">Cyan</option><option value=\"2\">Emerald</option><option value=\"3\">Crimson</opt"
+    "ion></select></div><button class=\"btn rec\" style=\"width:100%;margin:6px 0;\" onclick=\"if(confirm('Tắt Wi-Fi máy ảnh để tiết kiệm pin\?'))sendCmd('"
+    "wifi_share',0)\">Tắt Wi-Fi máy ảnh</button><hr style=\"border:0;border-top:1px solid var(--bd);margin:7px 0;\"><div class=\"sw\"><span>Tự kiểm tra ảnh"
+    " mới (1.5s)</span><input type=\"checkbox\" id=\"t-on\" checked></div><div class=\"sw\"><span>Tự tải ảnh mới về PC</span><input type=\"checkbox\" id=\""
+    "t-dl\"></div><div class=\"sw\"><span>Thư mục lưu trực tiếp</span><button class=\"btn sm\" id=\"btn-dir2\" onclick=\"pickFolder()\">📁 Chọn thư mục</but"
+    "ton></div></div></div></div></div><div class=\"dlbar\" id=\"dlbar\"><div style=\"display:flex;justify-content:space-between;align-items:center;font-si"
+    "ze:12px;gap:8px;\"><b id=\"dl-title\">Đang tải...</b><span id=\"dl-stat\" style=\"color:var(--sub)\">0%</span><button class=\"btn sm\" onclick=\"cance"
+    "lDl()\">Hủy</button></div><div class=\"dltrack\"><div class=\"dlfill\" id=\"dl-fill\"></div></div><div style=\"font-size:11px;color:var(--sub);\" id=\""
+    "dl-cur\"></div></div><div class=\"dock\" id=\"dock\"><span id=\"sel-cnt\" style=\"font-size:12px;font-weight:600;\">Đã chọn 0</span><div style=\"displ"
+    "ay:flex;gap:5px;flex-wrap:wrap;\"><button class=\"btn\" onclick=\"clearSel()\">Hủy</button><button class=\"btn\" id=\"btn-cmp\" onclick=\"openCompare("
+    ")\" disabled>So sánh (2–4)</button><label id=\"gp-folder\" hidden><input type=\"checkbox\" id=\"gp-date\" checked> Thư mục theo ngày</label><button cl"
+    "ass=\"btn\" id=\"gp-retry\" hidden onclick=\"galleryPro.retry()\">Thử lại</button><button class=\"btn ok\" onclick=\"pushSel()\">Đẩy FTP</button><butt"
+    "on class=\"btn\" onclick=\"openPsTip()\">Lệnh PC</button><button class=\"btn\" id=\"dl-zip\" onclick=\"downloadZip()\" title=\"Gộp các tệp đã chọn (tố"
+    "i đa 256 MiB)\">Tải ZIP</button><button class=\"btn pri\" id=\"btn-dl-main\" onclick=\"dlSel()\">Tải gốc</button></div></div><div class=\"modal\" id=\""
+    "mod\" onclick=\"if(event.target===this)closeMod()\"><div class=\"mhead\"><div style=\"display:flex;align-items:center;gap:8px;min-width:0;\"><b id=\"m"
+    "od-name\" style=\"font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\"></b><span id=\"mod-idx\" style=\"font-size:11px;color:va"
+    "r(--sub);\"></span><span class=\"hd-b\" id=\"mod-hd\">--</span></div><div style=\"display:flex;gap:5px;flex-wrap:wrap;\"><button class=\"btn sm\" id=\""
+    "mod-fav\" onclick=\"toggleCurFav()\" title=\"Phím F\">★</button><button class=\"btn sm\" id=\"mod-sel\" onclick=\"toggleCurSel()\" title=\"Phím Space\""
+    ">☐ Chọn</button><button class=\"btn sm\" id=\"mod-zoom\" onclick=\"toggleZoom()\" title=\"Phím Z\">Zoom 1x</button><button class=\"btn sm\" id=\"mod-r"
+    "ot\" onclick=\"rotateMedia()\" title=\"Phím R\">Xoay 0°</button><button class=\"btn sm\" onclick=\"closeMod()\" title=\"Phím Esc\">✕</button></div></d"
+    "iv><div class=\"mbody\"><div class=\"mstage\" id=\"mstage\"><button class=\"navbtn l\" id=\"nav-prev\" onclick=\"stepMod(-1)\">‹</button><img id=\"mod"
+    "-img\" draggable=\"false\"><video id=\"mod-vid\" controls playsinline preload=\"metadata\" crossorigin=\"anonymous\" style=\"display:none\"></video><b"
+    "utton class=\"navbtn r\" id=\"nav-next\" onclick=\"stepMod(1)\">›</button></div><aside class=\"mside\" id=\"mside\"><h4>Thông số / EXIF</h4><div id=\""
+    "exif-body\"><div style=\"color:var(--sub)\">Đang đọc...</div></div></aside></div><div class=\"mfoot\"><span id=\"vid-tools\" style=\"display:none;gap:"
+    "5px;align-items:center;\"><select class=\"sel-in\" id=\"vid-spd\" onchange=\"setVidSpd(+this.value)\"><option value=\"0.5\">0.5x</option><option value"
+    "=\"1\" selected>1x</option><option value=\"1.5\">1.5x</option><option value=\"2\">2x</option></select><button class=\"btn sm\" onclick=\"snapVideoFram"
+    "e()\">Chụp ảnh bìa PNG</button></span><a class=\"btn pri sm\" id=\"mod-dl\" download>Tải file gốc</a><span style=\"font-size:10px;color:var(--sub);\">"
+    "←/→ Chuyển · Space Chọn · F Thích · Z Zoom · R Xoay · Esc Đóng</span></div></div><div class=\"modal\" id=\"cmp-mod\"><div class=\"mhead\"><b id=\"gp-t"
+    "itle\">So sánh ảnh HD</b><button class=\"btn sm\" onclick=\"closeCompare()\">✕ Đóng</button></div><div class=\"cmp-grid\"><div class=\"cmp-pane\"><div"
+    " class=\"cmp-stage\"><img id=\"cmp-img-0\" onclick=\"this.classList.toggle('zm')\"></div><div class=\"cmp-info\"><span id=\"cmp-meta-0\"></span><span "
+    "class=\"hd-b\" id=\"cmp-hd-0\">--</span><span style=\"display:flex;gap:5px;\"><button class=\"btn sm\" id=\"cmp-fav-0\" onclick=\"cmpFav(0)\">★</butto"
+    "n><a class=\"btn pri sm\" id=\"cmp-dl-0\" download>Tải</a></span></div></div><div class=\"cmp-pane\"><div class=\"cmp-stage\"><img id=\"cmp-img-1\" on"
+    "click=\"this.classList.toggle('zm')\"></div><div class=\"cmp-info\"><span id=\"cmp-meta-1\"></span><span class=\"hd-b\" id=\"cmp-hd-1\">--</span><span"
+    " style=\"display:flex;gap:5px;\"><button class=\"btn sm\" id=\"cmp-fav-1\" onclick=\"cmpFav(1)\">★</button><a class=\"btn pri sm\" id=\"cmp-dl-1\" dow"
+    "nload>Tải</a></span></div></div></div></div><div class=\"smod\" id=\"tip-mod\" onclick=\"if(event.target===this)closeTip()\"><div class=\"sbox\"><h3 i"
+    "d=\"tip-title\">Lưu thẳng vào thư mục PC</h3><div id=\"tip-body\"></div><div style=\"display:flex;justify-content:flex-end;gap:8px;margin-top:12px;\">"
+    "<button class=\"btn pri\" onclick=\"closeTip()\">Đóng</button></div></div></div><div class=\"toast\" id=\"toast\"></div><section id=\"v-color\" class="
+    "\"panel studio\"><div class=\"st-head\"><div><small>MÀU SẮC / ZV-E10</small><h2>Color Studio</h2></div><span class=\"st-pill\" id=\"cs-state\" role=\""
+    "status\">Đang kết nối</span></div><div class=\"card\"><div class=\"st-row\"><label for=\"cs-lut\">LUT trên máy</label><select class=\"sel-in\" id=\"cs"
+    "-lut\" disabled></select><button class=\"btn\" id=\"cs-refresh\">Đọc lại</button></div><p class=\"st-note\" id=\"cs-info\">Chọn LUT để chỉnh màu. Xem "
+    "kết quả trên màn hình máy ảnh.</p></div><div id=\"cs-sliders\"></div><div class=\"st-actions\"><button class=\"btn\" id=\"cs-reset\" disabled>Mặc định"
+    " LUT</button><button class=\"btn\" id=\"cs-cancel\" disabled>Hoàn tác</button><button class=\"btn pri\" id=\"cs-save\" disabled>Lưu vào LUT</button></"
+    "div><p class=\"st-note\">Chỉ nút Lưu ghi tinh chỉnh vào LUT đang dùng, không tạo profile mới. Bản xem thử tự hoàn tác sau 40 giây không liên lạc. Hai "
+    "trục màu chỉ chỉnh LUT, không đổi cân bằng trắng gốc của Sony.</p></section><section id=\"v-live\" class=\"panel studio\"><div class=\"st-head\"><div>"
+    "<small>GIÁM SÁT / ZV-E10</small><h2>Live Studio</h2></div><span class=\"st-pill\" id=\"live-link\" role=\"status\">Đang kết nối</span></div><div class"
+    "=\"st-grid\"><div class=\"card\"><small>THÂN MÁY · ƯỚC TÍNH</small><strong id=\"live-box\">—</strong><span id=\"live-rate\">Chưa đủ dữ liệu</span></di"
+    "v><div class=\"card\"><small>PIN</small><strong id=\"live-batt\">—</strong><span id=\"live-rec\">REC chưa rõ</span></div><div class=\"card\"><small>ĐỒ"
+    "NG HỒ PHIÊN</small><strong id=\"live-clock\">00:00:00</strong><div class=\"st-row\"><button class=\"btn sm\" id=\"live-start\">Bắt đầu</button><button"
+    " class=\"btn sm\" id=\"live-clear\">Đặt lại</button></div></div></div><div id=\"live-alert\" role=\"alert\" hidden></div><div class=\"card\"><div clas"
+    "s=\"st-head\"><div class=\"st-row\"><span class=\"st-body\">Thân máy</span><span class=\"st-battery\">Pin</span></div><select class=\"sel-in\" id=\"li"
+    "ve-range\" aria-label=\"Thời gian biểu đồ\"><option value=\"15\">15 phút</option><option value=\"30\">30 phút</option><option value=\"60\">60 phút</op"
+    "tion></select></div><canvas id=\"live-chart\" role=\"img\" aria-label=\"Biểu đồ nhiệt độ theo thời gian\"></canvas><div class=\"st-row\"><label>Thân m"
+    "áy ≥ <input id=\"live-box-max\" type=\"number\" min=\"25\" max=\"80\" value=\"50\"> °C</label><label>Pin ≥ <input id=\"live-batt-max\" type=\"number\""
+    " min=\"25\" max=\"80\" value=\"45\"> °C</label><label><input id=\"live-sound\" type=\"checkbox\"> Báo âm trên trình duyệt</label></div><p class=\"st-n"
+    "ote\">Ngưỡng nhắc cá nhân, không phải giới hạn an toàn của Sony. Cảnh báo khi thân máy tăng ≥ 3 °C trong 5 phút. Giữ trang mở để giám sát. Đồng hồ độc"
+    " lập với TikTok và REC.</p></div><div class=\"card\"><h3 id=\"live-profile\">Profile · —</h3><div class=\"st-row\"><span id=\"live-look\">LUT · —</spa"
+    "n><button class=\"btn\" onclick=\"swTab(3)\">Chỉnh màu</button><button class=\"btn\" onclick=\"swTab(2)\">Điều khiển máy</button></div><div class=\"st"
+    "-row\" id=\"live-quick\"></div></div></section><template id=\"lens-template\"><h3>Ống kính &amp; cân bằng trắng <span id=\"lens-state\" class=\"st-pil"
+    "l\">Đang đọc</span></h3><p id=\"lens-meta\" class=\"st-note\">Chờ máy ảnh</p><div class=\"st-row\"><button class=\"btn\" id=\"lens-near\" disabled>Nét"
+    " gần hơn</button><button class=\"btn\" id=\"lens-far\" disabled>Nét xa hơn</button><button class=\"btn\" id=\"lens-awb\" disabled>Khóa AWB</button></d"
+    "iv><p class=\"st-note\" id=\"lens-note\">Chuyển ống kính sang MF để tinh chỉnh từng bước. Dùng WB tự động để khóa màu.</p><p id=\"lens-result\" role=\""
+    "status\"></p></template><script>"
     "window.ZVP_I18N=" ZVP_WEB_ACTIVE_DICT ";"
     "</script><script> function el(id){return document.getElementById(id);}\nasync function cameraFetch(url, options){\nconst r=await fetch(url,options);\n"
     "if(r.status===401) location.reload();\nif(!r.ok) throw new Error('HTTP '+r.status);\nreturn r;\n}\nvar flt='all',dateFlt='',grpDate=1,off=0,items=[],v"
@@ -980,155 +994,159 @@ static const char g_zvp_share_index_html[] =
     "n(){if(curTab===1)pollFtp();},1800);\n});\n}\nfunction fillMyIp(){\ncameraFetch('/api/myip').then(function(r){return r.json();}).then(function(d){\nif"
     "(!d.ok||!d.ip){toast('Không đọc được IP');return;}\ndocument.getElementById('ftp_url').value='ftp://'+d.ip+':2121';toast('IP: '+d.ip);\n});\n}\nconst "
     "passKeys=['ap_pass','sta_pass','ftp_pass'];\nconst textKeys=['ap_ssid','sta_ssid','ftp_url','ftp_user','ftp_remote_dir'];\nconst switches=['ftp_enable"
-    "d','ftp_auto_push','ftp_include_raw'];\nlet cfgReady=false;\nasync function loadCfg(){\ncfgReady=false;\ncameraFetch('/api/status',{cache:'no-store'})"
-    ".then(r=>r.json()).then(d=>{\nel('share-state').textContent=location.protocol.slice(0,-1).toUpperCase()+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||"
-    "0)+' tệp';\n}).catch(()=>{});\ntry{\nconst c=await (await cameraFetch('/api/config',{cache:'no-store'})).json();\nif(c.wifi_mode===undefined)throw new"
-    " Error('config');\nfor(const k of textKeys.concat(['wifi_mode','ap_channel','http_pin']))el(k).value=c[k]\?\?'';\nfor(const k of switches)el(k).checke"
-    "d=!!c[k];\nfor(const k of passKeys){el(k).value='';el(k).placeholder=c[k+'_set']\?'Đã lưu · để trống để giữ nguyên':'';}\ncfgReady=true;\n}catch(e){to"
-    "ast('Không đọc được cấu hình');}\n}\nasync function saveCfg(apply){\nif(!cfgReady){toast('Chưa đọc được cấu hình');return;}\nconst o={wifi_mode:+el('w"
-    "ifi_mode').value,ap_channel:+el('ap_channel').value,http_pin:el('http_pin').value.trim()};\nfor(const k of textKeys)o[k]=el(k).value;\nfor(const k of "
-    "switches)o[k]=+el(k).checked;\nfor(const k of passKeys)if(el(k).value)o[k]=el(k).value;\nif(o.http_pin&&!/^[0-9]{6}$/.test(o.http_pin)){toast(window.Z"
-    "VP_I18N['toast.pinInvalid']);return;}\nif(o.ap_pass&&o.ap_pass.length<8){toast(window.ZVP_I18N['toast.apPassShort']);return;}\nif(apply&&!confirm('Lưu"
-    " và khởi động lại Wi-Fi\? Kết nối hiện tại sẽ ngắt.'))return;\ncfgReady=false;\ntry{\nconst r=await cameraFetch('/api/config',{method:'POST',headers:{"
-    "'Content-Type':'application/json'},body:JSON.stringify(o)});\nif(!(await r.json()).ok)throw new Error('config');\nfor(const k of passKeys)el(k).value="
-    "'';\nif(!apply){toast('Đã lưu cấu hình');await loadCfg();return;}\ntoast('Đang khởi động lại Wi-Fi...');cameraFetch('/api/apply_wifi',{method:'POST'})"
-    ".catch(()=>{});\n}catch(e){cfgReady=true;toast('Lỗi lưu cấu hình');}\n}\ncameraFetch('/api/remote/status',{cache:'no-store'}).then(function(r){return "
-    "r.json();}).then(function(d){if(d&&d.ok)setAccent(d.theme||0);}).catch(function(){});\nloadMore();\n;\nconst studioTab=(()=>{\nconst text=(id,v)=>{el("
-    "id).textContent=v;};\nconst badge=(id,v,good)=>{text(id,v);el(id).dataset.good=String(good);};\nconst wait=ms=>new Promise(resolve=>setTimeout(resolve"
-    ",ms));\nconst id=()=>1+crypto.getRandomValues(new Uint32Array(1))[0]%2147483646;\nconst owner=id();\nasync function api(path,body){\nconst ctl=new Abo"
-    "rtController(),timeout=setTimeout(()=>ctl.abort(),4200);\ntry{\nconst options={cache:'no-store',signal:ctl.signal};\nif(body)Object.assign(options,{me"
-    "thod:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});\nconst d=await (await cameraFetch('/api/remote/'+path,options)).j"
-    "son();\nif(!d.ok)throw Error('Máy bận hoặc thông số đã thay đổi. Đọc lại trước khi thử.');\nreturn d;\n}catch(e){throw Error(e.name==='AbortError'||e "
-    "instanceof TypeError\?'Mất kết nối máy ảnh':e.message);}\nfinally{clearTimeout(timeout);}\n}\nasync function ack(path,cmd,payload={},query=''){\nconst"
-    " seq=id();\nawait api(path,{cmd,seq,...payload});\nfor(const ms of [140,220,350,480,720]){\nawait wait(ms);\nconst d=await api(path+query);\nif(d.last"
-    "!==seq)continue;\nif(d.rc!==0)throw Error(d.rc===-34\?'Ống kính đã tới giới hạn.':'Máy từ chối thao tác ('+d.rc+'). Kiểm tra trạng thái máy.');\nretur"
-    "n d;\n}\nthrow Error('Máy chưa xác nhận. Đọc lại trước khi thử.');\n}\nconst names=['Cường độ','Tương phản','Vùng sáng','Vùng tối','Độ phai','Bão hòa'"
-    ",'Độ nét','Hạt phim','Làm mềm','Xanh lam / Hổ phách','Xanh lục / Đỏ tím','Tông vùng tối','Tông vùng sáng'];\nconst groups=[['Ánh sáng & màu',[0,1,2,3,"
-    "4,5]],['Chi tiết & sắc độ',[6,7,8,9,10,11,12]]];\nconst valueLabel=(n,x)=>n===0\?x*10+'%':x>0\?'+'+x:String(x);\nconst query='\?owner='+owner;\nlet st"
-    "ate=null,sending=false,syncing=false,offline=false,changing=false,epoch=0,hold=0,lastKeep=0;\nconst pending=new Map();\nfunction buttons(){\nconst loc"
-    "ked=!state||offline||state.blocked||(state.editing&&!state.mine);\nconst busy=sending||pending.size>0||changing;\nfor(const name of ['save','cancel'])"
-    "el('cs-'+name).disabled=busy||!state\?.mine||offline;\nel('cs-reset').disabled=busy||locked||!state\?.slot;\nel('cs-lut').disabled=busy||locked||state"
-    "\?.editing||!el('cs-lut').options.length;\nel('cs-refresh').disabled=busy;\nfor(const r of el('cs-sliders').querySelectorAll('input'))r.disabled=locke"
-    "d||changing||(sending&&sending!=='preview');\n}\nfunction drawColor(d){\nconst rebuild=state\?.key!==d.key||state\?.slot!==d.slot||!el('cs-sliders').c"
-    "hildren.length;\nstate=d;offline=false;\nif(rebuild){\nel('cs-sliders').replaceChildren();\nfor(const [title,ids] of groups){\nconst box=document.crea"
-    "teElement('div'),heading=document.createElement('h3');box.className='card';heading.textContent=title;box.append(heading);\nfor(const n of ids){\nconst"
-    " p=d.params.find(x=>x.id===n);if(!p)continue;\nconst label=document.createElement('label'),r=document.createElement('input'),out=document.createElemen"
-    "t('output');\nlabel.htmlFor=r.id='cs-p'+n;out.id='cs-o'+n;label.append(names[n],out);\nObject.assign(r,{type:'range',min:p.min,max:p.max,step:1,value:"
-    "p.value});\nr.oninput=()=>{\nout.textContent=valueLabel(n,+r.value);pending.set(n,+r.value);buttons();\nclearTimeout(hold);hold=setTimeout(flush,170);"
-    "\n};\nbox.append(label,r);\n}\nif(box.children.length>1)el('cs-sliders').append(box);\n}\n}\nfor(const p of d.params){\nconst r=el('cs-p'+p.id);if(!r|"
-    "|pending.has(p.id))continue;\nr.value=p.value;text('cs-o'+p.id,valueLabel(p.id,p.value));\n}\nel('cs-lut').value=String(d.slot);\nbadge('cs-state',d.b"
-    "locked\?'Máy bận':d.editing\?(d.mine\?'Đang xem thử':'Phiên khác đang chỉnh'):d.slot\?'Đã đồng bộ':'Màu gốc',!d.blocked&&(!d.editing||d.mine));\ntext("
-    "'cs-info',d.blocked\?'Đóng menu hoặc ngăn LUT trên máy để chỉnh.':d.editing&&!d.mine\?'Chờ thiết bị kia lưu hoặc hoàn tác.':d.slot\?'#'+d.slot+' · '+d"
-    ".name+' — xem màu trực tiếp trên màn hình máy ảnh.':'Chọn một LUT để bắt đầu. LUT #0 là màu gốc.');\nbuttons();\n}\nfunction colorError(e){offline=tru"
-    "e;pending.clear();badge('cs-state','Chưa đồng bộ',false);text('cs-info',e.message);buttons();}\nasync function refreshColor(full=false){\nif(syncing||"
-    "sending||changing||pending.size)return;\nsyncing=true;const stamp=epoch;\ntry{\nif(full){\nconst d=await api('luts');\nif(stamp!==epoch)return;\nel('c"
-    "s-lut').replaceChildren(...d.items.map(i=>new Option((i.fav\?'★ ':'')+i.id+' · '+i.name,i.id)));\n}\nconst d=await api('color'+query);\nif(stamp===epo"
-    "ch&&!sending&&!pending.size&&!changing)drawColor(d);\n}catch(e){if(stamp===epoch)colorError(e);}\nfinally{syncing=false;}\n}\nasync function colorComm"
-    "and(cmd,param=0,value=0){\nif(sending||!state||!state.slot)return;\nsending=cmd;epoch++;buttons();\ntry{\nconst d=await ack('color',cmd,{slot:state.sl"
-    "ot,key:state.key,owner,param,value},query);\nif(d.key!==state.key||(['save','cancel'].includes(cmd)\?d.editing:!d.mine))throw Error('Phiên màu đã thay"
-    " đổi. Hãy đọc lại.');\nlastKeep=Date.now();drawColor(d);\nif(cmd==='save'||cmd==='cancel')toast(cmd==='save'\?'Đã lưu tinh chỉnh LUT':'Đã hoàn tác');\n"
-    "}catch(e){colorError(e);}\nfinally{sending=false;buttons();if(pending.size){clearTimeout(hold);hold=setTimeout(flush,170);}}\n}\nfunction flush(){\nif"
-    "(sending||!pending.size)return;\nconst [n,v]=pending.entries().next().value;pending.delete(n);colorCommand('preview',n,v);\n}\nfor(const cmd of ['rese"
-    "t','save','cancel'])el('cs-'+cmd).onclick=()=>colorCommand(cmd);\nel('cs-refresh').onclick=()=>refreshColor(true);\nel('cs-lut').onchange=async e=>{\n"
-    "const slot=+e.target.value;epoch++;changing=true;buttons();\ntry{\nawait api('cmd',{cmd:'lut',val:slot});\nfor(const ms of [220,320,500,800]){\nawait "
-    "wait(ms);const d=await api('color'+query);if(d.slot===slot){drawColor(d);return;}\n}\nthrow Error('Chưa xác nhận đổi LUT. Đọc lại.');\n}catch(e){color"
-    "Error(e);}finally{changing=false;buttons();}\n};\nel('lens-controls').append(el('lens-template').content.cloneNode(true));\nlet lensData=null,lensBusy"
-    "=false,lensRead=false;\nfunction showLens(d){\nlensData=d;\nconst fresh=!!d\?.fresh,ready=fresh&&d.ready;\nbadge('lens-state',!fresh\?'Chưa có dữ liệu"
-    "':d.rec\?'Đang REC':ready\?'Sẵn sàng':'Máy bận',ready);\nconst vals=[];\nif(ready){\nif(d.focal>0)vals.push(d.focal/10+' mm');\nif(d.mode)vals.push(d."
-    "mode===1\?'MF':d.mode===2\?'AF':'Nét · '+d.mode);\nif(d.bar>0)vals.push('Thang nét '+d.bar+'/10');\nif(d.wb)vals.push(d.wb===1\?'AWB':d.kelvin>0\?d.ke"
-    "lvin+' K':'WB · '+d.wb);\nif(d.awb===1)vals.push('AWB đã khóa');\n}\ntext('lens-meta',vals.join(' · ')||'Chưa đọc được thông số ống kính.');\nfor(cons"
-    "t k of ['near','far'])el('lens-'+k).disabled=lensBusy||!ready||!d.can_step;\nel('lens-awb').disabled=lensBusy||!ready||!d.can_awb;\ntext('lens-awb',re"
-    "ady&&d.awb===1\?'Mở khóa AWB':'Khóa AWB');\ntext('lens-note',!ready\?'Chỉ chỉnh khi máy ở chế độ chờ, không quay, không mở menu.':(d.can_step\?'Bước n"
-    "ét '+d.step+'/10. ':'Chọn MF trên ống kính điện tử. ')+'Khóa màu yêu cầu WB tự động. ISO, khẩu và tốc độ xem trong EXIF ảnh, không phải thông số trực "
-    "tiếp.');\n}\nasync function readLens(){\nif(lensBusy||lensRead)return;lensRead=true;\ntry{const d=await api('lens');if(!lensBusy)showLens(d);}catch{sh"
-    "owLens(null);}finally{lensRead=false;}\n}\nasync function lensCmd(cmd){\nif(lensBusy)return;\nlensBusy=true;showLens(lensData);text('lens-result','Đan"
-    "g đợi máy ảnh…');\ntry{\nawait ack('lens',cmd);await wait(740);await api('lens');await wait(220);const d=await api('lens');lensData=d;\nconst focus=cm"
-    "d==='near'||cmd==='far';\ntext('lens-result',focus\?'Đã gửi một bước. Kiểm tra nét trên màn hình máy.':d.fresh&&d.awb===Number(cmd==='lock')\?'Đã xác "
-    "nhận trạng thái AWB.':'Chưa xác nhận khóa AWB.');\n}catch(e){lensData=null;text('lens-result',e.message);}\nfinally{lensBusy=false;showLens(lensData);"
-    "}\n}\nfor(const cmd of ['near','far'])el('lens-'+cmd).onclick=()=>lensCmd(cmd);\nel('lens-awb').onclick=()=>lensCmd(lensData.awb===1\?'unlock':'lock')"
-    ";\nlet liveBusy=false,lastData=0,history=[],quickAt=0,clock=0,carry=0,audio=null,lastAlarm=0;\nconst prefs=loadMap('zvp_live_thresholds');\nfor(const "
-    "name of ['box','batt']){\nconst input=el('live-'+name+'-max');\nif(prefs[name]>=25&&prefs[name]<=80)input.value=prefs[name];\ninput.onchange=()=>{\nin"
-    "put.value=Math.max(25,Math.min(80,Math.round(+input.value||+input.defaultValue)));\nprefs[name]=+input.value;saveMap('zvp_live_thresholds',prefs);aler"
-    "ts();\n};\n}\nfunction tickClock(){\nconst s=Math.floor((carry+(clock\?Date.now()-clock:0))/1000);\ntext('live-clock',[Math.floor(s/3600),Math.floor(s"
-    "/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':'));\n}\nel('live-start').onclick=()=>{\nif(clock){carry+=Date.now()-clock;clock=0;}else clock="
-    "Date.now();\ntext('live-start',clock\?'Tạm dừng':'Tiếp tục');tickClock();\n};\nel('live-clear').onclick=()=>{clock=carry=0;tickClock();text('live-star"
-    "t','Bắt đầu');};\nfunction beep(){\nif(!el('live-sound').checked||!audio||audio.state!=='running')return;\nconst osc=audio.createOscillator(),gain=aud"
-    "io.createGain();\nosc.frequency.value=770;gain.gain.value=0.055;osc.connect(gain);gain.connect(audio.destination);\nosc.start();gain.gain.exponentialR"
-    "ampToValueAtTime(0.001,audio.currentTime+.28);osc.stop(audio.currentTime+.3);\n}\nel('live-sound').onchange=async e=>{\nif(!e.target.checked)return;\n"
-    "try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();beep();}\ncatch{e.target.checked=false;toast('Không thể p"
-    "hát cảnh báo âm thanh');}\n};\nfunction alerts(lost=false){\nconst p=history.at(-1),msg=[];\nif(lost)msg.push('Mất kết nối · Kiểm tra Wi-Fi và nguồn m"
-    "áy ảnh.');\nelse if(p){\nif(p.box===null&&p.batt===null)msg.push('Không có dữ liệu nhiệt độ.');\nif(p.box!==null&&p.box>=+el('live-box-max').value)msg"
-    ".push('Thân máy đạt ngưỡng nhắc.');\nif(p.batt!==null&&p.batt>=+el('live-batt-max').value)msg.push('Pin đạt ngưỡng nhắc.');\nconst base=history.find(x"
-    "=>x.t>=p.t-300000&&x.t<=p.t-290000&&x.box!==null);\nconst delta=base&&p.box!==null\?p.box-base.box:null;\ntext('live-rate',delta===null\?'Chưa đủ 5 ph"
-    "út':(delta>0\?'+':'')+delta.toFixed(1)+' °C / 5 phút');\nif(delta!==null&&delta>=3)msg.push('Nhiệt thân máy tăng nhanh.');\n}\nconst banner=el('live-a"
-    "lert');\nif(msg.length&&(banner.hidden||Date.now()-lastAlarm>=60000)){beep();lastAlarm=Date.now();}\nbanner.hidden=!msg.length;banner.textContent=msg."
-    "join(' ');\n}\nfunction chart(){\nconst canvas=el('live-chart'),w=canvas.clientWidth,h=canvas.clientHeight;\nif(!w||!h)return;\nconst ctx=canvas.getCo"
-    "ntext('2d'),scale=Math.min(2,devicePixelRatio||1);\ncanvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);\nconst now=Date.now(),mins=+el("
-    "'live-range').value,span=mins*60000;\nconst data=history.filter(p=>p.t>=now-span),temps=data.flatMap(p=>[p.box,p.batt]).filter(Number.isFinite);\ncons"
-    "t lo=Math.floor(Math.min(25,...temps)/5)*5,hi=Math.ceil(Math.max(55,...temps)/5)*5;\nconst x=t=>38+(w-49)*(1-(now-t)/span),y=v=>12+(h-39)*(hi-v)/(hi-l"
-    "o);\nctx.font='11px sans-serif';ctx.fillStyle='#aeb6c3';ctx.strokeStyle='#303646';\nfor(let i=0;i<=4;i++){\nconst v=lo+(hi-lo)*i/4;ctx.fillText(+v.toF"
-    "ixed(1)+'°',0,y(v)+4);\nctx.beginPath();ctx.moveTo(38,y(v));ctx.lineTo(w-10,y(v));ctx.stroke();\n}\nctx.fillText('−'+mins+' phút',38,h-5);ctx.fillText"
-    "('Hiện tại',w-48,h-5);\nfor(const [k,color] of [['box','#ff9e4d'],['batt','#45ced4']]){\nctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=2;ctx.begin"
-    "Path();let prev=null;\nfor(const p of data){\nif(p[k]===null){prev=null;continue;}\nif(!prev||p.t-prev.t>12000){ctx.moveTo(x(p.t),y(p[k]));ctx.fillRec"
-    "t(x(p.t)-2,y(p[k])-2,4,4);}\nelse ctx.lineTo(x(p.t),y(p[k]));prev=p;\n}\nctx.stroke();\n}\n}\nel('live-range').onchange=chart;window.addEventListener("
-    "'resize',()=>{if(curTab===4)chart();});\nasync function quickLooks(){\nquickAt=Date.now();\ntry{\nconst d=await api('luts');el('live-quick').replaceCh"
-    "ildren();\nfor(const it of d.items.filter(it=>it.id===0||it.fav)){\nconst b=document.createElement('button');b.className='btn sm';b.textContent=it.id\?"
-    "'★ '+it.name:'Màu gốc';\nb.onclick=async()=>{\nb.disabled=true;\ntry{await api('cmd',{cmd:'lut',val:it.id});await wait(450);await readLive();}\ncatch("
-    "e){toast(e.message);}finally{b.disabled=false;}\n};\nel('live-quick').append(b);\n}\n}catch{el('live-quick').replaceChildren();}\n}\nasync function re"
-    "adLive(){\nif(liveBusy)return;liveBusy=true;\ntry{\nconst d=await api('status'),now=Date.now();lastData=now;\nbadge('live-link','Đã kết nối',true);\nc"
-    "onst point={t:now};\nfor(const k of ['box','batt']){\nconst val=d['temp_'+k];point[k]=Number.isFinite(val)&&val!==-1\?val/10:null;\ntext('live-'+k,poi"
-    "nt[k]===null\?'—':point[k].toFixed(1)+' °C');\n}\nhistory=history.filter(p=>now-p.t<=3600000).slice(-1799);\nif(history.length&&now-history.at(-1).t<1"
-    "900)history.pop();history.push(point);\ntext('live-profile','Profile · '+(d.profiles\?.[d.prof_act]||'Chưa chọn'));\ntext('live-look',d.lut_sel\?'#'+d"
-    ".lut_sel+' · '+d.lut_name:'LUT · Màu gốc');\ntext('live-rec',d.rec\?'● Đang ghi hình':'REC · Chờ');\nalerts();chart();if(now-quickAt>20000)quickLooks("
-    ");\n}catch{\nbadge('live-link','Ngoại tuyến',false);alerts(true);\nfor(const k of ['box','batt','rec','rate','profile','look'])text('live-'+k,'—');\ne"
-    "l('live-quick').replaceChildren();quickAt=0;\n}finally{liveBusy=false;}\n}\nlet lastLens=0,lastColor=0;\nsetInterval(()=>{\nconst now=Date.now();\nif("
-    "curTab===4)tickClock();\nif((curTab===4||clock)&&now-lastData>=2500)readLive();\nif(document.hidden)return;\nif(curTab===2&&now-lastLens>=2000){lastLe"
-    "ns=now;readLens();}\nif(curTab===3&&!sending&&!pending.size&&!changing&&!syncing&&now-lastColor>=2000){\nlastColor=now;\nif(state\?.mine&&!offline&&no"
-    "w-lastKeep>10000)colorCommand('keep');else refreshColor();\n}\n},500);\nreturn n=>{\nif(curTab===3&&n!==3&&(sending||changing||pending.size||state\?.m"
-    "ine&&!offline)){\ntoast('Hãy lưu hoặc hoàn tác màu trước khi chuyển tab.');return false;\n}\nfor(const [key,i] of [['color',3],['live',4]]){\nel('t-'+"
-    "key).classList.toggle('on',n===i);el('v-'+key).classList.toggle('on',n===i);\n}\nif(n===2){lastLens=Date.now();showLens(null);readLens();}\nif(n===3){"
-    "lastColor=Date.now();offline=true;buttons();refreshColor(true);}\nif(n===4){quickAt=0;readLive();tickClock();chart();}\nreturn true;\n};\n})();\n;\n;c"
-    "onst galleryPro = (() => {\nconst storage = 'zvp_gallery_marks_v2';\nconst marks = new Map(Object.entries(loadMap(storage)));\nconst scanned = new Map"
-    "(), failures = new Map();\nconst key = it => JSON.stringify([it.path,it.size,it.date,it.time]);\nconst stars = ['0 ★','1 ★','2 ★','3 ★','4 ★','5 ★'];\n"
-    "const colors = ['Nhãn','Đỏ','Vàng','Lục','Lam','Tím'];\nconst fields = ['gp-rating','gp-color','gp-iso','gp-lens'].map(el);\nfunction options(select, "
-    "labels, title) {\nif(title) select.add(new Option(title,''));\nlabels.forEach((label,i) => select.add(new Option(label,String(i))));\n}\noptions(field"
-    "s[0], stars, 'Mọi mức sao');\noptions(fields[1], ['Không nhãn',...colors.slice(1)], 'Mọi màu');\nfunction mark(it) {\nconst m = marks.get(key(it));\nr"
-    "eturn Array.isArray(m) && stars[m[0]] && colors[m[1]] \? m : [0,0];\n}\nfunction editor(it) {\nconst row = document.createElement('div');\nrow.classNa"
-    "me = 'gp-edit';\nrow.onclick = e => e.stopPropagation();\nconst values = mark(it);\n[stars,colors].forEach((labels,i) => {\nconst s = document.createE"
-    "lement('select');\ns.className = i \? 'gp-label' : 'gp-stars';\ns.setAttribute('aria-label',(i\?'Nhãn màu ':'Số sao ')+it.name);\noptions(s,labels);\n"
-    "s.value = s.dataset.level = String(values[i]);\ns.onchange = () => {\nconst next = mark(it).slice();\nnext[i] = Number(s.value);\nif(next[0] || next[1"
-    "]) marks.set(key(it),next); else marks.delete(key(it));\ntry { localStorage.setItem(storage,JSON.stringify(Object.fromEntries(marks))); }\ncatch { toa"
-    "st('Không thể lưu lâu dài. Chỉ giữ trong phiên này.'); }\ns.dataset.level = s.value;\nif(fields[i].value || ['rating','label'].includes(el('sort-sel')"
-    ".value)) applyFilters();\n};\nrow.appendChild(s);\n});\nreturn row;\n}\nfunction filter() {\nconst [rating,color,iso,lens] = fields.map(s => s.value);"
-    "\nel('gp-active').textContent = fields.filter(s => s.value).map(s => s.selectedOptions[0].text).join(' · ');\nreturn it => {\nconst [r,c] = mark(it), "
-    "ex = scanned.get(key(it));\nreturn (!rating || r===Number(rating)) && (!color || c===Number(color)) &&\n(!iso || ex\?.iso===iso) && (!lens || ex\?.len"
-    "s===lens);\n};\n}\nfunction sort(list,mode) {\nconst rank = it => mode==='rating' \? -mark(it)[0] : mark(it)[1] || 6;\nlist.sort((a,b) => rank(a)-rank"
-    "(b) || a.name.localeCompare(b.name));\n}\nfunction reset() { fields.forEach(s => s.value=''); applyFilters(); }\nasync function readPrefix(it,signal) "
-    "{\nconst res = await cameraFetch('/api/file\?path='+encodeURIComponent(it.path),{\nheaders:{Range:'bytes=0-65535'},signal\n});\nconst reader = res.bod"
-    "y.getReader(), bytes = new Uint8Array(65536);\nlet n = 0;\ntry {\nif(res.status!==206 && !(Number(res.headers.get('Content-Length'))>0 && Number(res.h"
-    "eaders.get('Content-Length'))<=bytes.length)) throw Error('Range');\nwhile(n<bytes.length){\nconst {done,value} = await reader.read();\nif(done) break"
-    ";\nconst part = value.subarray(0,bytes.length-n);\nbytes.set(part,n); n+=part.length;\n}\nreturn parseExif(bytes.buffer.slice(0,n));\n} finally { awai"
-    "t reader.cancel().catch(()=>{}); }\n}\nlet scanning = null;\nasync function scan() {\nif(scanning){ scanning.abort(); return; }\nconst list = viewList"
-    ".filter(it => ['jpg','arw'].includes(it.kind) && !scanned.has(key(it))).slice(0,24);\nconst btn = el('gp-scan'), status = el('gp-status'), title = btn"
-    ".textContent;\nif(!list.length){status.textContent='Không còn ảnh mới trong kết quả này.';return;}\nscanning = new AbortController();\nconst timer = s"
-    "etTimeout(()=>scanning.abort(),30000);\nbtn.textContent = 'Dừng quét';\nlet count=0, errors=0, found=0;\ntry {\nfor(const it of list){\nif(scanning.si"
-    "gnal.aborted) break;\nstatus.textContent = `Quét ${++count}/${list.length}`;\ntry {\nconst ex = await readPrefix(it,scanning.signal);\nscanned.set(key"
-    "(it),ex);\nif(ex\?.iso || ex\?.lens) found++;\n[ex\?.iso,ex\?.lens].forEach((v,i) => {\nconst s = fields[2+i];\nif(v && !Array.from(s.options).some(o="
-    ">o.value===v)) s.add(new Option(v,v));\n});\n} catch { if(!scanning.signal.aborted){errors++;} }\n}\nstatus.textContent = (scanning.signal.aborted\?'Đ"
-    "ã dừng · ':'')+`${found}/${count} có ISO hoặc ống kính · ${errors} lỗi`;\napplyFilters();\n} finally { clearTimeout(timer); scanning=null; btn.textCon"
-    "tent=title; }\n}\nfunction panes(n) {\nconst grid = el('cmp-mod').querySelector('.cmp-grid');\nel('gp-title').textContent = `So sánh ${n} ảnh HD · Chạ"
-    "m để phóng 2.2×`;\ngrid.classList.toggle('gp-many',n>2);\nwhile(grid.children.length>n) grid.lastElementChild.remove();\nwhile(grid.children.length<n)"
-    "{\nconst i = grid.children.length, pane = grid.firstElementChild.cloneNode(true);\npane.querySelectorAll('[id]').forEach(node => node.id=node.id.repla"
-    "ce(/-0$/,'-'+i));\npane.querySelector('button').onclick = () => cmpFav(i);\ngrid.appendChild(pane);\n}\n}\nasync function writer(root,it,byDate,signal"
-    ") {\nconst day = /^\\d{4}-\\d{2}-\\d{2}$/.test(it.date) \? it.date : 'Khac';\nconst dir = byDate \? await root.getDirectoryHandle(day,{create:true}) :"
-    " root;\nconst name = it.name.replace(/[\\\\/:*\?\"<>|\\x00-\\x1f]/g,'_').replace(/[. ]+$/,'') || 'media';\nconst dot = name.lastIndexOf('.'), base = d"
-    "ot>0 \? name.slice(0,dot) : name, ext=name.slice(base.length);\nfor(let i=0;i<1000;i++){\nif(signal.aborted) throw Error('Đã hủy');\nconst candidate ="
-    " i \? `${base} (${i})${ext}` : name;\ntry { await dir.getFileHandle(candidate); continue; }\ncatch(e){ if(e.name==='TypeMismatchError') continue; if(e"
-    ".name!=='NotFoundError') throw e; }\nconst handle = await dir.getFileHandle(candidate,{create:true});\nconst stream = await handle.createWritable({mod"
-    "e:'exclusive'});\ntry {\nif(!(await handle.getFile()).size && !signal.aborted) return stream;\n} catch(err) { await stream.abort(); throw err; }\nawai"
-    "t stream.abort();\n}\nthrow Error('Quá nhiều tên trùng');\n}\nfunction failure(it,failed) {\nif(failed) failures.set(key(it),it); else failures.delete"
-    "(key(it));\nconst btn = el('gp-retry');\nbtn.hidden = !failures.size;\nbtn.textContent = `Thử lại (${failures.size})`;\n}\nfunction retry() { if(failu"
-    "res.size) dlSel(Array.from(failures.values())); }\nreturn {editor,filter,sort,reset,scan,panes,writer,failure,retry};\n})();</script></body></html>"
+    "d','ftp_auto_push','ftp_include_raw','auto_start'];\nlet cfgReady=false;\nfunction togglePass(id,btn){\nconst inp=el(id);if(!inp)return;\nconst show=i"
+    "np.type==='password';inp.type=show\?'text':'password';\nif(btn)btn.textContent=show\?'Ẩn':'Hiện';\n}\nasync function loadCfg(){\ncfgReady=false;\ncame"
+    "raFetch('/api/status',{cache:'no-store'}).then(r=>r.json()).then(d=>{\nconst pinMode=el('http_pin').value\?'PIN cố định':'PIN ngẫu nhiên';\nel('share-"
+    "state').textContent=location.protocol.slice(0,-1).toUpperCase()+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||0)+' tệp · '+pinMode;\n}).catch(()=>{});"
+    "\ntry{\nconst c=await (await cameraFetch('/api/config',{cache:'no-store'})).json();\nif(c.wifi_mode===undefined)throw new Error('config');\nfor(const "
+    "k of textKeys.concat(['wifi_mode','ap_channel','http_pin']))el(k).value=c[k]\?\?'';\nfor(const k of switches)el(k).checked=!!c[k];\nfor(const k of pas"
+    "sKeys){el(k).value='';el(k).placeholder=c[k+'_set']\?'Đã lưu · để trống để giữ nguyên':'';}\ncameraFetch('/api/status',{cache:'no-store'}).then(r=>r.j"
+    "son()).then(d=>{\nconst pinMode=c.http_pin\?'PIN cố định':'PIN ngẫu nhiên';\nel('share-state').textContent=location.protocol.slice(0,-1).toUpperCase()"
+    "+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||0)+' tệp · '+pinMode;\n}).catch(()=>{});\ncfgReady=true;\n}catch(e){toast('Không đọc được cấu hình');}\n"
+    "}\nasync function saveCfg(apply){\nif(!cfgReady){toast('Chưa đọc được cấu hình');return;}\nconst o={wifi_mode:+el('wifi_mode').value,ap_channel:+el('a"
+    "p_channel').value,http_pin:el('http_pin').value.trim()};\nfor(const k of textKeys)o[k]=el(k).value;\nfor(const k of switches)o[k]=+el(k).checked;\nfor"
+    "(const k of passKeys)if(el(k).value)o[k]=el(k).value;\nif(o.http_pin&&!/^[0-9]{6}$/.test(o.http_pin)){toast(window.ZVP_I18N['toast.pinInvalid']);retur"
+    "n;}\nif(o.ap_pass&&o.ap_pass.length<8){toast(window.ZVP_I18N['toast.apPassShort']);return;}\nif(apply&&!confirm('Lưu và khởi động lại Wi-Fi\? Kết nối "
+    "hiện tại sẽ ngắt.'))return;\ncfgReady=false;\ntry{\nconst r=await cameraFetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'}"
+    ",body:JSON.stringify(o)});\nif(!(await r.json()).ok)throw new Error('config');\nfor(const k of passKeys)el(k).value='';\nif(!apply){toast('Đã lưu cấu "
+    "hình');await loadCfg();return;}\ntoast('Đang khởi động lại Wi-Fi...');cameraFetch('/api/apply_wifi',{method:'POST'}).catch(()=>{});\n}catch(e){cfgRead"
+    "y=true;toast('Lỗi lưu cấu hình');}\n}\ncameraFetch('/api/remote/status',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d&"
+    "&d.ok)setAccent(d.theme||0);}).catch(function(){});\nloadMore();\n;\nconst studioTab=(()=>{\nconst text=(id,v)=>{el(id).textContent=v;};\nconst badge="
+    "(id,v,good)=>{text(id,v);el(id).dataset.good=String(good);};\nconst wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));\nconst id=()=>1+crypto.getR"
+    "andomValues(new Uint32Array(1))[0]%2147483646;\nconst owner=id();\nasync function api(path,body){\nconst ctl=new AbortController(),timeout=setTimeout("
+    "()=>ctl.abort(),4200);\ntry{\nconst options={cache:'no-store',signal:ctl.signal};\nif(body)Object.assign(options,{method:'POST',headers:{'Content-Type"
+    "':'application/json'},body:JSON.stringify(body)});\nconst d=await (await cameraFetch('/api/remote/'+path,options)).json();\nif(!d.ok)throw Error('Máy "
+    "bận hoặc thông số đã thay đổi. Đọc lại trước khi thử.');\nreturn d;\n}catch(e){throw Error(e.name==='AbortError'||e instanceof TypeError\?'Mất kết nối"
+    " máy ảnh':e.message);}\nfinally{clearTimeout(timeout);}\n}\nasync function ack(path,cmd,payload={},query=''){\nconst seq=id();\nawait api(path,{cmd,se"
+    "q,...payload});\nfor(const ms of [140,220,350,480,720]){\nawait wait(ms);\nconst d=await api(path+query);\nif(d.last!==seq)continue;\nif(d.rc!==0)thro"
+    "w Error(d.rc===-34\?'Ống kính đã tới giới hạn.':'Máy từ chối thao tác ('+d.rc+'). Kiểm tra trạng thái máy.');\nreturn d;\n}\nthrow Error('Máy chưa xác"
+    " nhận. Đọc lại trước khi thử.');\n}\nconst names=['Cường độ','Tương phản','Vùng sáng','Vùng tối','Độ phai','Bão hòa','Độ nét','Hạt phim','Làm mềm','Xa"
+    "nh lam / Hổ phách','Xanh lục / Đỏ tím','Tông vùng tối','Tông vùng sáng'];\nconst groups=[['Ánh sáng & màu',[0,1,2,3,4,5]],['Chi tiết & sắc độ',[6,7,8,"
+    "9,10,11,12]]];\nconst valueLabel=(n,x)=>n===0\?x*10+'%':x>0\?'+'+x:String(x);\nconst query='\?owner='+owner;\nlet state=null,sending=false,syncing=fal"
+    "se,offline=false,changing=false,epoch=0,hold=0,lastKeep=0;\nconst pending=new Map();\nfunction buttons(){\nconst locked=!state||offline||state.blocked"
+    "||(state.editing&&!state.mine);\nconst busy=sending||pending.size>0||changing;\nfor(const name of ['save','cancel'])el('cs-'+name).disabled=busy||!sta"
+    "te\?.mine||offline;\nel('cs-reset').disabled=busy||locked||!state\?.slot;\nel('cs-lut').disabled=busy||locked||state\?.editing||!el('cs-lut').options."
+    "length;\nel('cs-refresh').disabled=busy;\nfor(const r of el('cs-sliders').querySelectorAll('input'))r.disabled=locked||changing||(sending&&sending!=='"
+    "preview');\n}\nfunction drawColor(d){\nconst rebuild=state\?.key!==d.key||state\?.slot!==d.slot||!el('cs-sliders').children.length;\nstate=d;offline=f"
+    "alse;\nif(rebuild){\nel('cs-sliders').replaceChildren();\nfor(const [title,ids] of groups){\nconst box=document.createElement('div'),heading=document."
+    "createElement('h3');box.className='card';heading.textContent=title;box.append(heading);\nfor(const n of ids){\nconst p=d.params.find(x=>x.id===n);if(!"
+    "p)continue;\nconst label=document.createElement('label'),r=document.createElement('input'),out=document.createElement('output');\nlabel.htmlFor=r.id='"
+    "cs-p'+n;out.id='cs-o'+n;label.append(names[n],out);\nObject.assign(r,{type:'range',min:p.min,max:p.max,step:1,value:p.value});\nr.oninput=()=>{\nout.t"
+    "extContent=valueLabel(n,+r.value);pending.set(n,+r.value);buttons();\nclearTimeout(hold);hold=setTimeout(flush,170);\n};\nbox.append(label,r);\n}\nif("
+    "box.children.length>1)el('cs-sliders').append(box);\n}\n}\nfor(const p of d.params){\nconst r=el('cs-p'+p.id);if(!r||pending.has(p.id))continue;\nr.va"
+    "lue=p.value;text('cs-o'+p.id,valueLabel(p.id,p.value));\n}\nel('cs-lut').value=String(d.slot);\nbadge('cs-state',d.blocked\?'Máy bận':d.editing\?(d.mi"
+    "ne\?'Đang xem thử':'Phiên khác đang chỉnh'):d.slot\?'Đã đồng bộ':'Màu gốc',!d.blocked&&(!d.editing||d.mine));\ntext('cs-info',d.blocked\?'Đóng menu ho"
+    "ặc ngăn LUT trên máy để chỉnh.':d.editing&&!d.mine\?'Chờ thiết bị kia lưu hoặc hoàn tác.':d.slot\?'#'+d.slot+' · '+d.name+' — xem màu trực tiếp trên m"
+    "àn hình máy ảnh.':'Chọn một LUT để bắt đầu. LUT #0 là màu gốc.');\nbuttons();\n}\nfunction colorError(e){offline=true;pending.clear();badge('cs-state'"
+    ",'Chưa đồng bộ',false);text('cs-info',e.message);buttons();}\nasync function refreshColor(full=false){\nif(syncing||sending||changing||pending.size)re"
+    "turn;\nsyncing=true;const stamp=epoch;\ntry{\nif(full){\nconst d=await api('luts');\nif(stamp!==epoch)return;\nel('cs-lut').replaceChildren(...d.items"
+    ".map(i=>new Option((i.fav\?'★ ':'')+i.id+' · '+i.name,i.id)));\n}\nconst d=await api('color'+query);\nif(stamp===epoch&&!sending&&!pending.size&&!chan"
+    "ging)drawColor(d);\n}catch(e){if(stamp===epoch)colorError(e);}\nfinally{syncing=false;}\n}\nasync function colorCommand(cmd,param=0,value=0){\nif(send"
+    "ing||!state||!state.slot)return;\nsending=cmd;epoch++;buttons();\ntry{\nconst d=await ack('color',cmd,{slot:state.slot,key:state.key,owner,param,value"
+    "},query);\nif(d.key!==state.key||(['save','cancel'].includes(cmd)\?d.editing:!d.mine))throw Error('Phiên màu đã thay đổi. Hãy đọc lại.');\nlastKeep=Da"
+    "te.now();drawColor(d);\nif(cmd==='save'||cmd==='cancel')toast(cmd==='save'\?'Đã lưu tinh chỉnh LUT':'Đã hoàn tác');\n}catch(e){colorError(e);}\nfinall"
+    "y{sending=false;buttons();if(pending.size){clearTimeout(hold);hold=setTimeout(flush,170);}}\n}\nfunction flush(){\nif(sending||!pending.size)return;\n"
+    "const [n,v]=pending.entries().next().value;pending.delete(n);colorCommand('preview',n,v);\n}\nfor(const cmd of ['reset','save','cancel'])el('cs-'+cmd)"
+    ".onclick=()=>colorCommand(cmd);\nel('cs-refresh').onclick=()=>refreshColor(true);\nel('cs-lut').onchange=async e=>{\nconst slot=+e.target.value;epoch+"
+    "+;changing=true;buttons();\ntry{\nawait api('cmd',{cmd:'lut',val:slot});\nfor(const ms of [220,320,500,800]){\nawait wait(ms);const d=await api('color"
+    "'+query);if(d.slot===slot){drawColor(d);return;}\n}\nthrow Error('Chưa xác nhận đổi LUT. Đọc lại.');\n}catch(e){colorError(e);}finally{changing=false;"
+    "buttons();}\n};\nel('lens-controls').append(el('lens-template').content.cloneNode(true));\nlet lensData=null,lensBusy=false,lensRead=false;\nfunction "
+    "showLens(d){\nlensData=d;\nconst fresh=!!d\?.fresh,ready=fresh&&d.ready;\nbadge('lens-state',!fresh\?'Chưa có dữ liệu':d.rec\?'Đang REC':ready\?'Sẵn s"
+    "àng':'Máy bận',ready);\nconst vals=[];\nif(ready){\nif(d.focal>0)vals.push(d.focal/10+' mm');\nif(d.mode)vals.push(d.mode===1\?'MF':d.mode===2\?'AF':'"
+    "Nét · '+d.mode);\nif(d.bar>0)vals.push('Thang nét '+d.bar+'/10');\nif(d.wb)vals.push(d.wb===1\?'AWB':d.kelvin>0\?d.kelvin+' K':'WB · '+d.wb);\nif(d.aw"
+    "b===1)vals.push('AWB đã khóa');\n}\ntext('lens-meta',vals.join(' · ')||'Chưa đọc được thông số ống kính.');\nfor(const k of ['near','far'])el('lens-'+"
+    "k).disabled=lensBusy||!ready||!d.can_step;\nel('lens-awb').disabled=lensBusy||!ready||!d.can_awb;\ntext('lens-awb',ready&&d.awb===1\?'Mở khóa AWB':'Kh"
+    "óa AWB');\ntext('lens-note',!ready\?'Chỉ chỉnh khi máy ở chế độ chờ, không quay, không mở menu.':(d.can_step\?'Bước nét '+d.step+'/10. ':'Chọn MF trên"
+    " ống kính điện tử. ')+'Khóa màu yêu cầu WB tự động. ISO, khẩu và tốc độ xem trong EXIF ảnh, không phải thông số trực tiếp.');\n}\nasync function readL"
+    "ens(){\nif(lensBusy||lensRead)return;lensRead=true;\ntry{const d=await api('lens');if(!lensBusy)showLens(d);}catch{showLens(null);}finally{lensRead=fa"
+    "lse;}\n}\nasync function lensCmd(cmd){\nif(lensBusy)return;\nlensBusy=true;showLens(lensData);text('lens-result','Đang đợi máy ảnh…');\ntry{\nawait ac"
+    "k('lens',cmd);await wait(740);await api('lens');await wait(220);const d=await api('lens');lensData=d;\nconst focus=cmd==='near'||cmd==='far';\ntext('l"
+    "ens-result',focus\?'Đã gửi một bước. Kiểm tra nét trên màn hình máy.':d.fresh&&d.awb===Number(cmd==='lock')\?'Đã xác nhận trạng thái AWB.':'Chưa xác n"
+    "hận khóa AWB.');\n}catch(e){lensData=null;text('lens-result',e.message);}\nfinally{lensBusy=false;showLens(lensData);}\n}\nfor(const cmd of ['near','f"
+    "ar'])el('lens-'+cmd).onclick=()=>lensCmd(cmd);\nel('lens-awb').onclick=()=>lensCmd(lensData.awb===1\?'unlock':'lock');\nlet liveBusy=false,lastData=0,"
+    "history=[],quickAt=0,clock=0,carry=0,audio=null,lastAlarm=0;\nconst prefs=loadMap('zvp_live_thresholds');\nfor(const name of ['box','batt']){\nconst i"
+    "nput=el('live-'+name+'-max');\nif(prefs[name]>=25&&prefs[name]<=80)input.value=prefs[name];\ninput.onchange=()=>{\ninput.value=Math.max(25,Math.min(80"
+    ",Math.round(+input.value||+input.defaultValue)));\nprefs[name]=+input.value;saveMap('zvp_live_thresholds',prefs);alerts();\n};\n}\nfunction tickClock("
+    "){\nconst s=Math.floor((carry+(clock\?Date.now()-clock:0))/1000);\ntext('live-clock',[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).pa"
+    "dStart(2,'0')).join(':'));\n}\nel('live-start').onclick=()=>{\nif(clock){carry+=Date.now()-clock;clock=0;}else clock=Date.now();\ntext('live-start',cl"
+    "ock\?'Tạm dừng':'Tiếp tục');tickClock();\n};\nel('live-clear').onclick=()=>{clock=carry=0;tickClock();text('live-start','Bắt đầu');};\nfunction beep()"
+    "{\nif(!el('live-sound').checked||!audio||audio.state!=='running')return;\nconst osc=audio.createOscillator(),gain=audio.createGain();\nosc.frequency.v"
+    "alue=770;gain.gain.value=0.055;osc.connect(gain);gain.connect(audio.destination);\nosc.start();gain.gain.exponentialRampToValueAtTime(0.001,audio.curr"
+    "entTime+.28);osc.stop(audio.currentTime+.3);\n}\nel('live-sound').onchange=async e=>{\nif(!e.target.checked)return;\ntry{audio=audio||new (window.Audi"
+    "oContext||window.webkitAudioContext)();await audio.resume();beep();}\ncatch{e.target.checked=false;toast('Không thể phát cảnh báo âm thanh');}\n};\nfu"
+    "nction alerts(lost=false){\nconst p=history.at(-1),msg=[];\nif(lost)msg.push('Mất kết nối · Kiểm tra Wi-Fi và nguồn máy ảnh.');\nelse if(p){\nif(p.box"
+    "===null&&p.batt===null)msg.push('Không có dữ liệu nhiệt độ.');\nif(p.box!==null&&p.box>=+el('live-box-max').value)msg.push('Thân máy đạt ngưỡng nhắc.'"
+    ");\nif(p.batt!==null&&p.batt>=+el('live-batt-max').value)msg.push('Pin đạt ngưỡng nhắc.');\nconst base=history.find(x=>x.t>=p.t-300000&&x.t<=p.t-29000"
+    "0&&x.box!==null);\nconst delta=base&&p.box!==null\?p.box-base.box:null;\ntext('live-rate',delta===null\?'Chưa đủ 5 phút':(delta>0\?'+':'')+delta.toFix"
+    "ed(1)+' °C / 5 phút');\nif(delta!==null&&delta>=3)msg.push('Nhiệt thân máy tăng nhanh.');\n}\nconst banner=el('live-alert');\nif(msg.length&&(banner.h"
+    "idden||Date.now()-lastAlarm>=60000)){beep();lastAlarm=Date.now();}\nbanner.hidden=!msg.length;banner.textContent=msg.join(' ');\n}\nfunction chart(){\n"
+    "const canvas=el('live-chart'),w=canvas.clientWidth,h=canvas.clientHeight;\nif(!w||!h)return;\nconst ctx=canvas.getContext('2d'),scale=Math.min(2,devic"
+    "ePixelRatio||1);\ncanvas.width=w*scale;canvas.height=h*scale;ctx.scale(scale,scale);\nconst now=Date.now(),mins=+el('live-range').value,span=mins*6000"
+    "0;\nconst data=history.filter(p=>p.t>=now-span),temps=data.flatMap(p=>[p.box,p.batt]).filter(Number.isFinite);\nconst lo=Math.floor(Math.min(25,...tem"
+    "ps)/5)*5,hi=Math.ceil(Math.max(55,...temps)/5)*5;\nconst x=t=>38+(w-49)*(1-(now-t)/span),y=v=>12+(h-39)*(hi-v)/(hi-lo);\nctx.font='11px sans-serif';ct"
+    "x.fillStyle='#aeb6c3';ctx.strokeStyle='#303646';\nfor(let i=0;i<=4;i++){\nconst v=lo+(hi-lo)*i/4;ctx.fillText(+v.toFixed(1)+'°',0,y(v)+4);\nctx.beginP"
+    "ath();ctx.moveTo(38,y(v));ctx.lineTo(w-10,y(v));ctx.stroke();\n}\nctx.fillText('−'+mins+' phút',38,h-5);ctx.fillText('Hiện tại',w-48,h-5);\nfor(const "
+    "[k,color] of [['box','#ff9e4d'],['batt','#45ced4']]){\nctx.strokeStyle=ctx.fillStyle=color;ctx.lineWidth=2;ctx.beginPath();let prev=null;\nfor(const p"
+    " of data){\nif(p[k]===null){prev=null;continue;}\nif(!prev||p.t-prev.t>12000){ctx.moveTo(x(p.t),y(p[k]));ctx.fillRect(x(p.t)-2,y(p[k])-2,4,4);}\nelse "
+    "ctx.lineTo(x(p.t),y(p[k]));prev=p;\n}\nctx.stroke();\n}\n}\nel('live-range').onchange=chart;window.addEventListener('resize',()=>{if(curTab===4)chart("
+    ");});\nasync function quickLooks(){\nquickAt=Date.now();\ntry{\nconst d=await api('luts');el('live-quick').replaceChildren();\nfor(const it of d.items"
+    ".filter(it=>it.id===0||it.fav)){\nconst b=document.createElement('button');b.className='btn sm';b.textContent=it.id\?'★ '+it.name:'Màu gốc';\nb.onclic"
+    "k=async()=>{\nb.disabled=true;\ntry{await api('cmd',{cmd:'lut',val:it.id});await wait(450);await readLive();}\ncatch(e){toast(e.message);}finally{b.di"
+    "sabled=false;}\n};\nel('live-quick').append(b);\n}\n}catch{el('live-quick').replaceChildren();}\n}\nasync function readLive(){\nif(liveBusy)return;liv"
+    "eBusy=true;\ntry{\nconst d=await api('status'),now=Date.now();lastData=now;\nbadge('live-link','Đã kết nối',true);\nconst point={t:now};\nfor(const k "
+    "of ['box','batt']){\nconst val=d['temp_'+k];point[k]=Number.isFinite(val)&&val!==-1\?val/10:null;\ntext('live-'+k,point[k]===null\?'—':point[k].toFixe"
+    "d(1)+' °C');\n}\nhistory=history.filter(p=>now-p.t<=3600000).slice(-1799);\nif(history.length&&now-history.at(-1).t<1900)history.pop();history.push(po"
+    "int);\ntext('live-profile','Profile · '+(d.profiles\?.[d.prof_act]||'Chưa chọn'));\ntext('live-look',d.lut_sel\?'#'+d.lut_sel+' · '+d.lut_name:'LUT · "
+    "Màu gốc');\ntext('live-rec',d.rec\?'● Đang ghi hình':'REC · Chờ');\nalerts();chart();if(now-quickAt>20000)quickLooks();\n}catch{\nbadge('live-link','N"
+    "goại tuyến',false);alerts(true);\nfor(const k of ['box','batt','rec','rate','profile','look'])text('live-'+k,'—');\nel('live-quick').replaceChildren()"
+    ";quickAt=0;\n}finally{liveBusy=false;}\n}\nlet lastLens=0,lastColor=0;\nsetInterval(()=>{\nconst now=Date.now();\nif(curTab===4)tickClock();\nif((curT"
+    "ab===4||clock)&&now-lastData>=2500)readLive();\nif(document.hidden)return;\nif(curTab===2&&now-lastLens>=2000){lastLens=now;readLens();}\nif(curTab==="
+    "3&&!sending&&!pending.size&&!changing&&!syncing&&now-lastColor>=2000){\nlastColor=now;\nif(state\?.mine&&!offline&&now-lastKeep>10000)colorCommand('ke"
+    "ep');else refreshColor();\n}\n},500);\nreturn n=>{\nif(curTab===3&&n!==3&&(sending||changing||pending.size||state\?.mine&&!offline)){\ntoast('Hãy lưu "
+    "hoặc hoàn tác màu trước khi chuyển tab.');return false;\n}\nfor(const [key,i] of [['color',3],['live',4]]){\nel('t-'+key).classList.toggle('on',n===i)"
+    ";el('v-'+key).classList.toggle('on',n===i);\n}\nif(n===2){lastLens=Date.now();showLens(null);readLens();}\nif(n===3){lastColor=Date.now();offline=true"
+    ";buttons();refreshColor(true);}\nif(n===4){quickAt=0;readLive();tickClock();chart();}\nreturn true;\n};\n})();\n;\n;const galleryPro = (() => {\nconst"
+    " storage = 'zvp_gallery_marks_v2';\nconst marks = new Map(Object.entries(loadMap(storage)));\nconst scanned = new Map(), failures = new Map();\nconst "
+    "key = it => JSON.stringify([it.path,it.size,it.date,it.time]);\nconst stars = ['0 ★','1 ★','2 ★','3 ★','4 ★','5 ★'];\nconst colors = ['Nhãn','Đỏ','Vàn"
+    "g','Lục','Lam','Tím'];\nconst fields = ['gp-rating','gp-color','gp-iso','gp-lens'].map(el);\nfunction options(select, labels, title) {\nif(title) sele"
+    "ct.add(new Option(title,''));\nlabels.forEach((label,i) => select.add(new Option(label,String(i))));\n}\noptions(fields[0], stars, 'Mọi mức sao');\nop"
+    "tions(fields[1], ['Không nhãn',...colors.slice(1)], 'Mọi màu');\nfunction mark(it) {\nconst m = marks.get(key(it));\nreturn Array.isArray(m) && stars["
+    "m[0]] && colors[m[1]] \? m : [0,0];\n}\nfunction editor(it) {\nconst row = document.createElement('div');\nrow.className = 'gp-edit';\nrow.onclick = e"
+    " => e.stopPropagation();\nconst values = mark(it);\n[stars,colors].forEach((labels,i) => {\nconst s = document.createElement('select');\ns.className ="
+    " i \? 'gp-label' : 'gp-stars';\ns.setAttribute('aria-label',(i\?'Nhãn màu ':'Số sao ')+it.name);\noptions(s,labels);\ns.value = s.dataset.level = Stri"
+    "ng(values[i]);\ns.onchange = () => {\nconst next = mark(it).slice();\nnext[i] = Number(s.value);\nif(next[0] || next[1]) marks.set(key(it),next); else"
+    " marks.delete(key(it));\ntry { localStorage.setItem(storage,JSON.stringify(Object.fromEntries(marks))); }\ncatch { toast('Không thể lưu lâu dài. Chỉ g"
+    "iữ trong phiên này.'); }\ns.dataset.level = s.value;\nif(fields[i].value || ['rating','label'].includes(el('sort-sel').value)) applyFilters();\n};\nro"
+    "w.appendChild(s);\n});\nreturn row;\n}\nfunction filter() {\nconst [rating,color,iso,lens] = fields.map(s => s.value);\nel('gp-active').textContent = "
+    "fields.filter(s => s.value).map(s => s.selectedOptions[0].text).join(' · ');\nreturn it => {\nconst [r,c] = mark(it), ex = scanned.get(key(it));\nretu"
+    "rn (!rating || r===Number(rating)) && (!color || c===Number(color)) &&\n(!iso || ex\?.iso===iso) && (!lens || ex\?.lens===lens);\n};\n}\nfunction sort"
+    "(list,mode) {\nconst rank = it => mode==='rating' \? -mark(it)[0] : mark(it)[1] || 6;\nlist.sort((a,b) => rank(a)-rank(b) || a.name.localeCompare(b.na"
+    "me));\n}\nfunction reset() { fields.forEach(s => s.value=''); applyFilters(); }\nasync function readPrefix(it,signal) {\nconst res = await cameraFetch"
+    "('/api/file\?path='+encodeURIComponent(it.path),{\nheaders:{Range:'bytes=0-65535'},signal\n});\nconst reader = res.body.getReader(), bytes = new Uint8"
+    "Array(65536);\nlet n = 0;\ntry {\nif(res.status!==206 && !(Number(res.headers.get('Content-Length'))>0 && Number(res.headers.get('Content-Length'))<=b"
+    "ytes.length)) throw Error('Range');\nwhile(n<bytes.length){\nconst {done,value} = await reader.read();\nif(done) break;\nconst part = value.subarray(0"
+    ",bytes.length-n);\nbytes.set(part,n); n+=part.length;\n}\nreturn parseExif(bytes.buffer.slice(0,n));\n} finally { await reader.cancel().catch(()=>{});"
+    " }\n}\nlet scanning = null;\nasync function scan() {\nif(scanning){ scanning.abort(); return; }\nconst list = viewList.filter(it => ['jpg','arw'].incl"
+    "udes(it.kind) && !scanned.has(key(it))).slice(0,24);\nconst btn = el('gp-scan'), status = el('gp-status'), title = btn.textContent;\nif(!list.length){"
+    "status.textContent='Không còn ảnh mới trong kết quả này.';return;}\nscanning = new AbortController();\nconst timer = setTimeout(()=>scanning.abort(),3"
+    "0000);\nbtn.textContent = 'Dừng quét';\nlet count=0, errors=0, found=0;\ntry {\nfor(const it of list){\nif(scanning.signal.aborted) break;\nstatus.tex"
+    "tContent = `Quét ${++count}/${list.length}`;\ntry {\nconst ex = await readPrefix(it,scanning.signal);\nscanned.set(key(it),ex);\nif(ex\?.iso || ex\?.l"
+    "ens) found++;\n[ex\?.iso,ex\?.lens].forEach((v,i) => {\nconst s = fields[2+i];\nif(v && !Array.from(s.options).some(o=>o.value===v)) s.add(new Option("
+    "v,v));\n});\n} catch { if(!scanning.signal.aborted){errors++;} }\n}\nstatus.textContent = (scanning.signal.aborted\?'Đã dừng · ':'')+`${found}/${count"
+    "} có ISO hoặc ống kính · ${errors} lỗi`;\napplyFilters();\n} finally { clearTimeout(timer); scanning=null; btn.textContent=title; }\n}\nfunction panes"
+    "(n) {\nconst grid = el('cmp-mod').querySelector('.cmp-grid');\nel('gp-title').textContent = `So sánh ${n} ảnh HD · Chạm để phóng 2.2×`;\ngrid.classLis"
+    "t.toggle('gp-many',n>2);\nwhile(grid.children.length>n) grid.lastElementChild.remove();\nwhile(grid.children.length<n){\nconst i = grid.children.lengt"
+    "h, pane = grid.firstElementChild.cloneNode(true);\npane.querySelectorAll('[id]').forEach(node => node.id=node.id.replace(/-0$/,'-'+i));\npane.querySel"
+    "ector('button').onclick = () => cmpFav(i);\ngrid.appendChild(pane);\n}\n}\nasync function writer(root,it,byDate,signal) {\nconst day = /^\\d{4}-\\d{2}"
+    "-\\d{2}$/.test(it.date) \? it.date : 'Khac';\nconst dir = byDate \? await root.getDirectoryHandle(day,{create:true}) : root;\nconst name = it.name.rep"
+    "lace(/[\\\\/:*\?\"<>|\\x00-\\x1f]/g,'_').replace(/[. ]+$/,'') || 'media';\nconst dot = name.lastIndexOf('.'), base = dot>0 \? name.slice(0,dot) : name"
+    ", ext=name.slice(base.length);\nfor(let i=0;i<1000;i++){\nif(signal.aborted) throw Error('Đã hủy');\nconst candidate = i \? `${base} (${i})${ext}` : n"
+    "ame;\ntry { await dir.getFileHandle(candidate); continue; }\ncatch(e){ if(e.name==='TypeMismatchError') continue; if(e.name!=='NotFoundError') throw e"
+    "; }\nconst handle = await dir.getFileHandle(candidate,{create:true});\nconst stream = await handle.createWritable({mode:'exclusive'});\ntry {\nif(!(aw"
+    "ait handle.getFile()).size && !signal.aborted) return stream;\n} catch(err) { await stream.abort(); throw err; }\nawait stream.abort();\n}\nthrow Erro"
+    "r('Quá nhiều tên trùng');\n}\nfunction failure(it,failed) {\nif(failed) failures.set(key(it),it); else failures.delete(key(it));\nconst btn = el('gp-r"
+    "etry');\nbtn.hidden = !failures.size;\nbtn.textContent = `Thử lại (${failures.size})`;\n}\nfunction retry() { if(failures.size) dlSel(Array.from(failu"
+    "res.values())); }\nreturn {editor,filter,sort,reset,scan,panes,writer,failure,retry};\n})();</script></body></html>"
 #else
     "<!DOCTYPE html><html lang=\""
     ZVP_WEB_ACTIVE_HTML_LANG
@@ -1240,72 +1258,76 @@ static const char g_zvp_share_index_html[] =
     "ll',this)\"><b data-t=\"filter.all\"></b><i class=\"cnt\" id=\"n-all\"></i></button><button class=\"chip\" id=\"c-jpg\" onclick=\"Z.setF('jpg',this)\""
     "><b>JPG</b><i class=\"cnt\" id=\"n-jpg\"></i></button><button class=\"chip\" id=\"c-arw\" onclick=\"Z.setF('arw',this)\"><b>ARW</b><i class=\"cnt\" id"
     "=\"n-arw\"></i></button><button class=\"chip\" id=\"c-mp4\" onclick=\"Z.setF('mp4',this)\"><b>MP4</b><i class=\"cnt\" id=\"n-mp4\"></i></button><butto"
-    "n class=\"chip\" id=\"c-sd\" onclick=\"Z.openSdMode(this)\"><b data-t=\"filter.sd\"></b></button></div></div><div class=\"bar-fix\"><button class=\"bt"
-    "n sm ico\" id=\"btn-refresh\" data-tt=\"bar.refresh\" onclick=\"Z.refreshCur()\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"t"
-    "rue\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M20 11a8 8 0 1 0-.7 4.2\"/><path d=\"M20 4.5V11h-6\""
-    "/></svg><span class=\"lbl\" data-t=\"bar.refresh\"></span></button><button class=\"btn sm ico\" id=\"btn-all\" data-tt=\"bar.selectAll\" onclick=\"Z.t"
-    "oggleAll()\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" strok"
-    "e-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><path d=\"M7.8 12.2l2.8 2.8 5.6-5.6\"/></"
-    "svg><span class=\"lbl\" data-t=\"bar.selectAll\"></span></button></div></div><div id=\"v-grid-wrap\"><div class=\"barwrap sub\"><div class=\"subbar\">"
-    "<select class=\"sel-in\" id=\"date-sel\" onchange=\"Z.setDate(this.value)\"></select><button class=\"chip on sm\" id=\"btn-grp\" data-t=\"group.byDate"
-    "\" onclick=\"Z.toggleGrp()\"></button></div><div class=\"bar-fix\"><div class=\"dens\" id=\"dens\"><button class=\"dn\" data-d=\"l\" onclick=\"Z.setDe"
-    "ns('l')\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\"><rect x=\"3.0\" y=\"3.0\" width=\"18.0\" height=\"18.0\" rx=\"1.2"
-    "\" fill=\"currentColor\"/></svg></button><button class=\"dn on\" data-d=\"m\" onclick=\"Z.setDens('m')\"><svg viewBox=\"0 0 24 24\" width=\"15\" heigh"
-    "t=\"15\" aria-hidden=\"true\"><rect x=\"1.6\" y=\"1.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"13.6\" y=\"1.6\" widt"
-    "h=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"1.6\" y=\"13.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><"
-    "rect x=\"13.6\" y=\"13.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/></svg></button><button class=\"dn\" data-d=\"s\" onclick=\"Z"
-    ".setDens('s')\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\"><rect x=\"1.0\" y=\"1.0\" width=\"6.0\" height=\"6.0\" rx=\""
-    "1.2\" fill=\"currentColor\"/><rect x=\"9.0\" y=\"1.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"1.0\" width"
-    "=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"1.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><re"
-    "ct x=\"9.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2"
-    "\" fill=\"currentColor\"/><rect x=\"1.0\" y=\"17.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"9.0\" y=\"17.0\" width=\""
-    "6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"17.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/></sv"
-    "g></button></div></div></div><div id=\"gal-body\"></div><div class=\"more-wrap\"><button class=\"btn\" id=\"btn-more\" onclick=\"Z.loadMore()\" style="
-    "\"display:none\"></button></div><div class=\"endline\" id=\"endline\" style=\"display:none\" data-t=\"grid.end\"></div></div><div id=\"v-fs\" style=\""
-    "display:none\"><div class=\"fsbar\"><button class=\"btn sm\" id=\"fs-up\" data-t=\"fs.up\" onclick=\"Z.fsUp()\"></button><div class=\"chips\" id=\"fs-"
-    "drives\"></div><div class=\"fspath\" id=\"fs-path\">A:/</div></div><div class=\"fslist\" id=\"fs-list\"></div></div></main><section id=\"v-cfg\" class"
-    "=\"panel\"><div class=\"card\"><h3 data-t=\"cfg.wifi.title\"></h3><div class=\"row\"><label data-t=\"cfg.wifi.mode\"></label><select id=\"wifi_mode\">"
-    "<option value=\"0\" data-t=\"cfg.wifi.ap\"></option><option value=\"1\" data-t=\"cfg.wifi.sta\"></option></select></div><div class=\"row\"><label data"
-    "-t=\"cfg.ap.ssid\"></label><input id=\"ap_ssid\" autocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"row\"><label data-t=\"cfg.ap.pass\"></"
-    "label><div class=\"pw\"><input id=\"ap_pass\" type=\"password\" autocapitalize=\"off\" autocomplete=\"off\"><button class=\"eye\" onclick=\"Z.eye('ap_"
-    "pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M1.6 12S5.3 5.6 12 5.6 22.4 12 22.4 12 18.7 18.4 12"
-    " 18.4 1.6 12 1.6 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\" fill=\"none\" stroke=\"curren"
-    "tColor\" stroke-width=\"1.8\"/></svg></button></div></div><div class=\"row\"><label data-t=\"cfg.ap.channel\"></label><select id=\"ap_channel\"><optio"
-    "n value=\"149\">Ch.149 &middot; 5GHz</option><option value=\"153\">Ch.153 &middot; 5GHz</option><option value=\"157\">Ch.157 &middot; 5GHz</option><op"
-    "tion value=\"161\">Ch.161 &middot; 5GHz</option><option value=\"165\">Ch.165 &middot; 5GHz</option><option value=\"36\">Ch.36 &middot; 5GHz</option><o"
-    "ption value=\"40\">Ch.40 &middot; 5GHz</option><option value=\"44\">Ch.44 &middot; 5GHz</option><option value=\"48\">Ch.48 &middot; 5GHz</option><opti"
-    "on value=\"6\">Ch.6 &middot; 2.4GHz</option><option value=\"1\">Ch.1 &middot; 2.4GHz</option><option value=\"11\">Ch.11 &middot; 2.4GHz</option></sele"
-    "ct></div><div class=\"row\"><label data-t=\"cfg.sta.ssid\"></label><input id=\"sta_ssid\" data-tp=\"cfg.sta.ssid.ph\" autocapitalize=\"off\" autocompl"
-    "ete=\"off\"></div><div class=\"row\"><label data-t=\"cfg.sta.pass\"></label><div class=\"pw\"><input id=\"sta_pass\" type=\"password\" data-tp=\"cfg.s"
-    "ta.pass.ph\" autocapitalize=\"off\" autocomplete=\"off\"><button class=\"eye\" onclick=\"Z.eye('sta_pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"1"
+    "n class=\"chip\" id=\"c-double\" onclick=\"Z.setF('double',this)\"><b data-t=\"filter.double\"></b><i class=\"cnt\" id=\"n-double\"></i></button><butt"
+    "on class=\"chip\" id=\"c-live\" onclick=\"Z.setF('live',this)\"><b data-t=\"filter.live\"></b><i class=\"cnt\" id=\"n-live\"></i></button><button clas"
+    "s=\"chip\" id=\"c-beauty\" onclick=\"Z.setF('beauty',this)\"><b data-t=\"filter.beauty\"></b><i class=\"cnt\" id=\"n-beauty\"></i></button><button cla"
+    "ss=\"chip\" id=\"c-sd\" onclick=\"Z.openSdMode(this)\"><b data-t=\"filter.sd\"></b></button></div></div><div class=\"bar-fix\"><button class=\"btn sm "
+    "ico\" id=\"btn-refresh\" data-tt=\"bar.refresh\" onclick=\"Z.refreshCur()\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\""
+    " fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M20 11a8 8 0 1 0-.7 4.2\"/><path d=\"M20 4.5V11h-6\"/></s"
+    "vg><span class=\"lbl\" data-t=\"bar.refresh\"></span></button><button class=\"btn sm ico\" id=\"btn-all\" data-tt=\"bar.selectAll\" onclick=\"Z.toggle"
+    "All()\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-lin"
+    "ecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"4\"/><path d=\"M7.8 12.2l2.8 2.8 5.6-5.6\"/></svg><"
+    "span class=\"lbl\" data-t=\"bar.selectAll\"></span></button></div></div><div id=\"v-grid-wrap\"><div class=\"barwrap sub\"><div class=\"subbar\"><sele"
+    "ct class=\"sel-in\" id=\"date-sel\" onchange=\"Z.setDate(this.value)\"></select><button class=\"chip on sm\" id=\"btn-grp\" data-t=\"group.byDate\" on"
+    "click=\"Z.toggleGrp()\"></button></div><div class=\"bar-fix\"><div class=\"dens\" id=\"dens\"><button class=\"dn\" data-d=\"l\" onclick=\"Z.setDens('l"
+    "')\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\"><rect x=\"3.0\" y=\"3.0\" width=\"18.0\" height=\"18.0\" rx=\"1.2\" fi"
+    "ll=\"currentColor\"/></svg></button><button class=\"dn on\" data-d=\"m\" onclick=\"Z.setDens('m')\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"1"
+    "5\" aria-hidden=\"true\"><rect x=\"1.6\" y=\"1.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"13.6\" y=\"1.6\" width=\"8"
+    ".8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"1.6\" y=\"13.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/><rect "
+    "x=\"13.6\" y=\"13.6\" width=\"8.8\" height=\"8.8\" rx=\"1.2\" fill=\"currentColor\"/></svg></button><button class=\"dn\" data-d=\"s\" onclick=\"Z.setD"
+    "ens('s')\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\"><rect x=\"1.0\" y=\"1.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\""
+    " fill=\"currentColor\"/><rect x=\"9.0\" y=\"1.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"1.0\" width=\"6."
+    "0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"1.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x="
+    "\"9.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"9.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fi"
+    "ll=\"currentColor\"/><rect x=\"1.0\" y=\"17.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"9.0\" y=\"17.0\" width=\"6.0\""
+    " height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/><rect x=\"17.0\" y=\"17.0\" width=\"6.0\" height=\"6.0\" rx=\"1.2\" fill=\"currentColor\"/></svg></b"
+    "utton></div></div></div><div id=\"gal-body\"></div><div class=\"more-wrap\"><button class=\"btn\" id=\"btn-more\" onclick=\"Z.loadMore()\" style=\"dis"
+    "play:none\"></button></div><div class=\"endline\" id=\"endline\" style=\"display:none\" data-t=\"grid.end\"></div></div><div id=\"v-fs\" style=\"displ"
+    "ay:none\"><div class=\"fsbar\"><button class=\"btn sm\" id=\"fs-up\" data-t=\"fs.up\" onclick=\"Z.fsUp()\"></button><div class=\"chips\" id=\"fs-drive"
+    "s\"></div><div class=\"fspath\" id=\"fs-path\">A:/</div></div><div class=\"fslist\" id=\"fs-list\"></div></div></main><section id=\"v-cfg\" class=\"pa"
+    "nel\"><div class=\"card\"><h3 data-t=\"cfg.wifi.title\"></h3><div class=\"sw\"><span data-t=\"cfg.autoStart\"></span><input type=\"checkbox\" id=\"aut"
+    "o_start\"></div><div class=\"row\"><label data-t=\"cfg.wifi.mode\"></label><select id=\"wifi_mode\"><option value=\"0\" data-t=\"cfg.wifi.ap\"></optio"
+    "n><option value=\"1\" data-t=\"cfg.wifi.sta\"></option></select></div><div class=\"row\"><label data-t=\"cfg.ap.ssid\"></label><input id=\"ap_ssid\" a"
+    "utocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"row\"><label data-t=\"cfg.ap.pass\"></label><div class=\"pw\"><input id=\"ap_pass\" type"
+    "=\"password\" autocapitalize=\"off\" autocomplete=\"off\"><button class=\"eye\" onclick=\"Z.eye('ap_pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"1"
     "6\" height=\"16\" aria-hidden=\"true\"><path d=\"M1.6 12S5.3 5.6 12 5.6 22.4 12 22.4 12 18.7 18.4 12 18.4 1.6 12 1.6 12z\" fill=\"none\" stroke=\"curr"
     "entColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button></di"
-    "v></div><div class=\"row\"><label data-t=\"cfg.pin.label\"></label><input id=\"http_pin\" inputmode=\"numeric\" maxlength=\"6\" pattern=\"[0-9]*\" dat"
-    "a-tp=\"cfg.pin.ph\" autocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"hint\" data-t=\"cfg.pin.hint\"></div></div><div class=\"card\"><h3 "
-    "data-t=\"cfg.ftp.title\"></h3><div class=\"sw\"><span data-t=\"cfg.ftp.enable\"></span><input type=\"checkbox\" id=\"ftp_enabled\"></div><div class=\""
-    "sw\"><span data-t=\"cfg.ftp.auto\"></span><input type=\"checkbox\" id=\"ftp_auto_push\"></div><div class=\"sw\"><span data-t=\"cfg.ftp.raw\"></span><i"
-    "nput type=\"checkbox\" id=\"ftp_include_raw\"></div><div class=\"row\"><label data-t=\"cfg.ftp.url\"></label><div class=\"inline\"><input id=\"ftp_url"
-    "\" placeholder=\"ftp://192.168.x.x:2121\" autocapitalize=\"off\" autocomplete=\"off\"><button class=\"btn sm\" type=\"button\" data-t=\"cfg.ftp.fillIp"
-    "\" onclick=\"Z.fillMyIp()\"></button></div></div><div class=\"row\"><label data-t=\"cfg.ftp.user\"></label><input id=\"ftp_user\" autocapitalize=\"off"
-    "\" autocomplete=\"off\"></div><div class=\"row\"><label data-t=\"cfg.ftp.pass\"></label><div class=\"pw\"><input id=\"ftp_pass\" type=\"password\" aut"
-    "ocapitalize=\"off\" autocomplete=\"off\"><button class=\"eye\" onclick=\"Z.eye('ftp_pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\""
-    " aria-hidden=\"true\"><path d=\"M1.6 12S5.3 5.6 12 5.6 22.4 12 22.4 12 18.7 18.4 12 18.4 1.6 12 1.6 12z\" fill=\"none\" stroke=\"currentColor\" stroke"
-    "-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"3.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button></div></div><div clas"
-    "s=\"row\"><label data-t=\"cfg.ftp.dir\"></label><input id=\"ftp_remote_dir\" placeholder=\"/DCIM\" autocapitalize=\"off\" autocomplete=\"off\"></div><"
-    "div class=\"ftp-st\" id=\"ftp-st\"></div><button class=\"btn wide\" data-t=\"cfg.ftp.pushNow\" onclick=\"Z.pushPending()\"></button></div><div class=\""
-    "cfg-foot\"><button class=\"btn pri\" data-t=\"cfg.save\" onclick=\"Z.saveCfg(false)\"></button><button class=\"btn ok\" data-t=\"cfg.saveApply\" oncli"
-    "ck=\"Z.saveCfg(true)\"></button></div></section><div class=\"dock\" id=\"dock\"><span id=\"sel-cnt\"></span><div class=\"dock-act\"><button class=\"bt"
-    "n sm\" data-t=\"sel.cancel\" onclick=\"Z.clearSel()\"></button><button class=\"btn sm ok\" data-t=\"sel.push\" onclick=\"Z.pushSel()\"></button><butto"
-    "n class=\"btn sm pri\" data-t=\"sel.download\" onclick=\"Z.dlSel()\"></button></div></div><div class=\"modal\" id=\"mod\" onclick=\"if(event.target==="
-    "this)Z.closeMod()\"><button class=\"nav prev\" id=\"mod-prev\" onclick=\"Z.modStep(-1)\">&#10094;</button><button class=\"nav next\" id=\"mod-next\" o"
-    "nclick=\"Z.modStep(1)\">&#10095;</button><div class=\"mod-stage\" id=\"mod-stage\"><img id=\"mod-img\" alt=\"\"><video id=\"mod-vid\" controls playsin"
-    "line preload=\"metadata\" style=\"display:none\"></video></div><div class=\"mbar\"><div class=\"mod-name\" id=\"mod-name\"></div><div class=\"mod-act\""
-    "><a class=\"btn sm\" id=\"mod-dl\" download data-t=\"lb.download\"></a><button class=\"btn sm\" data-t=\"lb.close\" onclick=\"Z.closeMod()\"></button>"
-    "</div></div></div><div class=\"modal choice\" id=\"dl-choice\" onclick=\"if(event.target===this)Z.closeDlChoice()\"><div class=\"choice-box\"><div cla"
-    "ss=\"choice-ttl\" data-t=\"dl.title\"></div><div class=\"choice-sub\" id=\"dl-sub\"></div><button class=\"btn wide pri\" id=\"dl-zip\" data-t=\"dl.zip"
-    "\" onclick=\"Z.chooseDl('zip')\"></button><button class=\"btn wide\" id=\"dl-each\" data-t=\"dl.each\" onclick=\"Z.chooseDl('each')\"></button><button"
-    " class=\"btn wide\" id=\"dl-cancel\" data-t=\"dl.cancel\" onclick=\"Z.closeDlChoice()\"></button></div></div><div class=\"toast\" id=\"toast\"></div><"
-    "div class=\"busy\" id=\"busy\"><div class=\"spin\"></div><div id=\"busy-txt\"></div></div><script>"
+    "v></div><div class=\"row\"><label data-t=\"cfg.ap.channel\"></label><select id=\"ap_channel\"><option value=\"149\">Ch.149 &middot; 5GHz</option><opti"
+    "on value=\"153\">Ch.153 &middot; 5GHz</option><option value=\"157\">Ch.157 &middot; 5GHz</option><option value=\"161\">Ch.161 &middot; 5GHz</option><o"
+    "ption value=\"165\">Ch.165 &middot; 5GHz</option><option value=\"36\">Ch.36 &middot; 5GHz</option><option value=\"40\">Ch.40 &middot; 5GHz</option><op"
+    "tion value=\"44\">Ch.44 &middot; 5GHz</option><option value=\"48\">Ch.48 &middot; 5GHz</option><option value=\"6\">Ch.6 &middot; 2.4GHz</option><optio"
+    "n value=\"1\">Ch.1 &middot; 2.4GHz</option><option value=\"11\">Ch.11 &middot; 2.4GHz</option></select></div><div class=\"row\"><label data-t=\"cfg.st"
+    "a.ssid\"></label><input id=\"sta_ssid\" data-tp=\"cfg.sta.ssid.ph\" autocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"row\"><label data-t"
+    "=\"cfg.sta.pass\"></label><div class=\"pw\"><input id=\"sta_pass\" type=\"password\" data-tp=\"cfg.sta.pass.ph\" autocapitalize=\"off\" autocomplete=\""
+    "off\"><button class=\"eye\" onclick=\"Z.eye('sta_pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M1"
+    ".6 12S5.3 5.6 12 5.6 22.4 12 22.4 12 18.7 18.4 12 18.4 1.6 12 1.6 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" "
+    "cy=\"12\" r=\"3.1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button></div></div><div class=\"row\"><label data-t=\"cfg.pin."
+    "label\"></label><input id=\"http_pin\" inputmode=\"numeric\" maxlength=\"6\" pattern=\"[0-9]*\" data-tp=\"cfg.pin.ph\" autocapitalize=\"off\" autocomp"
+    "lete=\"off\"></div><div class=\"hint\" data-t=\"cfg.pin.hint\"></div></div><div class=\"card\"><h3 data-t=\"cfg.ftp.title\"></h3><div class=\"sw\"><sp"
+    "an data-t=\"cfg.ftp.enable\"></span><input type=\"checkbox\" id=\"ftp_enabled\"></div><div class=\"sw\"><span data-t=\"cfg.ftp.auto\"></span><input ty"
+    "pe=\"checkbox\" id=\"ftp_auto_push\"></div><div class=\"sw\"><span data-t=\"cfg.ftp.raw\"></span><input type=\"checkbox\" id=\"ftp_include_raw\"></div"
+    "><div class=\"row\"><label data-t=\"cfg.ftp.url\"></label><div class=\"inline\"><input id=\"ftp_url\" placeholder=\"ftp://192.168.x.x:2121\" autocapit"
+    "alize=\"off\" autocomplete=\"off\"><button class=\"btn sm\" type=\"button\" data-t=\"cfg.ftp.fillIp\" onclick=\"Z.fillMyIp()\"></button></div></div><d"
+    "iv class=\"row\"><label data-t=\"cfg.ftp.user\"></label><input id=\"ftp_user\" autocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"row\"><l"
+    "abel data-t=\"cfg.ftp.pass\"></label><div class=\"pw\"><input id=\"ftp_pass\" type=\"password\" autocapitalize=\"off\" autocomplete=\"off\"><button cl"
+    "ass=\"eye\" onclick=\"Z.eye('ftp_pass',this)\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M1.6 12S5.3 5.6 12"
+    " 5.6 22.4 12 22.4 12 18.7 18.4 12 18.4 1.6 12 1.6 12z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"3."
+    "1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/></svg></button></div></div><div class=\"row\"><label data-t=\"cfg.ftp.dir\"></label><i"
+    "nput id=\"ftp_remote_dir\" placeholder=\"/DCIM\" autocapitalize=\"off\" autocomplete=\"off\"></div><div class=\"ftp-st\" id=\"ftp-st\"></div><button c"
+    "lass=\"btn wide\" data-t=\"cfg.ftp.pushNow\" onclick=\"Z.pushPending()\"></button></div><div class=\"cfg-foot\"><button class=\"btn pri\" data-t=\"cfg"
+    ".save\" onclick=\"Z.saveCfg(false)\"></button><button class=\"btn ok\" data-t=\"cfg.saveApply\" onclick=\"Z.saveCfg(true)\"></button></div></section><"
+    "div class=\"dock\" id=\"dock\"><span id=\"sel-cnt\"></span><div class=\"dock-act\"><button class=\"btn sm\" data-t=\"sel.cancel\" onclick=\"Z.clearSel"
+    "()\"></button><button class=\"btn sm ok\" data-t=\"sel.push\" onclick=\"Z.pushSel()\"></button><button class=\"btn sm pri\" data-t=\"sel.download\" on"
+    "click=\"Z.dlSel()\"></button></div></div><div class=\"modal\" id=\"mod\" onclick=\"if(event.target===this)Z.closeMod()\"><button class=\"nav prev\" id"
+    "=\"mod-prev\" onclick=\"Z.modStep(-1)\">&#10094;</button><button class=\"nav next\" id=\"mod-next\" onclick=\"Z.modStep(1)\">&#10095;</button><div cla"
+    "ss=\"mod-stage\" id=\"mod-stage\"><img id=\"mod-img\" alt=\"\"><video id=\"mod-vid\" controls playsinline preload=\"metadata\" style=\"display:none\">"
+    "</video></div><div class=\"mbar\"><div class=\"mod-name\" id=\"mod-name\"></div><div class=\"mod-act\"><a class=\"btn sm\" id=\"mod-dl\" download data"
+    "-t=\"lb.download\"></a><button class=\"btn sm\" data-t=\"lb.close\" onclick=\"Z.closeMod()\"></button></div></div></div><div class=\"modal choice\" id"
+    "=\"dl-choice\" onclick=\"if(event.target===this)Z.closeDlChoice()\"><div class=\"choice-box\"><div class=\"choice-ttl\" data-t=\"dl.title\"></div><div"
+    " class=\"choice-sub\" id=\"dl-sub\"></div><button class=\"btn wide pri\" id=\"dl-zip\" data-t=\"dl.zip\" onclick=\"Z.chooseDl('zip')\"></button><butto"
+    "n class=\"btn wide\" id=\"dl-each\" data-t=\"dl.each\" onclick=\"Z.chooseDl('each')\"></button><button class=\"btn wide\" id=\"dl-cancel\" data-t=\"dl"
+    ".cancel\" onclick=\"Z.closeDlChoice()\"></button></div></div><div class=\"toast\" id=\"toast\"></div><div class=\"busy\" id=\"busy\"><div class=\"spin"
+    "\"></div><div id=\"busy-txt\"></div></div><script>"
     "window.ZVP_I18N=" ZVP_WEB_ACTIVE_DICT ";"
     "</script><script>(function (global) {\n'use strict';\nvar LS = {\ntheme: 'zvp.theme', dens: 'zvp.dens', grp: 'zvp.grp'\n};\nvar PAGE = 48;\nvar S = {\n"
     "flt: 'all', dateFlt: '', grpDate: 1, dens: 'm',\noff: 0, items: [], fltTotal: 0, gen: Date.now(),\ngalSel: {}, sdSel: {}, sdMode: 0,\nfsPath: 'A:/', f"
@@ -1326,202 +1348,208 @@ static const char g_zvp_share_index_html[] =
     "= +b || 0;\nif (b >= 1048576) return (b / 1048576).toFixed(1) + ' MB';\nif (b >= 1024) return Math.round(b / 1024) + ' KB';\nreturn b + ' B';\n}\nvar "
     "toastTmr = null;\nfunction toast(m) {\nvar t = $('toast'); t.textContent = m; t.className = 'toast on';\nif (toastTmr) clearTimeout(toastTmr);\ntoastT"
     "mr = setTimeout(function () { t.className = 'toast'; }, 2600);\n}\nfunction busy(on, txt) {\n$('busy').className = 'busy' + (on \? ' on' : '');\n$('bu"
-    "sy-txt').textContent = txt || '';\n}\nfunction origUrl(p) { return '/api/file\?path=' + enc(p); }\nfunction dlUrl(p) { return '/api/file\?dl=1&path=' "
-    "+ enc(p); }\nfunction thumbUrl(p, sz, prev) {\nreturn '/api/thumb\?' + (prev \? 'preview=1&' : '') + 'path=' + enc(p) + '&v=' + (sz || 0) + '_' + S.ge"
-    "n;\n}\nfunction applyTheme(t) {\ndocument.documentElement.setAttribute('data-theme', t);\nvar b = $('btn-theme');\nif (b) b.setAttribute('data-mode', "
-    "t);\n}\nfunction cycleTheme() {\nvar cur = document.documentElement.getAttribute('data-theme') || 'auto';\nvar nxt = cur === 'auto' \? 'dark' : (cur ="
-    "== 'dark' \? 'light' : 'auto');\napplyTheme(nxt); store(LS.theme, nxt); toast(T('toast.theme.' + nxt));\n}\nfunction swTab(n) {\n$('v-gal').style.disp"
-    "lay = n \? 'none' : 'block';\n$('v-cfg').className = 'panel' + (n \? ' on' : '');\n$('t-gal').className = 'tab' + (n \? '' : ' on');\n$('t-cfg').class"
-    "Name = 'tab' + (n \? ' on' : '');\nif (n) { loadCfg(); pollFtp(); }\n}\nfunction updateStatline() {\nfetch('/api/status', { cache: 'no-store' }).then("
-    "res).then(function (s) {\nvar el = $('statline'); if (!el) return;\nvar bits = [];\nif (s.ssid) bits.push(s.ssid);\nif (s.ip) bits.push(s.ip);\nbits.p"
-    "ush(T('stat.media', { n: s.media_total, j: s.media_jpg, a: s.media_arw, v: s.media_mp4 }));\nel.innerHTML = '';\nvar b = document.createElement('b');\n"
-    "b.textContent = s.http_running \? T('stat.online') : T('stat.offline');\nel.appendChild(b);\nel.appendChild(document.createTextNode(' \\u00B7 ' + bits"
-    ".join(' \\u00B7 ')));\n}).catch(function () { /* status line is cosmetic */ });\n}\nfunction resetGal() {\nS.off = 0; S.items = []; S.loadedOnce = 0; "
-    "S.lastGrpDate = null; S.lastGrid = null;\n$('gal-body').innerHTML = ''; $('endline').style.display = 'none';\n}\nfunction setF(f, el) {\nS.sdMode = 0;"
-    " S.flt = f; S.dateFlt = '';\nvar ds = $('date-sel'); if (ds) ds.value = '';\nS.gen = Date.now();\neach(document.querySelectorAll('#kind-chips .chip'),"
-    " function (c) { c.className = 'chip'; });\nif (el) el.className = 'chip on';\n$('v-grid-wrap').style.display = 'block';\n$('v-fs').style.display = 'no"
-    "ne';\nresetGal(); renderSel(); loadMore();\n}\nfunction setDate(v) { S.dateFlt = v || ''; resetGal(); loadMore(); }\nfunction toggleGrp() {\nS.grpDate"
-    " = S.grpDate \? 0 : 1;\nstore(LS.grp, String(S.grpDate));\nvar b = $('btn-grp');\nb.className = 'chip sm' + (S.grpDate \? ' on' : '');\nb.textContent "
-    "= T(S.grpDate \? 'group.byDate' : 'group.flat');\nrerenderGal();\n}\nfunction setDens(d) {\nS.dens = d; store(LS.dens, d);\neach(document.querySelecto"
-    "rAll('#dens .dn'), function (b) {\nb.className = 'dn' + (b.getAttribute('data-d') === d \? ' on' : '');\n});\neach(document.querySelectorAll('.grid'),"
-    " function (g) { g.className = 'grid ' + d; });\n}\nfunction visibleItems() { return S.items; }\nfunction mkCard(it, eager) {\nvar div = document.creat"
-    "eElement('div');\ndiv.className = 'item' + (S.galSel[it.path] \? ' sel' : '');\ndiv.setAttribute('data-path', it.path);\ndiv.setAttribute('data-kind',"
-    " it.kind);\nvar bd = document.createElement('span');\nbd.className = 'badge'; bd.textContent = it.kind; div.appendChild(bd);\nvar ck = document.create"
-    "Element('div');\nck.className = 'chk'; ck.textContent = '\\u2713';\nck.onclick = function (e) { e.stopPropagation(); togglePick(S.galSel, it.path); };"
-    "\ndiv.appendChild(ck);\nvar tw = document.createElement('div');\ntw.className = 'twrap';\ntw.onclick = function () { openMod(it); };\nvar ph = documen"
-    "t.createElement('div'); ph.className = 'ph'; tw.appendChild(ph);\nvar im = document.createElement('img');\nim.className = 'thumb'; im.loading = eager "
-    "\? 'eager' : 'lazy'; im.decoding = 'async'; im.alt = it.name;\nim.onload = function () { im.className = 'thumb rdy'; if (ph.parentNode) ph.parentNode."
-    "removeChild(ph); };\nim.onerror = function () { if (ph.parentNode) ph.parentNode.removeChild(ph); };\nim.src = thumbUrl(it.path, it.size, 0);\ntw.appe"
-    "ndChild(im);\nif (it.kind === 'mp4') { var pl = document.createElement('div'); pl.className = 'play'; pl.textContent = '\\u25B6'; tw.appendChild(pl); "
-    "}\ndiv.appendChild(tw);\nvar mt = document.createElement('div'); mt.className = 'meta';\nvar nm = document.createElement('span'); nm.className = 'nm';"
-    " nm.textContent = it.name; mt.appendChild(nm);\nvar sz = document.createElement('span'); sz.textContent = fmtSz(it.size); mt.appendChild(sz);\ndiv.app"
-    "endChild(mt);\nreturn div;\n}\nfunction newGrid() {\nvar g = document.createElement('div');\ng.className = 'grid ' + S.dens;\nreturn g;\n}\nfunction a"
-    "ppendCards(list) {\nvar body = $('gal-body');\nvar shown = body.querySelectorAll('.item').length;\nfunction addCard(it) { return mkCard(it, shown++ < "
-    "12); }\nif (!S.grpDate) {\nif (!S.lastGrid) { S.lastGrid = newGrid(); body.appendChild(S.lastGrid); }\nlist.forEach(function (it) { S.lastGrid.appendC"
-    "hild(addCard(it)); });\nreturn;\n}\nlist.forEach(function (it) {\nvar dk = it.date || T('date.unknown');\nif (dk !== S.lastGrpDate || !S.lastGrid) {\n"
-    "S.lastGrpDate = dk;\nvar hd = document.createElement('div'); hd.className = 'dgrp-hd';\nvar sp = document.createElement('span');\nvar strong = documen"
-    "t.createElement('div'); strong.textContent = dk; sp.appendChild(strong);\nvar cnt = document.createElement('small'); cnt.setAttribute('data-daycount',"
-    " dk); sp.appendChild(cnt);\nhd.appendChild(sp);\nvar bt = document.createElement('button');\nbt.className = 'dgrp-sel'; bt.textContent = T('group.sele"
-    "ctDay');\nbt.onclick = function () { selByDate(dk); };\nhd.appendChild(bt);\nbody.appendChild(hd);\nS.lastGrid = newGrid(); body.appendChild(S.lastGri"
-    "d);\n}\nS.lastGrid.appendChild(addCard(it));\n});\nupdateDayCounts();\n}\nfunction updateDayCounts() {\nvar vis = visibleItems();\neach(document.query"
-    "SelectorAll('[data-daycount]'), function (el) {\nvar dk = el.getAttribute('data-daycount');\nvar n = vis.filter(function (it) { return (it.date || T('"
-    "date.unknown')) === dk; }).length;\nel.textContent = T('group.dayCount', { n: n });\n});\n}\nfunction rerenderGal() {\nS.lastGrpDate = null; S.lastGri"
-    "d = null;\nvar body = $('gal-body'); if (!body) return;\nbody.innerHTML = '';\nvar vis = visibleItems();\nif (!vis.length) {\nif (S.loadedOnce && !S.l"
-    "oading) emptyMsg('grid.empty');\nreturn;\n}\nappendCards(vis);\n}\nfunction emptyMsg(key) {\nvar d = document.createElement('div'); d.className = 'emp"
-    "ty'; d.textContent = T(key);\n$('gal-body').appendChild(d);\n}\nfunction selByDate(dk) {\nvar sub = visibleItems().filter(function (it) { return (it.d"
-    "ate || T('date.unknown')) === dk; });\nif (!sub.length) return;\nvar allOn = sub.every(function (it) { return !!S.galSel[it.path]; });\nsub.forEach(fu"
-    "nction (it) { if (allOn) delete S.galSel[it.path]; else S.galSel[it.path] = 1; });\nrenderSel();\n}\nfunction syncDateSel(dates, keep) {\nvar sel = $("
-    "'date-sel'); if (!sel) return;\nS.dateLabels = dates || [];\nvar prev = S.dateFlt;\nsel.innerHTML = '';\nvar o0 = document.createElement('option'); o0"
-    ".value = ''; o0.textContent = T('date.all'); sel.appendChild(o0);\n(dates || []).forEach(function (ds) {\nvar o = document.createElement('option'); o."
-    "value = ds; o.textContent = ds; sel.appendChild(o);\n});\nsel.value = keep \? prev : '';\n}\nfunction setCount(id, n) { var e = $(id); if (e) e.textCo"
-    "ntent = (n === undefined \? '' : n); }\nfunction loadMore() {\nif (S.loading) return;\nS.loading = 1;\nvar firstPage = (S.off === 0);\nvar url = '/api"
-    "/media\?type=' + S.flt + '&offset=' + S.off + '&limit=' + PAGE +\n(S.dateFlt \? '&date=' + enc(S.dateFlt) : '') + '&_=' + S.gen;\nfetch(url, { cache: "
-    "'no-store' }).then(res).then(function (d) {\nsetCount('n-all', d.total); setCount('n-jpg', d.jpg); setCount('n-arw', d.arw); setCount('n-mp4', d.mp4);"
-    "\nif (S.off === 0) syncDateSel(d.dates, 1);\nS.fltTotal = (d.filtered !== undefined) \? d.filtered : d.total;\nvar list = d.items || [];\nlist.forEach"
-    "(function (it) { S.items.push(it); });\nS.off += list.length;\nS.loading = 0;\nS.loadedOnce = 1;\nif (firstPage) {\nrerenderGal();\n} else if (list.le"
-    "ngth) {\nappendCards(list);\n} else {\nupdateDayCounts();\n}\nrenderSel();\nvar bm = $('btn-more');\nif (S.off < S.fltTotal && list.length > 0) {\nbm."
-    "style.display = 'inline-flex';\nbm.textContent = T('grid.loadMore') + ' (' + S.off + '/' + S.fltTotal + ')';\n$('endline').style.display = 'none';\n} "
-    "else {\nbm.style.display = 'none';\n$('endline').style.display = S.items.length \? 'block' : 'none';\n}\n}).catch(function () { S.loading = 0; toast(T"
-    "('toast.loadFail')); });\n}\nfunction refreshCur() {\nif (S.sdMode) { loadFs(S.fsPath); toast(T('toast.dirRefreshed')); return; }\nrescan();\n}\nfunct"
-    "ion rescan() {\ntoast(T('toast.scanning'));\nfetch('/api/scan', { method: 'POST', cache: 'no-store' }).then(function () {\nS.gen = Date.now(); resetGa"
-    "l(); loadMore(); updateStatline(); toast(T('toast.galRefreshed'));\n}).catch(function () { toast(T('toast.netErr')); });\n}\nfunction curSel() { retur"
-    "n S.sdMode \? S.sdSel : S.galSel; }\nfunction togglePick(bag, p) { if (bag[p]) delete bag[p]; else bag[p] = 1; renderSel(); }\nfunction renderSel() {\n"
-    "var s = curSel(), c = Object.keys(s).length;\neach(document.querySelectorAll('.item'), function (d) {\nd.className = 'item' + (S.galSel[d.getAttribute"
-    "('data-path')] \? ' sel' : '');\n});\neach(document.querySelectorAll('.fsrow'), function (d) {\nd.className = 'fsrow' + (S.sdSel[d.getAttribute('data-"
-    "path')] \? ' sel' : '');\n});\n$('sel-cnt').textContent = T('dock.selected', { n: c });\n$('dock').className = 'dock' + (c \? ' show' : '');\nvar src "
-    "= S.sdMode \? S.fsFiles : visibleItems();\nvar allOn = src.length > 0 && src.every(function (it) { return !!s[it.path]; });\nsetLabel('btn-all', T(all"
-    "On \? 'bar.deselectAll' : 'bar.selectAll'));\n}\nfunction clearSel() { if (S.sdMode) S.sdSel = {}; else S.galSel = {}; renderSel(); }\nfunction toggle"
-    "All() {\nvar src = S.sdMode \? S.fsFiles : visibleItems();\nvar s = curSel();\nvar allOn = src.length > 0 && src.every(function (it) { return !!s[it.p"
-    "ath]; });\nif (S.sdMode) S.sdSel = {}; else S.galSel = {};\ns = curSel();\nif (!allOn) src.forEach(function (it) { s[it.path] = 1; });\nrenderSel();\n"
-    "}\nfunction selectedItems() {\nvar ks = Object.keys(curSel());\nvar pool = S.sdMode \? S.fsFiles : S.items;\nreturn ks.map(function (p) {\nfor (var i "
-    "= 0; i < pool.length; i++) if (pool[i].path === p) return pool[i];\nreturn { path: p, name: p.split('/').pop(), kind: guessKind(p), size: 0 };\n});\n}"
-    "\nfunction guessKind(p) {\nvar m = /\\.([A-Za-z0-9]+)$/.exec(p || '');\nvar e = m \? m[1].toLowerCase() : '';\nif (e === 'jpg' || e === 'jpeg') return"
-    " 'jpg';\nif (e === 'arw') return 'arw';\nif (e === 'mp4') return 'mp4';\nreturn 'file';\n}\nfunction openSdMode(el) {\nS.sdMode = 1;\neach(document.qu"
-    "erySelectorAll('#kind-chips .chip'), function (c) { c.className = 'chip'; });\nif (el) el.className = 'chip on';\n$('v-grid-wrap').style.display = 'no"
-    "ne';\n$('v-fs').style.display = 'block';\nrenderSel(); loadFs(S.fsPath);\n}\nfunction fsUp() { if (S.fsParent) loadFs(S.fsParent); }\nfunction loadFs("
-    "p) {\nfetch('/api/fs\?path=' + enc(p || '') + '&_=' + Date.now(), { cache: 'no-store' })\n.then(res)\n.then(function (d) {\nif (!d.ok) { toast(d.err |"
-    "| T('toast.dirFail')); return; }\nS.fsPath = d.path || 'A:/'; S.fsParent = d.parent || '';\nS.fsFiles = []; S.fsData = d;\nrenderFs();\n}).catch(funct"
-    "ion () { toast(T('toast.netErr')); });\n}\nfunction renderFs() {\nvar d = S.fsData; if (!d) return;\n$('fs-path').textContent = S.fsPath;\n$('fs-up')."
-    "disabled = !S.fsParent;\nvar dr = $('fs-drives'); dr.innerHTML = '';\n(d.drives || []).forEach(function (dv) {\nvar b = document.createElement('button"
-    "');\nb.className = 'chip sm' + (S.fsPath.indexOf(dv) === 0 \? ' on' : '');\nb.textContent = dv;\nb.onclick = function () { loadFs(dv); };\ndr.appendCh"
-    "ild(b);\n});\nvar ls = $('fs-list'); ls.innerHTML = ''; S.fsFiles = [];\nif (!(d.items || []).length) {\nvar em = document.createElement('div'); em.cl"
-    "assName = 'empty'; em.textContent = T('fs.empty');\nls.appendChild(em); renderSel(); return;\n}\n(d.items || []).forEach(function (it) {\nvar row = do"
-    "cument.createElement('div');\nrow.className = 'fsrow' + (S.sdSel[it.path] \? ' sel' : '');\nrow.setAttribute('data-path', it.path);\nif (!it.is_dir &&"
-    " (it.kind === 'jpg' || it.kind === 'arw' || it.kind === 'mp4')) {\nvar tw = document.createElement('div'); tw.className = 'fsth-wrap';\nvar im = docum"
-    "ent.createElement('img'); im.className = 'fsth'; im.loading = 'lazy'; im.alt = it.name;\nim.src = thumbUrl(it.path, it.size, 0); tw.appendChild(im);\n"
-    "if (it.kind === 'mp4') { var pl = document.createElement('div'); pl.className = 'fsth-play'; pl.textContent = '\\u25B6'; tw.appendChild(pl); }\nrow.ap"
-    "pendChild(tw);\n} else {\nvar ic = document.createElement('div');\nic.className = 'fsic' + (it.is_dir \? ' dir' : '');\nic.textContent = it.is_dir \? "
-    "'DIR' : (it.kind === 'file' \? 'FILE' : it.kind);\nrow.appendChild(ic);\n}\nvar info = document.createElement('div'); info.className = 'fsinfo';\nvar "
-    "nm = document.createElement('div'); nm.className = 'fsnm'; nm.textContent = it.name; info.appendChild(nm);\nvar sz = document.createElement('div'); sz"
-    ".className = 'fssz';\nsz.textContent = it.is_dir \? T('fs.folder') : (String(it.kind).toUpperCase() + ' \\u00B7 ' + fmtSz(it.size));\ninfo.appendChild"
-    "(sz); row.appendChild(info);\nif (it.is_dir) {\nrow.onclick = function () { loadFs(it.path); };\nvar ar = document.createElement('span'); ar.style.col"
-    "or = 'var(--sub)'; ar.textContent = '\\u203A';\nrow.appendChild(ar);\n} else {\nS.fsFiles.push(it);\nrow.onclick = function () {\nif (it.kind === 'jpg"
-    "' || it.kind === 'arw' || it.kind === 'mp4') openMod(it);\nelse togglePick(S.sdSel, it.path);\n};\nvar dl = document.createElement('a');\ndl.className"
-    " = 'btn sm'; dl.textContent = T('fs.download');\ndl.href = dlUrl(it.path); dl.download = it.name;\ndl.onclick = function (e) { e.stopPropagation(); };"
-    "\nrow.appendChild(dl);\nvar cb = document.createElement('div');\ncb.className = 'chk'; cb.style.position = 'static'; cb.textContent = '\\u2713';\ncb.o"
-    "nclick = function (e) { e.stopPropagation(); togglePick(S.sdSel, it.path); };\nrow.appendChild(cb);\n}\nls.appendChild(row);\n});\nrenderSel();\n}\nfu"
-    "nction openMod(it) {\nS.modList = S.sdMode \? S.fsFiles : visibleItems();\nS.modIdx = -1;\nfor (var i = 0; i < S.modList.length; i++) if (S.modList[i]"
-    ".path === it.path) { S.modIdx = i; break; }\nif (S.modIdx < 0) { S.modList = [it]; S.modIdx = 0; }\nshowMod();\n$('mod').className = 'modal on';\n}\nf"
-    "unction showMod() {\nvar it = S.modList[S.modIdx]; if (!it) return;\nvar bits = [it.name];\nif (it.size) bits.push(fmtSz(it.size));\nif (it.date) bits"
-    ".push(it.date + (it.time \? ' ' + it.time : ''));\n$('mod-name').textContent = bits.join('  \\u00B7  ');\nvar dl = $('mod-dl');\ndl.href = dlUrl(it.pa"
-    "th); dl.download = it.name;\ndl.textContent = T(it.kind === 'mp4' \? 'lb.downloadVideo' : 'lb.download');\n$('mod-prev').disabled = S.modIdx <= 0;\n$("
-    "'mod-next').disabled = S.modIdx >= S.modList.length - 1;\nvar im = $('mod-img'), vd = $('mod-vid');\nif (it.kind === 'mp4') {\nim.style.display = 'non"
-    "e'; im.removeAttribute('src');\nvd.style.display = 'block';\nvd.poster = thumbUrl(it.path, it.size, 1);\nvd.src = origUrl(it.path);\n} else {\nvd.paus"
-    "e(); vd.removeAttribute('src'); vd.load(); vd.style.display = 'none';\nim.style.display = 'block';\nim.onerror = function () { im.onerror = null; if ("
-    "it.kind === 'jpg') im.src = origUrl(it.path); };\nim.src = thumbUrl(it.path, it.size, 1);\n}\n}\nfunction modStep(d) {\nvar n = S.modIdx + d;\nif (n <"
-    " 0 || n >= S.modList.length) return;\nS.modIdx = n; showMod();\n}\nfunction closeMod() {\n$('mod').className = 'modal';\n$('mod-img').removeAttribute("
-    "'src');\nvar vd = $('mod-vid'); vd.pause(); vd.removeAttribute('src'); vd.load(); vd.style.display = 'none';\n}\nvar CRC_TABLE = null;\nfunction crcTa"
-    "ble() {\nif (CRC_TABLE) return CRC_TABLE;\nvar t = new Uint32Array(256);\nfor (var n = 0; n < 256; n++) {\nvar c = n;\nfor (var k = 0; k < 8; k++) c ="
-    " (c & 1) \? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);\nt[n] = c >>> 0;\n}\nCRC_TABLE = t;\nreturn t;\n}\nfunction crc32(u8) {\nvar t = crcTable(), c = 0xF"
-    "FFFFFFF;\nfor (var i = 0; i < u8.length; i++) c = t[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);\nreturn (c ^ 0xFFFFFFFF) >>> 0;\n}\nfunction utf8Bytes(s) {\nvar "
-    "out = [];\nfor (var i = 0; i < s.length; i++) {\nvar c = s.charCodeAt(i);\nif (c < 0x80) out.push(c);\nelse if (c < 0x800) out.push(0xC0 | (c >> 6), 0"
-    "x80 | (c & 0x3F));\nelse if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {\nvar cp = 0x10000 + (((c & 0x3FF) << 10) | (s.charCodeAt(++i) & 0x3FF))"
-    ";\nout.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F),\n0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));\n} else {\nout.push(0xE0 | (c >> 12), 0x80"
-    " | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));\n}\n}\nreturn new Uint8Array(out);\n}\nfunction setU16(a, off, v) { a[off] = v & 0xFF; a[off + 1] = (v >>> 8"
-    ") & 0xFF; }\nfunction setU32(a, off, v) {\na[off] = v & 0xFF; a[off + 1] = (v >>> 8) & 0xFF;\na[off + 2] = (v >>> 16) & 0xFF; a[off + 3] = (v >>> 24) "
-    "& 0xFF;\n}\nfunction dosTime(d) {\nvar year = Math.max(1980, d.getFullYear());\nreturn {\ntime: ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.get"
-    "Seconds() >>> 1)) & 0xFFFF,\ndate: (((year - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF\n};\n}\nfunction pad2(n) { return n < 10 "
-    "\? '0' + n : String(n); }\nfunction zipFilename() {\nvar d = new Date();\nreturn 'ZVE10_Share_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.ge"
-    "tDate()) +\n'_' + pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + '.zip';\n}\nfunction uniqueName(name, used) {\nvar dot = name.las"
-    "tIndexOf('.');\nvar stem = dot > 0 \? name.slice(0, dot) : name;\nvar ext = dot > 0 \? name.slice(dot) : '';\nvar out = name, k = 1;\nwhile (used[out."
-    "toLowerCase()]) {\nk++;\nout = stem + ' (' + k + ')' + ext;\n}\nused[out.toLowerCase()] = 1;\nreturn out;\n}\nfunction buildZip(items, rawList) {\nvar"
-    " parts = [], central = [], offset = 0, used = {};\nvar dt = dosTime(new Date());\nfor (var i = 0; i < items.length; i++) {\nvar name = uniqueName(item"
-    "s[i].name || ('file' + (i + 1)), used);\nvar nb = utf8Bytes(name);\nvar data = new Uint8Array(rawList[i]);\nvar crc = crc32(data);\nvar lh = new Uint8"
-    "Array(30 + nb.length);\nsetU32(lh, 0, 0x04034B50);\nsetU16(lh, 4, 20);\nsetU16(lh, 6, 0x0800);\nsetU16(lh, 8, 0);\nsetU16(lh, 10, dt.time);\nsetU16(lh"
-    ", 12, dt.date);\nsetU32(lh, 14, crc);\nsetU32(lh, 18, data.length);\nsetU32(lh, 22, data.length);\nsetU16(lh, 26, nb.length);\nsetU16(lh, 28, 0);\nlh."
-    "set(nb, 30);\nparts.push(lh, data);\nvar ch = new Uint8Array(46 + nb.length);\nsetU32(ch, 0, 0x02014B50);\nsetU16(ch, 4, 20);\nsetU16(ch, 6, 20);\nset"
-    "U16(ch, 8, 0x0800);\nsetU16(ch, 10, 0);\nsetU16(ch, 12, dt.time);\nsetU16(ch, 14, dt.date);\nsetU32(ch, 16, crc);\nsetU32(ch, 20, data.length);\nsetU3"
-    "2(ch, 24, data.length);\nsetU16(ch, 28, nb.length);\nsetU16(ch, 30, 0);\nsetU16(ch, 32, 0);\nsetU16(ch, 34, 0);\nsetU16(ch, 36, 0);\nsetU32(ch, 38, 0)"
-    ";\nsetU32(ch, 42, offset);\nch.set(nb, 46);\ncentral.push(ch);\noffset += lh.length + data.length;\n}\nvar cdSize = 0;\nfor (var j = 0; j < central.le"
-    "ngth; j++) {\nparts.push(central[j]);\ncdSize += central[j].length;\n}\nvar eocd = new Uint8Array(22);\nsetU32(eocd, 0, 0x06054B50);\nsetU16(eocd, 4, "
-    "0);\nsetU16(eocd, 6, 0);\nsetU16(eocd, 8, items.length);\nsetU16(eocd, 10, items.length);\nsetU32(eocd, 12, cdSize);\nsetU32(eocd, 16, offset);\nsetU1"
-    "6(eocd, 20, 0);\nparts.push(eocd);\nreturn new Blob(parts, { type: 'application/zip' });\n}\nfunction saveBlob(blob, filename) {\nvar url = URL.create"
-    "ObjectURL(blob);\nvar a = document.createElement('a');\na.href = url; a.download = filename;\ndocument.body.appendChild(a); a.click(); document.body.r"
-    "emoveChild(a);\nsetTimeout(function () { URL.revokeObjectURL(url); }, 5000);\n}\nfunction downloadOne(it) {\nvar a = document.createElement('a');\na.h"
-    "ref = dlUrl(it.path); a.download = it.name;\ndocument.body.appendChild(a); a.click(); document.body.removeChild(a);\n}\nfunction downloadZip(list) {\n"
-    "var raw = [], idx = 0;\n(function next() {\nif (idx >= list.length) {\nvar blob;\ntry {\nblob = buildZip(list, raw);\n} catch (e) {\nbusy(false); toas"
-    "t(T('toast.zipFail')); return;\n}\nbusy(false);\nsaveBlob(blob, zipFilename());\nreturn;\n}\nvar it = list[idx];\nbusy(true, T('zip.progress', { i: id"
-    "x + 1, n: list.length }));\nfetch(origUrl(it.path), { cache: 'no-store' }).then(function (r) {\nif (r.status === 401) { global.location.reload(); thro"
-    "w 0; }\nif (!r.ok) throw new Error('http ' + r.status);\nreturn r.arrayBuffer();\n}).then(function (buf) {\nraw.push(buf);\nidx++;\nnext();\n}).catch("
-    "function () {\nbusy(false); toast(T('toast.zipFail'));\n});\n})();\n}\nfunction downloadEach(list) {\nvar i = 0;\n(function nxt() {\nif (i >= list.len"
-    "gth) return;\ndownloadOne(list[i++]);\nsetTimeout(nxt, 420);\n})();\n}\nfunction closeDlChoice() {\nvar d = $('dl-choice'); if (d) d.className = 'moda"
-    "l choice';\nS.dlList = [];\n}\nfunction chooseDl(mode) {\nvar list = S.dlList || [];\ncloseDlChoice();\nif (!list.length) return;\nif (mode === 'zip')"
-    " downloadZip(list);\nelse if (mode === 'each') downloadEach(list);\n}\nfunction dlSel() {\nvar list = selectedItems();\nif (!list.length) return;\nif "
-    "(list.length === 1) { downloadOne(list[0]); return; }\nS.dlList = list;\n$('dl-sub').textContent = T('dl.sub', { n: list.length });\n$('dl-choice').cl"
-    "assName = 'modal choice on';\n}\nfunction pushSel() {\nvar ks = Object.keys(curSel());\nif (!ks.length) return;\nfetch('/api/ftp_push', {\nmethod: 'PO"
-    "ST', headers: { 'Content-Type': 'application/json' },\nbody: JSON.stringify({ paths: ks })\n}).then(res).then(function (res) {\nif (!res.ok) { toast(r"
-    "es.err || T('toast.ftpNeedUrl')); return; }\ntoast(T('toast.ftpQueued', { n: res.queued }));\nclearSel();\n}).catch(function () { toast(T('toast.netEr"
-    "r')); });\n}\nfunction pushPending() {\nfetch('/api/ftp_push', { method: 'POST', body: '{}' })\n.then(res).then(function (res) {\nif (!res.ok) { toast"
-    "(res.err || T('toast.ftpNeedUrl')); return; }\ntoast(T('toast.ftpQueued', { n: res.queued })); pollFtp();\n}).catch(function () { toast(T('toast.netEr"
-    "r')); });\n}\nfunction pollFtp() {\nfetch('/api/ftp_status', { cache: 'no-store' }).then(res).then(function (s) {\nvar el = $('ftp-st');\nif (el) {\ne"
-    "l.textContent = T('cfg.ftp.stat', {\ns: s.status || '-', ok: s.sent_ok, q: s.queued,\np: s.uploading \? (' ' + s.pct + '%') : '', k: (s.kbps > 0) \? ("
-    "' \\u00B7 ' + s.kbps + ' KB/s') : ''\n});\n}\nif (!S.ftpTmr) {\nS.ftpTmr = setInterval(function () {\nif ($('v-cfg').className.indexOf('on') >= 0) pol"
-    "lFtp();\n}, 1800);\n}\n}).catch(function () { /* settings tab may be closed */ });\n}\nfunction fillMyIp() {\nfetch('/api/myip').then(res).then(functi"
-    "on (d) {\nif (!d.ok || !d.ip) { toast(T('toast.ipFail')); return; }\nvar el = $('ftp_url');\nvar cur = (el.value || '').trim();\nif (cur) {\nvar m = c"
-    "ur.match(/^([a-zA-Z]+:\\/\\/)\?([^:\\/]+)(:\\d+)\?(\\/.*)\?$/);\nvar proto = (m && m[1]) \? m[1] : 'ftp://';\nvar port = (m && m[3]) \? m[3] : ':2121'"
-    ";\nvar pth = (m && m[4]) \? m[4] : '';\nel.value = proto + d.ip + port + pth;\n} else {\nel.value = 'ftp://' + d.ip + ':2121';\n}\ntoast(T('toast.ipFi"
-    "lled', { ip: d.ip }));\n}).catch(function () { toast(T('toast.netErr')); });\n}\nvar TXT_KEYS = ['wifi_mode', 'ap_ssid', 'ap_channel', 'sta_ssid', 'ht"
-    "tp_pin',\n'ftp_url', 'ftp_user', 'ftp_remote_dir'];\nvar PASS_KEYS = ['ap_pass', 'sta_pass', 'ftp_pass'];\nvar CHK_KEYS = ['ftp_enabled', 'ftp_auto_pu"
-    "sh', 'ftp_include_raw'];\nfunction loadCfg() {\nfetch('/api/config', { cache: 'no-store' }).then(res).then(function (c) {\nTXT_KEYS.forEach(function ("
-    "k) { var el = $(k); if (el && c[k] !== undefined) el.value = c[k]; });\nCHK_KEYS.forEach(function (k) { var el = $(k); if (el) el.checked = !!c[k]; })"
-    ";\nPASS_KEYS.forEach(function (k) { S.passSet[k] = !!c[k + '_set']; $(k).value = ''; });\napplyPassPh();\n}).catch(function () { toast(T('toast.netErr"
-    "')); });\n}\nfunction applyPassPh() {\nPASS_KEYS.forEach(function (k) {\nvar el = $(k); if (!el) return;\nvar own = el.getAttribute('data-tp');\nel.se"
-    "tAttribute('placeholder',\nS.passSet[k] \? T('cfg.pass.keep') : (own \? T(own) : ''));\n});\n}\nfunction saveCfg(apply) {\nvar o = {};\n['ap_ssid', 's"
-    "ta_ssid', 'ftp_url', 'ftp_user', 'ftp_remote_dir']\n.forEach(function (k) { o[k] = $(k).value; });\nPASS_KEYS.forEach(function (k) { var v = $(k).valu"
-    "e; if (v) o[k] = v; });\no.wifi_mode = +$('wifi_mode').value;\no.ap_channel = +$('ap_channel').value;\nCHK_KEYS.forEach(function (k) { o[k] = $(k).che"
-    "cked \? 1 : 0; });\nvar pin = ($('http_pin').value || '').trim();\nif (pin && !/^[0-9]{6}$/.test(pin)) { toast(T('toast.pinInvalid')); return; }\no.ht"
-    "tp_pin = pin;\nif (o.ap_pass && o.ap_pass.length < 8) { toast(T('toast.apPassShort')); return; }\nfetch('/api/config', {\nmethod: 'POST', headers: { '"
-    "Content-Type': 'application/json' }, body: JSON.stringify(o)\n}).then(res).then(function (res) {\nif (!res.ok) { toast(T('toast.cfgFail')); return; }\n"
-    "if (!apply) { toast(T('toast.cfgSaved')); return; }\ntoast(T('toast.cfgApply'));\nfetch('/api/apply_wifi', { method: 'POST' });\n}).catch(function () "
-    "{ toast(T('toast.netErr')); });\n}\nfunction eye(id, btn) {\nvar el = $(id); if (!el) return;\nel.type = (el.type === 'password') \? 'text' : 'passwor"
-    "d';\nbtn.style.color = (el.type === 'text') \? 'var(--ac)' : 'var(--sub)';\n}\nfunction bindGestures() {\nvar stage = $('mod-stage'), x0 = 0, y0 = 0, "
-    "t0 = 0, armed = 0;\nfunction dragStart(x, y) { x0 = x; y0 = y; t0 = Date.now(); armed = 1; }\nfunction dragEnd(x, y) {\nif (!armed) return;\narmed = 0"
-    ";\nvar dx = x - x0, dy = y - y0;\nif (Date.now() - t0 > 700) return;\nif (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.6) modStep(dx < 0 \? 1 "
-    ": -1);\nelse if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.6) closeMod();\n}\nif (stage) {\nif (global.PointerEvent) {\nstage.addEventListener('point"
-    "erdown', function (e) {\nif (e.pointerType === 'mouse' && e.button !== 0) return;\ndragStart(e.clientX, e.clientY);\nif (e.pointerType === 'mouse') e."
-    "preventDefault();\n});\nstage.addEventListener('pointerup', function (e) { dragEnd(e.clientX, e.clientY); });\nstage.addEventListener('pointercancel',"
-    " function () { armed = 0; });\nstage.addEventListener('pointerleave', function () { armed = 0; });\n} else {\nstage.addEventListener('touchstart', fun"
-    "ction (e) {\nif (!e.touches || e.touches.length !== 1) return;\ndragStart(e.touches[0].clientX, e.touches[0].clientY);\n}, { passive: true });\nstage."
-    "addEventListener('touchend', function (e) {\nif (!e.changedTouches || !e.changedTouches.length) return;\ndragEnd(e.changedTouches[0].clientX, e.change"
-    "dTouches[0].clientY);\n}, { passive: true });\n}\n}\ndocument.addEventListener('keydown', function (e) {\nif (e.key === 'Escape' && $('dl-choice').cla"
-    "ssName.indexOf('on') >= 0) {\ncloseDlChoice();\nreturn;\n}\nif ($('mod').className.indexOf('on') < 0) return;\nif (e.key === 'ArrowRight') modStep(1);"
-    "\nelse if (e.key === 'ArrowLeft') modStep(-1);\nelse if (e.key === 'Escape') closeMod();\n});\n}\nfunction bindDragScroll() {\nif (!global.PointerEven"
-    "t) return;\neach(document.querySelectorAll('.bar,.subbar,.chips'), function (row) {\nvar px = 0, sl = 0, on = 0, moved = 0;\nrow.addEventListener('poi"
-    "nterdown', function (e) {\nmoved = 0;\nif (e.pointerType === 'touch' || e.button !== 0) return;\nif (row.scrollWidth <= row.clientWidth + 1) return;\n"
-    "px = e.clientX; sl = row.scrollLeft; on = 1;\n});\nrow.addEventListener('pointermove', function (e) {\nif (!on) return;\nvar d = e.clientX - px;\nif ("
-    "!moved && Math.abs(d) < 4) return;\nmoved = 1;\nrow.scrollLeft = sl - d;\ne.preventDefault();\ne.stopPropagation();\n});\nfunction stop() { on = 0; }\n"
-    "row.addEventListener('pointerup', stop);\nrow.addEventListener('pointercancel', stop);\nrow.addEventListener('pointerleave', stop);\nrow.addEventListe"
-    "ner('click', function (e) {\nif (moved) { e.preventDefault(); e.stopPropagation(); }\n}, true);\n});\n}\nfunction bindInfinite() {\nif (!global.Inters"
-    "ectionObserver) return;\nvar sentinel = $('endline');\nS.io = new IntersectionObserver(function (ents) {\nfor (var i = 0; i < ents.length; i++) {\nif "
-    "(ents[i].isIntersecting && $('btn-more').style.display !== 'none') loadMore();\n}\n}, { rootMargin: '600px' });\nS.io.observe($('btn-more'));\nif (sen"
-    "tinel) S.io.observe(sentinel);\n}\nfunction init() {\napplyTheme(load(LS.theme) || 'auto');\nvar d = load(LS.dens); if (d === 's' || d === 'm' || d =="
-    "= 'l') S.dens = d;\nvar g = load(LS.grp); if (g === '0') S.grpDate = 0;\napplyLang();\nsetDens(S.dens);\n$('btn-grp').className = 'chip sm' + (S.grpDa"
-    "te \? ' on' : '');\n$('btn-grp').textContent = T(S.grpDate \? 'group.byDate' : 'group.flat');\nbindGestures();\nbindDragScroll();\nbindInfinite();\nlo"
-    "adMore();\nupdateStatline();\nS.statTmr = setInterval(updateStatline, 15000);\n}\nglobal.Z = {\nswTab: swTab, setF: setF, setDate: setDate, toggleGrp:"
-    " toggleGrp,\nsetDens: setDens, loadMore: loadMore, refreshCur: refreshCur, toggleAll: toggleAll, clearSel: clearSel,\nopenSdMode: openSdMode, fsUp: fs"
-    "Up, openMod: openMod, closeMod: closeMod, modStep: modStep,\ndlSel: dlSel, chooseDl: chooseDl, closeDlChoice: closeDlChoice,\npushSel: pushSel, pushPe"
-    "nding: pushPending,\nfillMyIp: fillMyIp, saveCfg: saveCfg, loadCfg: loadCfg, eye: eye,\ncycleTheme: cycleTheme, T: T, _s: S, _init: init\n};\nif (docu"
-    "ment.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);\nelse init();\n})(window);</script></body></html>"
+    "sy-txt').textContent = txt || '';\n}\nfunction isPhotoKind(k) {\nreturn k === 'jpg' || k === 'double' || k === 'live' || k === 'beauty';\n}\nfunction "
+    "kindBadge(k) {\nif (k === 'double') return 'DBL';\nif (k === 'live') return 'LIVE';\nif (k === 'beauty') return 'BTY';\nreturn k;\n}\nfunction origUrl"
+    "(p) { return '/api/file\?path=' + enc(p); }\nfunction dlUrl(p) { return '/api/file\?dl=1&path=' + enc(p); }\nfunction thumbUrl(p, sz, prev) {\nreturn "
+    "'/api/thumb\?' + (prev \? 'preview=1&' : '') + 'path=' + enc(p) + '&v=' + (sz || 0) + '_' + S.gen;\n}\nfunction applyTheme(t) {\ndocument.documentElem"
+    "ent.setAttribute('data-theme', t);\nvar b = $('btn-theme');\nif (b) b.setAttribute('data-mode', t);\n}\nfunction cycleTheme() {\nvar cur = document.do"
+    "cumentElement.getAttribute('data-theme') || 'auto';\nvar nxt = cur === 'auto' \? 'dark' : (cur === 'dark' \? 'light' : 'auto');\napplyTheme(nxt); stor"
+    "e(LS.theme, nxt); toast(T('toast.theme.' + nxt));\n}\nfunction swTab(n) {\n$('v-gal').style.display = n \? 'none' : 'block';\n$('v-cfg').className = '"
+    "panel' + (n \? ' on' : '');\n$('t-gal').className = 'tab' + (n \? '' : ' on');\n$('t-cfg').className = 'tab' + (n \? ' on' : '');\nif (n) { loadCfg();"
+    " pollFtp(); }\n}\nfunction updateStatline() {\nfetch('/api/status', { cache: 'no-store' }).then(res).then(function (s) {\nvar el = $('statline'); if ("
+    "!el) return;\nvar bits = [];\nif (s.ssid) bits.push(s.ssid);\nif (s.ip) bits.push(s.ip);\nvar mtxt = T('stat.media', { n: s.media_total, j: s.media_jp"
+    "g, a: s.media_arw, v: s.media_mp4 });\nvar ext = [];\nif (s.media_double) ext.push(s.media_double + ' ' + T('filter.double'));\nif (s.media_live) ext."
+    "push(s.media_live + ' ' + T('filter.live'));\nif (s.media_beauty) ext.push(s.media_beauty + ' ' + T('filter.beauty'));\nif (ext.length) mtxt += ' + ' "
+    "+ ext.join(' / ');\nbits.push(mtxt);\nel.innerHTML = '';\nvar b = document.createElement('b');\nb.textContent = s.http_running \? T('stat.online') : T"
+    "('stat.offline');\nel.appendChild(b);\nel.appendChild(document.createTextNode(' \\u00B7 ' + bits.join(' \\u00B7 ')));\n}).catch(function () { /* statu"
+    "s line is cosmetic */ });\n}\nfunction resetGal() {\nS.off = 0; S.items = []; S.loadedOnce = 0; S.lastGrpDate = null; S.lastGrid = null;\n$('gal-body'"
+    ").innerHTML = ''; $('endline').style.display = 'none';\n}\nfunction setF(f, el) {\nS.sdMode = 0; S.flt = f; S.dateFlt = '';\nvar ds = $('date-sel'); i"
+    "f (ds) ds.value = '';\nS.gen = Date.now();\neach(document.querySelectorAll('#kind-chips .chip'), function (c) { c.className = 'chip'; });\nif (el) el."
+    "className = 'chip on';\n$('v-grid-wrap').style.display = 'block';\n$('v-fs').style.display = 'none';\nresetGal(); renderSel(); loadMore();\n}\nfunctio"
+    "n setDate(v) { S.dateFlt = v || ''; resetGal(); loadMore(); }\nfunction toggleGrp() {\nS.grpDate = S.grpDate \? 0 : 1;\nstore(LS.grp, String(S.grpDate"
+    "));\nvar b = $('btn-grp');\nb.className = 'chip sm' + (S.grpDate \? ' on' : '');\nb.textContent = T(S.grpDate \? 'group.byDate' : 'group.flat');\nrere"
+    "nderGal();\n}\nfunction setDens(d) {\nS.dens = d; store(LS.dens, d);\neach(document.querySelectorAll('#dens .dn'), function (b) {\nb.className = 'dn' "
+    "+ (b.getAttribute('data-d') === d \? ' on' : '');\n});\neach(document.querySelectorAll('.grid'), function (g) { g.className = 'grid ' + d; });\n}\nfun"
+    "ction visibleItems() { return S.items; }\nfunction mkCard(it, eager) {\nvar div = document.createElement('div');\ndiv.className = 'item' + (S.galSel[i"
+    "t.path] \? ' sel' : '');\ndiv.setAttribute('data-path', it.path);\ndiv.setAttribute('data-kind', it.kind);\nvar bd = document.createElement('span');\n"
+    "bd.className = 'badge'; bd.textContent = kindBadge(it.kind); div.appendChild(bd);\nvar ck = document.createElement('div');\nck.className = 'chk'; ck.t"
+    "extContent = '\\u2713';\nck.onclick = function (e) { e.stopPropagation(); togglePick(S.galSel, it.path); };\ndiv.appendChild(ck);\nvar tw = document.c"
+    "reateElement('div');\ntw.className = 'twrap';\ntw.onclick = function () { openMod(it); };\nvar ph = document.createElement('div'); ph.className = 'ph'"
+    "; tw.appendChild(ph);\nvar im = document.createElement('img');\nim.className = 'thumb'; im.loading = eager \? 'eager' : 'lazy'; im.decoding = 'async';"
+    " im.alt = it.name;\nim.onload = function () { im.className = 'thumb rdy'; if (ph.parentNode) ph.parentNode.removeChild(ph); };\nim.onerror = function "
+    "() { if (ph.parentNode) ph.parentNode.removeChild(ph); };\nim.src = thumbUrl(it.path, it.size, 0);\ntw.appendChild(im);\nif (it.kind === 'mp4') { var "
+    "pl = document.createElement('div'); pl.className = 'play'; pl.textContent = '\\u25B6'; tw.appendChild(pl); }\ndiv.appendChild(tw);\nvar mt = document."
+    "createElement('div'); mt.className = 'meta';\nvar nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name; mt.appendChild(n"
+    "m);\nvar sz = document.createElement('span'); sz.textContent = fmtSz(it.size); mt.appendChild(sz);\ndiv.appendChild(mt);\nreturn div;\n}\nfunction new"
+    "Grid() {\nvar g = document.createElement('div');\ng.className = 'grid ' + S.dens;\nreturn g;\n}\nfunction appendCards(list) {\nvar body = $('gal-body'"
+    ");\nvar shown = body.querySelectorAll('.item').length;\nfunction addCard(it) { return mkCard(it, shown++ < 12); }\nif (!S.grpDate) {\nif (!S.lastGrid)"
+    " { S.lastGrid = newGrid(); body.appendChild(S.lastGrid); }\nlist.forEach(function (it) { S.lastGrid.appendChild(addCard(it)); });\nreturn;\n}\nlist.fo"
+    "rEach(function (it) {\nvar dk = it.date || T('date.unknown');\nif (dk !== S.lastGrpDate || !S.lastGrid) {\nS.lastGrpDate = dk;\nvar hd = document.crea"
+    "teElement('div'); hd.className = 'dgrp-hd';\nvar sp = document.createElement('span');\nvar strong = document.createElement('div'); strong.textContent "
+    "= dk; sp.appendChild(strong);\nvar cnt = document.createElement('small'); cnt.setAttribute('data-daycount', dk); sp.appendChild(cnt);\nhd.appendChild("
+    "sp);\nvar bt = document.createElement('button');\nbt.className = 'dgrp-sel'; bt.textContent = T('group.selectDay');\nbt.onclick = function () { selByD"
+    "ate(dk); };\nhd.appendChild(bt);\nbody.appendChild(hd);\nS.lastGrid = newGrid(); body.appendChild(S.lastGrid);\n}\nS.lastGrid.appendChild(addCard(it))"
+    ";\n});\nupdateDayCounts();\n}\nfunction updateDayCounts() {\nvar vis = visibleItems();\neach(document.querySelectorAll('[data-daycount]'), function (e"
+    "l) {\nvar dk = el.getAttribute('data-daycount');\nvar n = vis.filter(function (it) { return (it.date || T('date.unknown')) === dk; }).length;\nel.text"
+    "Content = T('group.dayCount', { n: n });\n});\n}\nfunction rerenderGal() {\nS.lastGrpDate = null; S.lastGrid = null;\nvar body = $('gal-body'); if (!b"
+    "ody) return;\nbody.innerHTML = '';\nvar vis = visibleItems();\nif (!vis.length) {\nif (S.loadedOnce && !S.loading) emptyMsg('grid.empty');\nreturn;\n}"
+    "\nappendCards(vis);\n}\nfunction emptyMsg(key) {\nvar d = document.createElement('div'); d.className = 'empty'; d.textContent = T(key);\n$('gal-body')"
+    ".appendChild(d);\n}\nfunction selByDate(dk) {\nvar sub = visibleItems().filter(function (it) { return (it.date || T('date.unknown')) === dk; });\nif ("
+    "!sub.length) return;\nvar allOn = sub.every(function (it) { return !!S.galSel[it.path]; });\nsub.forEach(function (it) { if (allOn) delete S.galSel[it"
+    ".path]; else S.galSel[it.path] = 1; });\nrenderSel();\n}\nfunction syncDateSel(dates, keep) {\nvar sel = $('date-sel'); if (!sel) return;\nS.dateLabel"
+    "s = dates || [];\nvar prev = S.dateFlt;\nsel.innerHTML = '';\nvar o0 = document.createElement('option'); o0.value = ''; o0.textContent = T('date.all')"
+    "; sel.appendChild(o0);\n(dates || []).forEach(function (ds) {\nvar o = document.createElement('option'); o.value = ds; o.textContent = ds; sel.appendC"
+    "hild(o);\n});\nsel.value = keep \? prev : '';\n}\nfunction setCount(id, n) { var e = $(id); if (e) e.textContent = (n === undefined \? '' : n); }\nfun"
+    "ction loadMore() {\nif (S.loading) return;\nS.loading = 1;\nvar firstPage = (S.off === 0);\nvar url = '/api/media\?type=' + S.flt + '&offset=' + S.off"
+    " + '&limit=' + PAGE +\n(S.dateFlt \? '&date=' + enc(S.dateFlt) : '') + '&_=' + S.gen;\nfetch(url, { cache: 'no-store' }).then(res).then(function (d) {"
+    "\nsetCount('n-all', d.total); setCount('n-jpg', d.jpg); setCount('n-arw', d.arw); setCount('n-mp4', d.mp4);\nsetCount('n-double', d.double); setCount("
+    "'n-live', d.live); setCount('n-beauty', d.beauty);\nif (S.off === 0) syncDateSel(d.dates, 1);\nS.fltTotal = (d.filtered !== undefined) \? d.filtered :"
+    " d.total;\nvar list = d.items || [];\nlist.forEach(function (it) { S.items.push(it); });\nS.off += list.length;\nS.loading = 0;\nS.loadedOnce = 1;\nif"
+    " (firstPage) {\nrerenderGal();\n} else if (list.length) {\nappendCards(list);\n} else {\nupdateDayCounts();\n}\nrenderSel();\nvar bm = $('btn-more');\n"
+    "if (S.off < S.fltTotal && list.length > 0) {\nbm.style.display = 'inline-flex';\nbm.textContent = T('grid.loadMore') + ' (' + S.off + '/' + S.fltTotal"
+    " + ')';\n$('endline').style.display = 'none';\n} else {\nbm.style.display = 'none';\n$('endline').style.display = S.items.length \? 'block' : 'none';\n"
+    "}\n}).catch(function () { S.loading = 0; toast(T('toast.loadFail')); });\n}\nfunction refreshCur() {\nif (S.sdMode) { loadFs(S.fsPath); toast(T('toast"
+    ".dirRefreshed')); return; }\nrescan();\n}\nfunction rescan() {\ntoast(T('toast.scanning'));\nfetch('/api/scan', { method: 'POST', cache: 'no-store' })"
+    ".then(function () {\nS.gen = Date.now(); resetGal(); loadMore(); updateStatline(); toast(T('toast.galRefreshed'));\n}).catch(function () { toast(T('to"
+    "ast.netErr')); });\n}\nfunction curSel() { return S.sdMode \? S.sdSel : S.galSel; }\nfunction togglePick(bag, p) { if (bag[p]) delete bag[p]; else bag"
+    "[p] = 1; renderSel(); }\nfunction renderSel() {\nvar s = curSel(), c = Object.keys(s).length;\neach(document.querySelectorAll('.item'), function (d) {"
+    "\nd.className = 'item' + (S.galSel[d.getAttribute('data-path')] \? ' sel' : '');\n});\neach(document.querySelectorAll('.fsrow'), function (d) {\nd.cla"
+    "ssName = 'fsrow' + (S.sdSel[d.getAttribute('data-path')] \? ' sel' : '');\n});\n$('sel-cnt').textContent = T('dock.selected', { n: c });\n$('dock').cl"
+    "assName = 'dock' + (c \? ' show' : '');\nvar src = S.sdMode \? S.fsFiles : visibleItems();\nvar allOn = src.length > 0 && src.every(function (it) { re"
+    "turn !!s[it.path]; });\nsetLabel('btn-all', T(allOn \? 'bar.deselectAll' : 'bar.selectAll'));\n}\nfunction clearSel() { if (S.sdMode) S.sdSel = {}; el"
+    "se S.galSel = {}; renderSel(); }\nfunction toggleAll() {\nvar src = S.sdMode \? S.fsFiles : visibleItems();\nvar s = curSel();\nvar allOn = src.length"
+    " > 0 && src.every(function (it) { return !!s[it.path]; });\nif (S.sdMode) S.sdSel = {}; else S.galSel = {};\ns = curSel();\nif (!allOn) src.forEach(fu"
+    "nction (it) { s[it.path] = 1; });\nrenderSel();\n}\nfunction selectedItems() {\nvar ks = Object.keys(curSel());\nvar pool = S.sdMode \? S.fsFiles : S."
+    "items;\nreturn ks.map(function (p) {\nfor (var i = 0; i < pool.length; i++) if (pool[i].path === p) return pool[i];\nreturn { path: p, name: p.split('"
+    "/').pop(), kind: guessKind(p), size: 0 };\n});\n}\nfunction guessKind(p) {\nvar low = (p || '').toLowerCase();\nvar m = /\\.([a-z0-9]+)$/.exec(low);\n"
+    "var e = m \? m[1] : '';\nif (e === 'jpg' || e === 'jpeg') {\nif (low.indexOf('/zvp/double/') >= 0) return 'double';\nif (low.indexOf('/zvp/live/') >= "
+    "0) return 'live';\nif (low.indexOf('/zvp/beauty/') >= 0) return 'beauty';\nreturn 'jpg';\n}\nif (e === 'arw') return 'arw';\nif (e === 'mp4') return '"
+    "mp4';\nreturn 'file';\n}\nfunction openSdMode(el) {\nS.sdMode = 1;\neach(document.querySelectorAll('#kind-chips .chip'), function (c) { c.className = "
+    "'chip'; });\nif (el) el.className = 'chip on';\n$('v-grid-wrap').style.display = 'none';\n$('v-fs').style.display = 'block';\nrenderSel(); loadFs(S.fs"
+    "Path);\n}\nfunction fsUp() { if (S.fsParent) loadFs(S.fsParent); }\nfunction loadFs(p) {\nfetch('/api/fs\?path=' + enc(p || '') + '&_=' + Date.now(), "
+    "{ cache: 'no-store' })\n.then(res)\n.then(function (d) {\nif (!d.ok) { toast(d.err || T('toast.dirFail')); return; }\nS.fsPath = d.path || 'A:/'; S.fs"
+    "Parent = d.parent || '';\nS.fsFiles = []; S.fsData = d;\nrenderFs();\n}).catch(function () { toast(T('toast.netErr')); });\n}\nfunction renderFs() {\n"
+    "var d = S.fsData; if (!d) return;\n$('fs-path').textContent = S.fsPath;\n$('fs-up').disabled = !S.fsParent;\nvar dr = $('fs-drives'); dr.innerHTML = '"
+    "';\n(d.drives || []).forEach(function (dv) {\nvar b = document.createElement('button');\nb.className = 'chip sm' + (S.fsPath.indexOf(dv) === 0 \? ' on"
+    "' : '');\nb.textContent = dv;\nb.onclick = function () { loadFs(dv); };\ndr.appendChild(b);\n});\nvar ls = $('fs-list'); ls.innerHTML = ''; S.fsFiles "
+    "= [];\nif (!(d.items || []).length) {\nvar em = document.createElement('div'); em.className = 'empty'; em.textContent = T('fs.empty');\nls.appendChild"
+    "(em); renderSel(); return;\n}\n(d.items || []).forEach(function (it) {\nvar row = document.createElement('div');\nrow.className = 'fsrow' + (S.sdSel[i"
+    "t.path] \? ' sel' : '');\nrow.setAttribute('data-path', it.path);\nif (!it.is_dir && (isPhotoKind(it.kind) || it.kind === 'arw' || it.kind === 'mp4'))"
+    " {\nvar tw = document.createElement('div'); tw.className = 'fsth-wrap';\nvar im = document.createElement('img'); im.className = 'fsth'; im.loading = '"
+    "lazy'; im.alt = it.name;\nim.src = thumbUrl(it.path, it.size, 0); tw.appendChild(im);\nif (it.kind === 'mp4') { var pl = document.createElement('div')"
+    "; pl.className = 'fsth-play'; pl.textContent = '\\u25B6'; tw.appendChild(pl); }\nrow.appendChild(tw);\n} else {\nvar ic = document.createElement('div'"
+    ");\nic.className = 'fsic' + (it.is_dir \? ' dir' : '');\nic.textContent = it.is_dir \? 'DIR' : (it.kind === 'file' \? 'FILE' : kindBadge(it.kind));\nr"
+    "ow.appendChild(ic);\n}\nvar info = document.createElement('div'); info.className = 'fsinfo';\nvar nm = document.createElement('div'); nm.className = '"
+    "fsnm'; nm.textContent = it.name; info.appendChild(nm);\nvar sz = document.createElement('div'); sz.className = 'fssz';\nsz.textContent = it.is_dir \? "
+    "T('fs.folder') : (String(it.kind).toUpperCase() + ' \\u00B7 ' + fmtSz(it.size));\ninfo.appendChild(sz); row.appendChild(info);\nif (it.is_dir) {\nrow."
+    "onclick = function () { loadFs(it.path); };\nvar ar = document.createElement('span'); ar.style.color = 'var(--sub)'; ar.textContent = '\\u203A';\nrow."
+    "appendChild(ar);\n} else {\nS.fsFiles.push(it);\nrow.onclick = function () {\nif (isPhotoKind(it.kind) || it.kind === 'arw' || it.kind === 'mp4') open"
+    "Mod(it);\nelse togglePick(S.sdSel, it.path);\n};\nvar dl = document.createElement('a');\ndl.className = 'btn sm'; dl.textContent = T('fs.download');\n"
+    "dl.href = dlUrl(it.path); dl.download = it.name;\ndl.onclick = function (e) { e.stopPropagation(); };\nrow.appendChild(dl);\nvar cb = document.createE"
+    "lement('div');\ncb.className = 'chk'; cb.style.position = 'static'; cb.textContent = '\\u2713';\ncb.onclick = function (e) { e.stopPropagation(); togg"
+    "lePick(S.sdSel, it.path); };\nrow.appendChild(cb);\n}\nls.appendChild(row);\n});\nrenderSel();\n}\nfunction openMod(it) {\nS.modList = S.sdMode \? S.f"
+    "sFiles : visibleItems();\nS.modIdx = -1;\nfor (var i = 0; i < S.modList.length; i++) if (S.modList[i].path === it.path) { S.modIdx = i; break; }\nif ("
+    "S.modIdx < 0) { S.modList = [it]; S.modIdx = 0; }\nshowMod();\n$('mod').className = 'modal on';\n}\nfunction showMod() {\nvar it = S.modList[S.modIdx]"
+    "; if (!it) return;\nvar bits = [it.name];\nif (it.size) bits.push(fmtSz(it.size));\nif (it.date) bits.push(it.date + (it.time \? ' ' + it.time : ''));"
+    "\n$('mod-name').textContent = bits.join('  \\u00B7  ');\nvar dl = $('mod-dl');\ndl.href = dlUrl(it.path); dl.download = it.name;\ndl.textContent = T(i"
+    "t.kind === 'mp4' \? 'lb.downloadVideo' : 'lb.download');\n$('mod-prev').disabled = S.modIdx <= 0;\n$('mod-next').disabled = S.modIdx >= S.modList.leng"
+    "th - 1;\nvar im = $('mod-img'), vd = $('mod-vid');\nif (it.kind === 'mp4') {\nim.style.display = 'none'; im.removeAttribute('src');\nvd.style.display "
+    "= 'block';\nvd.poster = thumbUrl(it.path, it.size, 1);\nvd.src = origUrl(it.path);\n} else {\nvd.pause(); vd.removeAttribute('src'); vd.load(); vd.sty"
+    "le.display = 'none';\nim.style.display = 'block';\nim.onerror = function () { im.onerror = null; if (isPhotoKind(it.kind)) im.src = origUrl(it.path); "
+    "};\nim.src = thumbUrl(it.path, it.size, 1);\n}\n}\nfunction modStep(d) {\nvar n = S.modIdx + d;\nif (n < 0 || n >= S.modList.length) return;\nS.modIdx"
+    " = n; showMod();\n}\nfunction closeMod() {\n$('mod').className = 'modal';\n$('mod-img').removeAttribute('src');\nvar vd = $('mod-vid'); vd.pause(); vd"
+    ".removeAttribute('src'); vd.load(); vd.style.display = 'none';\n}\nvar CRC_TABLE = null;\nfunction crcTable() {\nif (CRC_TABLE) return CRC_TABLE;\nvar"
+    " t = new Uint32Array(256);\nfor (var n = 0; n < 256; n++) {\nvar c = n;\nfor (var k = 0; k < 8; k++) c = (c & 1) \? (0xEDB88320 ^ (c >>> 1)) : (c >>> "
+    "1);\nt[n] = c >>> 0;\n}\nCRC_TABLE = t;\nreturn t;\n}\nfunction crc32(u8) {\nvar t = crcTable(), c = 0xFFFFFFFF;\nfor (var i = 0; i < u8.length; i++) "
+    "c = t[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);\nreturn (c ^ 0xFFFFFFFF) >>> 0;\n}\nfunction utf8Bytes(s) {\nvar out = [];\nfor (var i = 0; i < s.length; i++) "
+    "{\nvar c = s.charCodeAt(i);\nif (c < 0x80) out.push(c);\nelse if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));\nelse if (c >= 0xD800 && c "
+    "<= 0xDBFF && i + 1 < s.length) {\nvar cp = 0x10000 + (((c & 0x3FF) << 10) | (s.charCodeAt(++i) & 0x3FF));\nout.push(0xF0 | (cp >> 18), 0x80 | ((cp >> "
+    "12) & 0x3F),\n0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F));\n} else {\nout.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));\n}\n"
+    "}\nreturn new Uint8Array(out);\n}\nfunction setU16(a, off, v) { a[off] = v & 0xFF; a[off + 1] = (v >>> 8) & 0xFF; }\nfunction setU32(a, off, v) {\na[o"
+    "ff] = v & 0xFF; a[off + 1] = (v >>> 8) & 0xFF;\na[off + 2] = (v >>> 16) & 0xFF; a[off + 3] = (v >>> 24) & 0xFF;\n}\nfunction dosTime(d) {\nvar year = "
+    "Math.max(1980, d.getFullYear());\nreturn {\ntime: ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >>> 1)) & 0xFFFF,\ndate: (((year - 1"
+    "980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF\n};\n}\nfunction pad2(n) { return n < 10 \? '0' + n : String(n); }\nfunction zipFilenam"
+    "e() {\nvar d = new Date();\nreturn 'ZVE10_Share_' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +\n'_' + pad2(d.getHours()) + pad2(d."
+    "getMinutes()) + pad2(d.getSeconds()) + '.zip';\n}\nfunction uniqueName(name, used) {\nvar dot = name.lastIndexOf('.');\nvar stem = dot > 0 \? name.sli"
+    "ce(0, dot) : name;\nvar ext = dot > 0 \? name.slice(dot) : '';\nvar out = name, k = 1;\nwhile (used[out.toLowerCase()]) {\nk++;\nout = stem + ' (' + k"
+    " + ')' + ext;\n}\nused[out.toLowerCase()] = 1;\nreturn out;\n}\nfunction buildZip(items, rawList) {\nvar parts = [], central = [], offset = 0, used = "
+    "{};\nvar dt = dosTime(new Date());\nfor (var i = 0; i < items.length; i++) {\nvar name = uniqueName(items[i].name || ('file' + (i + 1)), used);\nvar n"
+    "b = utf8Bytes(name);\nvar data = new Uint8Array(rawList[i]);\nvar crc = crc32(data);\nvar lh = new Uint8Array(30 + nb.length);\nsetU32(lh, 0, 0x04034B"
+    "50);\nsetU16(lh, 4, 20);\nsetU16(lh, 6, 0x0800);\nsetU16(lh, 8, 0);\nsetU16(lh, 10, dt.time);\nsetU16(lh, 12, dt.date);\nsetU32(lh, 14, crc);\nsetU32("
+    "lh, 18, data.length);\nsetU32(lh, 22, data.length);\nsetU16(lh, 26, nb.length);\nsetU16(lh, 28, 0);\nlh.set(nb, 30);\nparts.push(lh, data);\nvar ch = "
+    "new Uint8Array(46 + nb.length);\nsetU32(ch, 0, 0x02014B50);\nsetU16(ch, 4, 20);\nsetU16(ch, 6, 20);\nsetU16(ch, 8, 0x0800);\nsetU16(ch, 10, 0);\nsetU1"
+    "6(ch, 12, dt.time);\nsetU16(ch, 14, dt.date);\nsetU32(ch, 16, crc);\nsetU32(ch, 20, data.length);\nsetU32(ch, 24, data.length);\nsetU16(ch, 28, nb.len"
+    "gth);\nsetU16(ch, 30, 0);\nsetU16(ch, 32, 0);\nsetU16(ch, 34, 0);\nsetU16(ch, 36, 0);\nsetU32(ch, 38, 0);\nsetU32(ch, 42, offset);\nch.set(nb, 46);\nc"
+    "entral.push(ch);\noffset += lh.length + data.length;\n}\nvar cdSize = 0;\nfor (var j = 0; j < central.length; j++) {\nparts.push(central[j]);\ncdSize "
+    "+= central[j].length;\n}\nvar eocd = new Uint8Array(22);\nsetU32(eocd, 0, 0x06054B50);\nsetU16(eocd, 4, 0);\nsetU16(eocd, 6, 0);\nsetU16(eocd, 8, item"
+    "s.length);\nsetU16(eocd, 10, items.length);\nsetU32(eocd, 12, cdSize);\nsetU32(eocd, 16, offset);\nsetU16(eocd, 20, 0);\nparts.push(eocd);\nreturn new"
+    " Blob(parts, { type: 'application/zip' });\n}\nfunction saveBlob(blob, filename) {\nvar url = URL.createObjectURL(blob);\nvar a = document.createEleme"
+    "nt('a');\na.href = url; a.download = filename;\ndocument.body.appendChild(a); a.click(); document.body.removeChild(a);\nsetTimeout(function () { URL.r"
+    "evokeObjectURL(url); }, 5000);\n}\nfunction downloadOne(it) {\nvar a = document.createElement('a');\na.href = dlUrl(it.path); a.download = it.name;\nd"
+    "ocument.body.appendChild(a); a.click(); document.body.removeChild(a);\n}\nfunction downloadZip(list) {\nvar raw = [], idx = 0;\n(function next() {\nif"
+    " (idx >= list.length) {\nvar blob;\ntry {\nblob = buildZip(list, raw);\n} catch (e) {\nbusy(false); toast(T('toast.zipFail')); return;\n}\nbusy(false)"
+    ";\nsaveBlob(blob, zipFilename());\nreturn;\n}\nvar it = list[idx];\nbusy(true, T('zip.progress', { i: idx + 1, n: list.length }));\nfetch(origUrl(it.p"
+    "ath), { cache: 'no-store' }).then(function (r) {\nif (r.status === 401) { global.location.reload(); throw 0; }\nif (!r.ok) throw new Error('http ' + r"
+    ".status);\nreturn r.arrayBuffer();\n}).then(function (buf) {\nraw.push(buf);\nidx++;\nnext();\n}).catch(function () {\nbusy(false); toast(T('toast.zip"
+    "Fail'));\n});\n})();\n}\nfunction downloadEach(list) {\nvar i = 0;\n(function nxt() {\nif (i >= list.length) return;\ndownloadOne(list[i++]);\nsetTime"
+    "out(nxt, 420);\n})();\n}\nfunction closeDlChoice() {\nvar d = $('dl-choice'); if (d) d.className = 'modal choice';\nS.dlList = [];\n}\nfunction choose"
+    "Dl(mode) {\nvar list = S.dlList || [];\ncloseDlChoice();\nif (!list.length) return;\nif (mode === 'zip') downloadZip(list);\nelse if (mode === 'each')"
+    " downloadEach(list);\n}\nfunction dlSel() {\nvar list = selectedItems();\nif (!list.length) return;\nif (list.length === 1) { downloadOne(list[0]); re"
+    "turn; }\nS.dlList = list;\n$('dl-sub').textContent = T('dl.sub', { n: list.length });\n$('dl-choice').className = 'modal choice on';\n}\nfunction push"
+    "Sel() {\nvar ks = Object.keys(curSel());\nif (!ks.length) return;\nfetch('/api/ftp_push', {\nmethod: 'POST', headers: { 'Content-Type': 'application/j"
+    "son' },\nbody: JSON.stringify({ paths: ks })\n}).then(res).then(function (res) {\nif (!res.ok) { toast(res.err || T('toast.ftpNeedUrl')); return; }\nt"
+    "oast(T('toast.ftpQueued', { n: res.queued }));\nclearSel();\n}).catch(function () { toast(T('toast.netErr')); });\n}\nfunction pushPending() {\nfetch("
+    "'/api/ftp_push', { method: 'POST', body: '{}' })\n.then(res).then(function (res) {\nif (!res.ok) { toast(res.err || T('toast.ftpNeedUrl')); return; }\n"
+    "toast(T('toast.ftpQueued', { n: res.queued })); pollFtp();\n}).catch(function () { toast(T('toast.netErr')); });\n}\nfunction pollFtp() {\nfetch('/api"
+    "/ftp_status', { cache: 'no-store' }).then(res).then(function (s) {\nvar el = $('ftp-st');\nif (el) {\nel.textContent = T('cfg.ftp.stat', {\ns: s.statu"
+    "s || '-', ok: s.sent_ok, q: s.queued,\np: s.uploading \? (' ' + s.pct + '%') : '', k: (s.kbps > 0) \? (' \\u00B7 ' + s.kbps + ' KB/s') : ''\n});\n}\ni"
+    "f (!S.ftpTmr) {\nS.ftpTmr = setInterval(function () {\nif ($('v-cfg').className.indexOf('on') >= 0) pollFtp();\n}, 1800);\n}\n}).catch(function () { /"
+    "* settings tab may be closed */ });\n}\nfunction fillMyIp() {\nfetch('/api/myip').then(res).then(function (d) {\nif (!d.ok || !d.ip) { toast(T('toast."
+    "ipFail')); return; }\nvar el = $('ftp_url');\nvar cur = (el.value || '').trim();\nif (cur) {\nvar m = cur.match(/^([a-zA-Z]+:\\/\\/)\?([^:\\/]+)(:\\d+"
+    ")\?(\\/.*)\?$/);\nvar proto = (m && m[1]) \? m[1] : 'ftp://';\nvar port = (m && m[3]) \? m[3] : ':2121';\nvar pth = (m && m[4]) \? m[4] : '';\nel.valu"
+    "e = proto + d.ip + port + pth;\n} else {\nel.value = 'ftp://' + d.ip + ':2121';\n}\ntoast(T('toast.ipFilled', { ip: d.ip }));\n}).catch(function () { "
+    "toast(T('toast.netErr')); });\n}\nvar TXT_KEYS = ['wifi_mode', 'ap_ssid', 'ap_channel', 'sta_ssid', 'http_pin',\n'ftp_url', 'ftp_user', 'ftp_remote_di"
+    "r'];\nvar PASS_KEYS = ['ap_pass', 'sta_pass', 'ftp_pass'];\nvar CHK_KEYS = ['auto_start', 'ftp_enabled', 'ftp_auto_push', 'ftp_include_raw'];\nfunctio"
+    "n loadCfg() {\nfetch('/api/config', { cache: 'no-store' }).then(res).then(function (c) {\nTXT_KEYS.forEach(function (k) { var el = $(k); if (el && c[k"
+    "] !== undefined) el.value = c[k]; });\nCHK_KEYS.forEach(function (k) { var el = $(k); if (el) el.checked = !!c[k]; });\nPASS_KEYS.forEach(function (k)"
+    " { S.passSet[k] = !!c[k + '_set']; $(k).value = ''; });\napplyPassPh();\n}).catch(function () { toast(T('toast.netErr')); });\n}\nfunction applyPassPh"
+    "() {\nPASS_KEYS.forEach(function (k) {\nvar el = $(k); if (!el) return;\nvar own = el.getAttribute('data-tp');\nel.setAttribute('placeholder',\nS.pass"
+    "Set[k] \? T('cfg.pass.keep') : (own \? T(own) : ''));\n});\n}\nfunction saveCfg(apply) {\nvar o = {};\n['ap_ssid', 'sta_ssid', 'ftp_url', 'ftp_user', "
+    "'ftp_remote_dir']\n.forEach(function (k) { o[k] = $(k).value; });\nPASS_KEYS.forEach(function (k) { var v = $(k).value; if (v) o[k] = v; });\no.wifi_m"
+    "ode = +$('wifi_mode').value;\no.ap_channel = +$('ap_channel').value;\nCHK_KEYS.forEach(function (k) { o[k] = $(k).checked \? 1 : 0; });\nvar pin = ($("
+    "'http_pin').value || '').trim();\nif (pin && !/^[0-9]{6}$/.test(pin)) { toast(T('toast.pinInvalid')); return; }\no.http_pin = pin;\nif (o.ap_pass && o"
+    ".ap_pass.length < 8) { toast(T('toast.apPassShort')); return; }\nfetch('/api/config', {\nmethod: 'POST', headers: { 'Content-Type': 'application/json'"
+    " }, body: JSON.stringify(o)\n}).then(res).then(function (res) {\nif (!res.ok) { toast(T('toast.cfgFail')); return; }\nif (!apply) { toast(T('toast.cfg"
+    "Saved')); return; }\ntoast(T('toast.cfgApply'));\nfetch('/api/apply_wifi', { method: 'POST' });\n}).catch(function () { toast(T('toast.netErr')); });\n"
+    "}\nfunction eye(id, btn) {\nvar el = $(id); if (!el) return;\nel.type = (el.type === 'password') \? 'text' : 'password';\nbtn.style.color = (el.type ="
+    "== 'text') \? 'var(--ac)' : 'var(--sub)';\n}\nfunction bindGestures() {\nvar stage = $('mod-stage'), x0 = 0, y0 = 0, t0 = 0, armed = 0;\nfunction drag"
+    "Start(x, y) { x0 = x; y0 = y; t0 = Date.now(); armed = 1; }\nfunction dragEnd(x, y) {\nif (!armed) return;\narmed = 0;\nvar dx = x - x0, dy = y - y0;\n"
+    "if (Date.now() - t0 > 700) return;\nif (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.6) modStep(dx < 0 \? 1 : -1);\nelse if (dy > 90 && Math.a"
+    "bs(dy) > Math.abs(dx) * 1.6) closeMod();\n}\nif (stage) {\nif (global.PointerEvent) {\nstage.addEventListener('pointerdown', function (e) {\nif (e.poi"
+    "nterType === 'mouse' && e.button !== 0) return;\ndragStart(e.clientX, e.clientY);\nif (e.pointerType === 'mouse') e.preventDefault();\n});\nstage.addE"
+    "ventListener('pointerup', function (e) { dragEnd(e.clientX, e.clientY); });\nstage.addEventListener('pointercancel', function () { armed = 0; });\nsta"
+    "ge.addEventListener('pointerleave', function () { armed = 0; });\n} else {\nstage.addEventListener('touchstart', function (e) {\nif (!e.touches || e.t"
+    "ouches.length !== 1) return;\ndragStart(e.touches[0].clientX, e.touches[0].clientY);\n}, { passive: true });\nstage.addEventListener('touchend', funct"
+    "ion (e) {\nif (!e.changedTouches || !e.changedTouches.length) return;\ndragEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);\n}, { passiv"
+    "e: true });\n}\n}\ndocument.addEventListener('keydown', function (e) {\nif (e.key === 'Escape' && $('dl-choice').className.indexOf('on') >= 0) {\nclos"
+    "eDlChoice();\nreturn;\n}\nif ($('mod').className.indexOf('on') < 0) return;\nif (e.key === 'ArrowRight') modStep(1);\nelse if (e.key === 'ArrowLeft') "
+    "modStep(-1);\nelse if (e.key === 'Escape') closeMod();\n});\n}\nfunction bindDragScroll() {\nif (!global.PointerEvent) return;\neach(document.querySel"
+    "ectorAll('.bar,.subbar,.chips'), function (row) {\nvar px = 0, sl = 0, on = 0, moved = 0;\nrow.addEventListener('pointerdown', function (e) {\nmoved ="
+    " 0;\nif (e.pointerType === 'touch' || e.button !== 0) return;\nif (row.scrollWidth <= row.clientWidth + 1) return;\npx = e.clientX; sl = row.scrollLef"
+    "t; on = 1;\n});\nrow.addEventListener('pointermove', function (e) {\nif (!on) return;\nvar d = e.clientX - px;\nif (!moved && Math.abs(d) < 4) return;"
+    "\nmoved = 1;\nrow.scrollLeft = sl - d;\ne.preventDefault();\ne.stopPropagation();\n});\nfunction stop() { on = 0; }\nrow.addEventListener('pointerup',"
+    " stop);\nrow.addEventListener('pointercancel', stop);\nrow.addEventListener('pointerleave', stop);\nrow.addEventListener('click', function (e) {\nif ("
+    "moved) { e.preventDefault(); e.stopPropagation(); }\n}, true);\n});\n}\nfunction bindInfinite() {\nif (!global.IntersectionObserver) return;\nvar sent"
+    "inel = $('endline');\nS.io = new IntersectionObserver(function (ents) {\nfor (var i = 0; i < ents.length; i++) {\nif (ents[i].isIntersecting && $('btn"
+    "-more').style.display !== 'none') loadMore();\n}\n}, { rootMargin: '600px' });\nS.io.observe($('btn-more'));\nif (sentinel) S.io.observe(sentinel);\n}"
+    "\nfunction init() {\napplyTheme(load(LS.theme) || 'auto');\nvar d = load(LS.dens); if (d === 's' || d === 'm' || d === 'l') S.dens = d;\nvar g = load("
+    "LS.grp); if (g === '0') S.grpDate = 0;\napplyLang();\nsetDens(S.dens);\n$('btn-grp').className = 'chip sm' + (S.grpDate \? ' on' : '');\n$('btn-grp')."
+    "textContent = T(S.grpDate \? 'group.byDate' : 'group.flat');\nbindGestures();\nbindDragScroll();\nbindInfinite();\nloadMore();\nupdateStatline();\nS.s"
+    "tatTmr = setInterval(updateStatline, 15000);\n}\nglobal.Z = {\nswTab: swTab, setF: setF, setDate: setDate, toggleGrp: toggleGrp,\nsetDens: setDens, lo"
+    "adMore: loadMore, refreshCur: refreshCur, toggleAll: toggleAll, clearSel: clearSel,\nopenSdMode: openSdMode, fsUp: fsUp, openMod: openMod, closeMod: c"
+    "loseMod, modStep: modStep,\ndlSel: dlSel, chooseDl: chooseDl, closeDlChoice: closeDlChoice,\npushSel: pushSel, pushPending: pushPending,\nfillMyIp: fi"
+    "llMyIp, saveCfg: saveCfg, loadCfg: loadCfg, eye: eye,\ncycleTheme: cycleTheme, T: T, _s: S, _init: init\n};\nif (document.readyState === 'loading') do"
+    "cument.addEventListener('DOMContentLoaded', init);\nelse init();\n})(window);</script></body></html>"
 #endif
     ;
 

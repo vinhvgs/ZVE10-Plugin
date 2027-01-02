@@ -45,6 +45,9 @@ typedef struct zvp_share_ui_ctx {
     lv_obj_t *btn_ftp_auto;
     lv_obj_t *lbl_ftp_auto_val;
 
+    lv_obj_t *btn_auto_start;
+    lv_obj_t *lbl_auto_start_val;
+
     lv_obj_t *btn_ftp_push;
     lv_obj_t *lbl_ftp_push_val;
 
@@ -52,6 +55,8 @@ typedef struct zvp_share_ui_ctx {
     lv_obj_t *qr_modal;
     lv_obj_t *qr_wifi;
     lv_obj_t *qr_url;
+    lv_obj_t *qr_ap_pass_btn;
+    lv_obj_t *qr_pin_btn;
     lv_obj_t *qr_close_btn;
 
     /* 插件内选路由器弹窗（扫描列表 + SD导入） */
@@ -72,11 +77,22 @@ typedef struct zvp_share_ui_ctx {
     lv_obj_t *kb_lbl_title;
     lv_obj_t *kb_lbl_pwd;
     lv_obj_t *kb_btnm;
-    uint8_t   kb_mode; /* 0=小写 1=大写 2=数字符号 */
+    uint8_t   kb_mode;   /* 0=小写 1=大写 2=数字符号 */
+    uint8_t   kb_target; /* 0=STA router pass, 1=default AP pass, 2=default 6-digit PIN */
     char      kb_ssid[33];
     char      kb_pwd[65];
     bool      reconnect_after_stop;
 } zvp_share_ui_ctx_t;
+
+enum {
+    ZVP_KB_TARGET_STA      = 0,
+    ZVP_KB_TARGET_AP_PASS  = 1,
+    ZVP_KB_TARGET_HTTP_PIN = 2,
+};
+
+#define ZVP_KB_LBL_CLEAR  ZVP_TR("清空", "Clear", "Xóa", "クリア", "ล้าง", "Hapus", "清空")
+#define ZVP_KB_LBL_CANCEL ZVP_TR("取消", "Cancel", "Hủy", "取消", "ยกเลิก", "Batal", "取消")
+#define ZVP_KB_LBL_OK     ZVP_TR("保存", "Save", "Lưu", "保存", "บันทึก", "Simpan", "儲存")
 
 static zvp_share_ui_ctx_t s_sh;
 
@@ -87,33 +103,42 @@ static const char *const k_kb_lower[] = {
     "q", "w", "e", "r", "t", "y", "u", "i", "o", "p", "\n",
     "a", "s", "d", "f", "g", "h", "j", "k", "l", "-", "\n",
     "ABC", "z", "x", "c", "v", "b", "n", "m", "_", "<X", "\n",
-    "123", "清空", "取消", "连接", ""
+    "123", ZVP_KB_LBL_CLEAR, ZVP_KB_LBL_CANCEL, ZVP_KB_LBL_OK, ""
 };
 
 static const char *const k_kb_upper[] = {
     "Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "\n",
     "A", "S", "D", "F", "G", "H", "J", "K", "L", ".", "\n",
     "abc", "Z", "X", "C", "V", "B", "N", "M", "@", "<X", "\n",
-    "123", "清空", "取消", "连接", ""
+    "123", ZVP_KB_LBL_CLEAR, ZVP_KB_LBL_CANCEL, ZVP_KB_LBL_OK, ""
 };
 
 static const char *const k_kb_sym[] = {
     "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "\n",
     "!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "\n",
     "abc", "-", "_", "+", "=", ".", ",", "?", "/", "<X", "\n",
-    "ABC", "清空", "取消", "连接", ""
+    "ABC", ZVP_KB_LBL_CLEAR, ZVP_KB_LBL_CANCEL, ZVP_KB_LBL_OK, ""
 };
 
 static void share_close_kb_modal(zvp_ui_t *ui)
 {
     if (s_sh.kb_modal) {
+        uint8_t prev_target = s_sh.kb_target;
         lv_obj_delete(s_sh.kb_modal);
         s_sh.kb_modal = NULL;
         s_sh.kb_lbl_title = NULL;
         s_sh.kb_lbl_pwd = NULL;
         s_sh.kb_btnm = NULL;
-        if (ui && s_sh.ap_btn_scan) {
-            zvp_ui_set_focus_obj(ui, s_sh.ap_btn_scan);
+        if (ui) {
+            if (prev_target == ZVP_KB_TARGET_AP_PASS && s_sh.qr_ap_pass_btn) {
+                zvp_ui_set_focus_obj(ui, s_sh.qr_ap_pass_btn);
+            } else if (prev_target == ZVP_KB_TARGET_HTTP_PIN && s_sh.qr_pin_btn) {
+                zvp_ui_set_focus_obj(ui, s_sh.qr_pin_btn);
+            } else if (s_sh.ap_btn_scan) {
+                zvp_ui_set_focus_obj(ui, s_sh.ap_btn_scan);
+            } else if (s_sh.btn_qr) {
+                zvp_ui_set_focus_obj(ui, s_sh.btn_qr);
+            }
         }
     }
 }
@@ -123,6 +148,16 @@ static void kb_refresh_pwd_label(void)
     if (!s_sh.kb_lbl_pwd) return;
     if (s_sh.kb_pwd[0]) {
         zvp_ui_set_label_if_changed(s_sh.kb_lbl_pwd, s_sh.kb_pwd);
+    } else if (s_sh.kb_target == ZVP_KB_TARGET_AP_PASS) {
+        zvp_ui_set_label_if_changed(
+            s_sh.kb_lbl_pwd,
+            ZVP_TR("输入至少 8 位热点密码", "Enter AP pass (min 8 chars)", "Nhập mật khẩu AP (>= 8 ký tự)",
+                   "8文字以上のAPパスワード", "ใส่รหัส AP (>= 8 ตัว)", "Sandi AP min 8 karakter", "輸入至少 8 位熱點密碼"));
+    } else if (s_sh.kb_target == ZVP_KB_TARGET_HTTP_PIN) {
+        zvp_ui_set_label_if_changed(
+            s_sh.kb_lbl_pwd,
+            ZVP_TR("留空=每次随机 · 输入6位数字=固定", "Empty = random · 6 digits = fixed", "Trống = ngẫu nhiên · 6 số = cố định",
+                   "空欄=毎回ランダム・6桁=固定", "ว่าง=สุ่ม · 6 หลัก=คงที่", "Kosong = acak · 6 digit = tetap", "留空=每次隨機 · 輸入6位數字=固定"));
     } else {
         zvp_ui_set_label_if_changed(
             s_sh.kb_lbl_pwd,
@@ -143,6 +178,8 @@ static void kb_apply_mode_map(void)
 }
 
 static void share_close_ap_modal(zvp_ui_t *ui);
+static void share_close_qr_modal(zvp_ui_t *ui);
+static void share_open_qr_modal(zvp_ui_t *ui, const zvp_runtime_t *rt);
 
 static void on_kb_btnm_event(lv_event_t *e)
 {
@@ -175,52 +212,119 @@ static void on_kb_btnm_event(lv_event_t *e)
         kb_refresh_pwd_label();
         return;
     }
-    if (strcmp(txt, "清空") == 0) {
+    if (strcmp(txt, ZVP_KB_LBL_CLEAR) == 0) {
         s_sh.kb_pwd[0] = '\0';
         kb_refresh_pwd_label();
         return;
     }
-    if (strcmp(txt, "取消") == 0) {
+    if (strcmp(txt, ZVP_KB_LBL_CANCEL) == 0) {
         share_close_kb_modal(rt ? &rt->ui : NULL);
         return;
     }
-    if (strcmp(txt, "连接") == 0) {
-        if (rt) {
-            (void)zvp_share_set_sta_credentials(&rt->share, s_sh.kb_ssid, s_sh.kb_pwd, true);
+    if (strcmp(txt, ZVP_KB_LBL_OK) == 0) {
+        if (!rt) return;
+        if (s_sh.kb_target == ZVP_KB_TARGET_AP_PASS) {
+            if (zvp_share_set_ap_pass(&rt->share, s_sh.kb_pwd) != 0) {
+                if (s_sh.kb_lbl_title) {
+                    zvp_ui_set_label_if_changed(
+                        s_sh.kb_lbl_title,
+                        ZVP_TR("AP 密码至少 8 位！", "AP pass needs >= 8 chars!", "Mật khẩu AP phải >= 8 ký tự!",
+                               "APパスワードは8文字以上!", "รหัส AP ต้อง >= 8 ตัว!", "Sandi AP min 8 karakter!", "AP 密碼至少 8 位！"));
+                }
+                return;
+            }
             share_close_kb_modal(&rt->ui);
-            share_close_ap_modal(&rt->ui);
-            zvp_ui_share_subpage_refresh(&rt->ui, rt);
-            /* 若当前已开启，先异步停干净后再在 refresh 中自动重连新路由器 */
-            if (rt->share.state == ZVP_SHARE_READY) {
+            share_close_qr_modal(&rt->ui);
+            if (rt->share.cfg.wifi_mode == ZVP_SHARE_WIFI_AP && rt->share.state == ZVP_SHARE_READY) {
                 s_sh.reconnect_after_stop = true;
                 (void)zvp_share_set_enabled(&rt->share, false);
-            } else {
-                s_sh.reconnect_after_stop = false;
-                (void)zvp_share_set_enabled(&rt->share, true);
             }
+            zvp_ui_share_subpage_refresh(&rt->ui, rt);
             zvp_ui_refresh(&rt->ui);
+            return;
         }
+        if (s_sh.kb_target == ZVP_KB_TARGET_HTTP_PIN) {
+            if (zvp_share_set_http_pin(&rt->share, s_sh.kb_pwd) != 0) {
+                if (s_sh.kb_lbl_title) {
+                    zvp_ui_set_label_if_changed(
+                        s_sh.kb_lbl_title,
+                        ZVP_TR("请输入 6 位数字或留空！", "Need 6 digits or empty!", "Nhập đúng 6 chữ số hoặc để trống!",
+                               "6桁の数字か空欄にしてください!", "ใส่เลข 6 หลักหรือเว้นว่าง!", "Harus 6 digit atau kosong!", "請輸入 6 位數字或留空！"));
+                }
+                return;
+            }
+            share_close_kb_modal(&rt->ui);
+            share_open_qr_modal(&rt->ui, rt);
+            zvp_ui_share_subpage_refresh(&rt->ui, rt);
+            zvp_ui_refresh(&rt->ui);
+            return;
+        }
+        (void)zvp_share_set_sta_credentials(&rt->share, s_sh.kb_ssid, s_sh.kb_pwd, true);
+        share_close_kb_modal(&rt->ui);
+        share_close_ap_modal(&rt->ui);
+        zvp_ui_share_subpage_refresh(&rt->ui, rt);
+        /* 若当前已开启，先异步停干净后再在 refresh 中自动重连新路由器 */
+        if (rt->share.state == ZVP_SHARE_READY) {
+            s_sh.reconnect_after_stop = true;
+            (void)zvp_share_set_enabled(&rt->share, false);
+        } else {
+            s_sh.reconnect_after_stop = false;
+            (void)zvp_share_set_enabled(&rt->share, true);
+        }
+        zvp_ui_refresh(&rt->ui);
         return;
     }
 
     size_t l = strlen(s_sh.kb_pwd);
+    if (s_sh.kb_target == ZVP_KB_TARGET_HTTP_PIN) {
+        if (txt[0] >= '0' && txt[0] <= '9' && txt[1] == '\0' && l < ZVP_SHARE_TOKEN_LEN) {
+            s_sh.kb_pwd[l] = txt[0];
+            s_sh.kb_pwd[l + 1u] = '\0';
+            kb_refresh_pwd_label();
+        }
+        return;
+    }
     if (l + strlen(txt) < sizeof(s_sh.kb_pwd)) {
         strcat(s_sh.kb_pwd, txt);
         kb_refresh_pwd_label();
     }
 }
 
-static void share_open_kb_modal(zvp_ui_t *ui, const zvp_runtime_t *rt, const char *ssid)
+static void share_open_kb_modal_ex(zvp_ui_t *ui, const zvp_runtime_t *rt,
+                                   uint8_t target, const char *ssid)
 {
-    if (!ui || !s_sh.sub_win || !ssid || !ssid[0]) return;
+    if (!ui || !s_sh.sub_win) return;
+    if (target == ZVP_KB_TARGET_STA && (!ssid || !ssid[0])) return;
     share_close_kb_modal(ui);
-    snprintf(s_sh.kb_ssid, sizeof(s_sh.kb_ssid), "%s", ssid);
-    if (rt && strcmp(rt->share.cfg.sta_ssid, ssid) == 0 && rt->share.cfg.sta_pass[0]) {
-        snprintf(s_sh.kb_pwd, sizeof(s_sh.kb_pwd), "%s", rt->share.cfg.sta_pass);
+    s_sh.kb_target = target;
+
+    char tb[88];
+    if (target == ZVP_KB_TARGET_AP_PASS) {
+        s_sh.kb_ssid[0] = '\0';
+        snprintf(s_sh.kb_pwd, sizeof(s_sh.kb_pwd), "%s",
+                 (rt && rt->share.cfg.ap_pass[0]) ? rt->share.cfg.ap_pass : "12345678");
+        s_sh.kb_mode = 0u;
+        snprintf(tb, sizeof(tb), "%s",
+                 ZVP_TR("默认 AP 密码 (重启保留)", "Default AP Pass (Saved)", "Mật khẩu AP mặc định (Lưu vĩnh viễn)",
+                        "デフォルトAPパスワード", "รหัสผ่าน AP เริ่มต้น", "Sandi AP Default", "預設 AP 密碼 (重啟保留)"));
+    } else if (target == ZVP_KB_TARGET_HTTP_PIN) {
+        s_sh.kb_ssid[0] = '\0';
+        snprintf(s_sh.kb_pwd, sizeof(s_sh.kb_pwd), "%s",
+                 (rt && rt->share.cfg.http_pin[0]) ? rt->share.cfg.http_pin : "");
+        s_sh.kb_mode = 2u; /* numeric row at top */
+        snprintf(tb, sizeof(tb), "%s",
+                 ZVP_TR("默认 6 位 PIN (留空=随机)", "Default 6-digit PIN (Empty=Rnd)", "PIN mặc định 6 số (Trống=Ngẫu nhiên)",
+                        "デフォルト6桁PIN (空欄=ランダム)", "PIN เริ่มต้น 6 หลัก", "PIN 6 digit Default", "預設 6 位 PIN (留空=隨機)"));
     } else {
-        s_sh.kb_pwd[0] = '\0';
+        snprintf(s_sh.kb_ssid, sizeof(s_sh.kb_ssid), "%s", ssid);
+        if (rt && strcmp(rt->share.cfg.sta_ssid, ssid) == 0 && rt->share.cfg.sta_pass[0]) {
+            snprintf(s_sh.kb_pwd, sizeof(s_sh.kb_pwd), "%s", rt->share.cfg.sta_pass);
+        } else {
+            s_sh.kb_pwd[0] = '\0';
+        }
+        s_sh.kb_mode = 0u;
+        snprintf(tb, sizeof(tb), "Wi-Fi: %s", s_sh.kb_ssid);
     }
-    s_sh.kb_mode = 0u;
 
     lv_obj_t *m = lv_obj_create(s_sh.sub_win);
     lv_obj_set_pos(m, 0, 0);
@@ -233,8 +337,6 @@ static void share_open_kb_modal(zvp_ui_t *ui, const zvp_runtime_t *rt, const cha
     lv_obj_clear_flag(m, LV_OBJ_FLAG_SCROLLABLE);
     s_sh.kb_modal = m;
 
-    char tb[80];
-    snprintf(tb, sizeof(tb), "Wi-Fi: %s", s_sh.kb_ssid);
     s_sh.kb_lbl_title = zvp_ui_make_label(m, tb, &zvp_font_zh20, ZVP_COLOR_FOCUS_AMBER);
     lv_obj_set_pos(s_sh.kb_lbl_title, 16, 10);
     lv_obj_set_width(s_sh.kb_lbl_title, 608);
@@ -254,7 +356,7 @@ static void share_open_kb_modal(zvp_ui_t *ui, const zvp_runtime_t *rt, const cha
     lv_obj_t *bm = lv_buttonmatrix_create(m);
     lv_obj_set_pos(bm, 10, 90);
     lv_obj_set_size(bm, 620, 274);
-    lv_buttonmatrix_set_map(bm, (const char **)k_kb_lower);
+    lv_buttonmatrix_set_map(bm, (const char **)((s_sh.kb_mode == 2u) ? k_kb_sym : k_kb_lower));
     lv_obj_set_style_bg_color(bm, ZVP_COLOR_M1_CANVAS, 0);
     lv_obj_set_style_bg_opa(bm, LV_OPA_COVER, 0);
     lv_obj_set_style_border_width(bm, 0, 0);
@@ -354,11 +456,11 @@ static void share_ap_rebuild_list(const zvp_runtime_t *rt)
             } else {
                 zvp_ui_set_label_if_changed(
                     s_sh.ap_lbl_hint,
-                    ZVP_TR("点击右上「扫描」搜寻路由器，或点「导入SD」读取 zvp_wifi.conf",
-                           "Tap Scan to find routers, or Import SD for zvp_wifi.conf",
+                    ZVP_TR("点击右上「扫描」搜寻路由器，或点「导入SD」读取 ZVP/CONFIG/WIFI.CNF",
+                           "Tap Scan to find routers, or Import SD for ZVP/CONFIG/WIFI.CNF",
                            "Chạm Quét để tìm Wi-Fi hoặc Nhập SD",
                            "右上の「スキャン」または「SD読込」を選択",
-                           "แตะสแกนเพื่อหาเราเตอร์ หรือนำเข้า SD", "Ketuk Pindai untuk cari router, atau Muat SD untuk zvp_wifi.conf", "點選右上「掃描」搜尋路由器，或點「匯入SD」讀取 zvp_wifi.conf"));
+                           "แตะสแกนเพื่อหาเราเตอร์ หรือนำเข้า SD", "Ketuk Pindai untuk cari router, atau Muat SD untuk ZVP/CONFIG/WIFI.CNF", "點選右上「掃描」搜尋路由器，或點「匯入SD」讀取 ZVP/CONFIG/WIFI.CNF"));
             }
             zvp_ui_set_hidden_if_changed(s_sh.ap_lbl_hint, false);
         }
@@ -475,11 +577,11 @@ static void on_ap_sd_clicked(lv_event_t *e)
     } else if (s_sh.ap_lbl_hint) {
         zvp_ui_set_label_if_changed(
             s_sh.ap_lbl_hint,
-            ZVP_TR("未在 SD 卡找到 zvp_wifi.conf (ssid=/psk=)",
-                   "No zvp_wifi.conf found on SD card",
-                   "Không thấy zvp_wifi.conf trên SD",
-                   "SDに zvp_wifi.conf がありません",
-                   "ไม่พบ zvp_wifi.conf บน SD", "zvp_wifi.conf tidak ada di SD", "未在 SD 卡找到 zvp_wifi.conf (ssid=/psk=)"));
+            ZVP_TR("未找到 ZVP/CONFIG/WIFI.CNF (ssid=/psk=)",
+                   "No ZVP/CONFIG/WIFI.CNF on SD card",
+                   "Không thấy ZVP/CONFIG/WIFI.CNF trên SD",
+                   "SDに ZVP/CONFIG/WIFI.CNF がありません",
+                   "ไม่พบ ZVP/CONFIG/WIFI.CNF บน SD", "ZVP/CONFIG/WIFI.CNF tidak ada di SD", "未找到 ZVP/CONFIG/WIFI.CNF (ssid=/psk=)"));
         zvp_ui_set_hidden_if_changed(s_sh.ap_lbl_hint, false);
     }
 }
@@ -566,6 +668,11 @@ static void share_open_ap_modal(zvp_ui_t *ui, zvp_runtime_t *rt)
 /* ============================================================================
  * 3. 双二维码弹窗（按需创建、关闭即销毁）
  * ========================================================================== */
+static void share_open_kb_modal(zvp_ui_t *ui, const zvp_runtime_t *rt, const char *ssid)
+{
+    share_open_kb_modal_ex(ui, rt, ZVP_KB_TARGET_STA, ssid);
+}
+
 static void share_close_qr_modal(zvp_ui_t *ui)
 {
     if (s_sh.qr_modal) {
@@ -573,11 +680,27 @@ static void share_close_qr_modal(zvp_ui_t *ui)
         s_sh.qr_modal = NULL;
         s_sh.qr_wifi = NULL;
         s_sh.qr_url = NULL;
+        s_sh.qr_ap_pass_btn = NULL;
+        s_sh.qr_pin_btn = NULL;
         s_sh.qr_close_btn = NULL;
         if (ui && s_sh.btn_qr) {
             zvp_ui_set_focus_obj(ui, s_sh.btn_qr);
         }
     }
+}
+
+static void on_qr_ap_pass_clicked(lv_event_t *e)
+{
+    (void)e;
+    zvp_runtime_t *rt = zvp_runtime_get();
+    if (rt) share_open_kb_modal_ex(&rt->ui, rt, ZVP_KB_TARGET_AP_PASS, NULL);
+}
+
+static void on_qr_pin_clicked(lv_event_t *e)
+{
+    (void)e;
+    zvp_runtime_t *rt = zvp_runtime_get();
+    if (rt) share_open_kb_modal_ex(&rt->ui, rt, ZVP_KB_TARGET_HTTP_PIN, NULL);
 }
 
 static void on_qr_close_clicked(lv_event_t *e)
@@ -616,7 +739,7 @@ static void share_open_qr_modal(zvp_ui_t *ui, const zvp_runtime_t *rt)
                "Wi-Fi接続またはWebギャラリーをスキャン",
                "สแกน QR เพื่อเชื่อมต่อ Wi-Fi หรือเปิดแกลเลอรี", "Pindai QR Wi-Fi atau buka URL Galeri Web", "手機掃碼連線 Wi-Fi 或直接開啟網頁相簿"),
         &zvp_font_zh20, ZVP_COLOR_WHITE);
-    lv_obj_set_pos(lt, 24, 14);
+    lv_obj_set_pos(lt, 24, 12);
     lv_obj_set_width(lt, 592);
     lv_obj_set_style_text_align(lt, LV_TEXT_ALIGN_CENTER, 0);
 
@@ -626,18 +749,26 @@ static void share_open_qr_modal(zvp_ui_t *ui, const zvp_runtime_t *rt)
     lv_qrcode_set_light_color(qw, lv_color_hex(0xFFFFFF));
     lv_obj_set_style_border_color(qw, lv_color_hex(0xFFFFFF), 0);
     lv_obj_set_style_border_width(qw, 6, 0);
-    lv_obj_set_pos(qw, 72, 54);
+    lv_obj_set_pos(qw, 72, 48);
     const char *wq = wifi_qr[0] ? wifi_qr : "WIFI:T:WPA;S:ZVE10-Share;P:12345678;;";
     (void)lv_qrcode_update(qw, wq, strlen(wq));
     s_sh.qr_wifi = qw;
 
-    lv_obj_t *lw = zvp_ui_make_label(
-        m,
-        ZVP_TR("1. 连相机热点 (AP)", "1. Join Wi-Fi AP", "1. Kết nối AP", "1. Wi-Fi AP接続", "1. เชื่อมต่อ AP", "1. Hubung AP Wi-Fi", "1. 連相機熱點 (AP)"),
-        &zvp_font_zh18, ZVP_COLOR_FOCUS_AMBER);
-    lv_obj_set_pos(lw, 44, 256);
-    lv_obj_set_width(lw, 252);
+    char wifi_disp[112] = { 0 };
+    if (rt->share.cfg.wifi_mode == ZVP_SHARE_WIFI_STA) {
+        snprintf(wifi_disp, sizeof(wifi_disp), "Router: %s",
+                 rt->share.cfg.sta_ssid[0] ? rt->share.cfg.sta_ssid : "--");
+    } else {
+        const char *ap_name = rt->share.active_ssid[0] ? rt->share.active_ssid
+                            : (rt->share.cfg.ap_ssid[0] ? rt->share.cfg.ap_ssid : "ZVE10-Share");
+        const char *ap_pw = (strlen(rt->share.cfg.ap_pass) >= 8u) ? rt->share.cfg.ap_pass : "12345678";
+        snprintf(wifi_disp, sizeof(wifi_disp), "AP: %s\nPass: %s", ap_name, ap_pw);
+    }
+    lv_obj_t *lw = zvp_ui_make_label(m, wifi_disp, &zvp_font_zh18, ZVP_COLOR_FOCUS_AMBER);
+    lv_obj_set_pos(lw, 24, 244);
+    lv_obj_set_width(lw, 288);
     lv_obj_set_style_text_align(lw, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(lw, LV_LABEL_LONG_CLIP);
 
     lv_obj_t *qu = lv_qrcode_create(m);
     lv_qrcode_set_size(qu, 184);
@@ -645,31 +776,57 @@ static void share_open_qr_modal(zvp_ui_t *ui, const zvp_runtime_t *rt)
     lv_qrcode_set_light_color(qu, lv_color_hex(0xFFFFFF));
     lv_obj_set_style_border_color(qu, lv_color_hex(0xFFFFFF), 0);
     lv_obj_set_style_border_width(qu, 6, 0);
-    lv_obj_set_pos(qu, 372, 54);
+    lv_obj_set_pos(qu, 372, 48);
     const char *u = url_qr[0] ? url_qr : "http://192.168.43.1:8080";
     (void)lv_qrcode_update(qu, u, strlen(u));
     s_sh.qr_url = qu;
 
-    char url_disp[96] = { 0 };
+    char url_disp[112] = { 0 };
     const char *disp_ip = rt->share.active_ip[0] ? rt->share.active_ip : "192.168.43.1";
     uint16_t disp_port = rt->share.cfg.http_port ? rt->share.cfg.http_port : ZVP_SHARE_DEFAULT_HTTP_PORT;
     /* 跟二维码保持同一个 scheme，否则屏幕写 http 而扫出来是 https，用户会以为出错 */
     const char *disp_sch = rt->share.https_on ? "https" : "http";
     if (rt->share.http_token[0]) {
-        snprintf(url_disp, sizeof(url_disp), "%s://%s:%u\nPIN: %s", disp_sch,
-                 disp_ip, (unsigned)disp_port, rt->share.http_token);
+        const char *pin_tag = rt->share.cfg.http_pin[0]
+            ? ZVP_TR("固定", "Fixed", "Cố định", "固定", "คงที่", "Tetap", "固定")
+            : ZVP_TR("随机", "Rnd", "Ngẫu nhiên", "ランダム", "สุ่ม", "Acak", "隨機");
+        snprintf(url_disp, sizeof(url_disp), "%s://%s:%u\nPIN: %s (%s)", disp_sch,
+                 disp_ip, (unsigned)disp_port, rt->share.http_token, pin_tag);
     } else {
         snprintf(url_disp, sizeof(url_disp), "%s://%s:%u", disp_sch, disp_ip, (unsigned)disp_port);
     }
     lv_obj_t *lu = zvp_ui_make_label(m, url_disp, &zvp_font_zh18, ZVP_COLOR_EDIT_GREEN);
-    lv_obj_set_pos(lu, 336, 250);
-    lv_obj_set_width(lu, 268);
+    lv_obj_set_pos(lu, 324, 244);
+    lv_obj_set_width(lu, 296);
     lv_obj_set_style_text_align(lu, LV_TEXT_ALIGN_CENTER, 0);
     lv_label_set_long_mode(lu, LV_LABEL_LONG_CLIP);
 
+    /* 3 bottom buttons: Set AP Pass | Set Default PIN | Close */
+    lv_obj_t *bp = lv_button_create(m);
+    lv_obj_set_pos(bp, 24, 306);
+    lv_obj_set_size(bp, 188, 46);
+    zvp_ui_style_m1_mini_btn(bp, ZVP_UI_TONE_NEUTRAL);
+    lv_obj_add_event_cb(bp, on_qr_ap_pass_clicked, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *lp = zvp_ui_make_label(bp,
+                                     ZVP_TR("改 AP 密码", "Set AP Pass", "Pass AP", "APパス", "รหัส AP", "Sandi AP", "改 AP 密碼"),
+                                     &zvp_font_zh18, ZVP_COLOR_WHITE);
+    lv_obj_center(lp);
+    s_sh.qr_ap_pass_btn = bp;
+
+    lv_obj_t *bn = lv_button_create(m);
+    lv_obj_set_pos(bn, 226, 306);
+    lv_obj_set_size(bn, 188, 46);
+    zvp_ui_style_m1_mini_btn(bn, ZVP_UI_TONE_NEUTRAL);
+    lv_obj_add_event_cb(bn, on_qr_pin_clicked, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *ln = zvp_ui_make_label(bn,
+                                     ZVP_TR("默认 PIN", "Default PIN", "PIN mặc định", "固定 PIN", "PIN เริ่มต้น", "PIN Default", "預設 PIN"),
+                                     &zvp_font_zh18, ZVP_COLOR_WHITE);
+    lv_obj_center(ln);
+    s_sh.qr_pin_btn = bn;
+
     lv_obj_t *bc = lv_button_create(m);
-    lv_obj_set_pos(bc, 240, 304);
-    lv_obj_set_size(bc, 160, 44);
+    lv_obj_set_pos(bc, 428, 306);
+    lv_obj_set_size(bc, 188, 46);
     zvp_ui_style_m1_mini_btn(bc, ZVP_UI_TONE_AMBER);
     lv_obj_add_event_cb(bc, on_qr_close_clicked, LV_EVENT_CLICKED, NULL);
     lv_obj_t *lc = zvp_ui_make_label(bc,
@@ -749,6 +906,15 @@ static void on_ftp_auto_clicked(lv_event_t *e)
     zvp_runtime_t *rt = zvp_runtime_get();
     if (!rt) return;
     (void)zvp_share_toggle_ftp_auto(&rt->share);
+    zvp_ui_refresh(&rt->ui);
+}
+
+static void on_auto_start_clicked(lv_event_t *e)
+{
+    (void)e;
+    zvp_runtime_t *rt = zvp_runtime_get();
+    if (!rt) return;
+    (void)zvp_share_toggle_auto_start(&rt->share);
     zvp_ui_refresh(&rt->ui);
 }
 
@@ -861,13 +1027,16 @@ void zvp_ui_share_subpage_build(zvp_ui_t *ui, lv_obj_t *page,
                                    ZVP_TR("热点信道", "AP Channel", "Kênh AP", "APチャンネル", "ช่องสัญญาณ AP", "Kanal AP", "熱點通道"),
                                    on_channel_clicked, &s_sh.lbl_channel_val);
 
-    /* 行 2 (y=212, h=70): 网页快传码 / FTP 自动推（对称两列铺满 608px） */
-    s_sh.btn_qr        = make_tile(win, 16, 212, 299, 70,
-                                   ZVP_TR("网页快传码", "QR Connect", "Mã QR Web", "QR接続", "คิวอาร์โค้ด", "Koneksi QR", "網頁快傳碼"),
-                                   on_qr_clicked, &s_sh.lbl_qr_val);
-    s_sh.btn_ftp_auto  = make_tile(win, 325, 212, 299, 70,
-                                   ZVP_TR("FTP 边拍边推", "FTP Auto", "FTP tự động", "FTP自動送信", "FTP ส่งอัตโนมัติ", "FTP Oto", "FTP 邊拍邊推"),
-                                   on_ftp_auto_clicked, &s_sh.lbl_ftp_auto_val);
+    /* 行 2 (y=212, h=70): 网页快传码 / FTP 边拍边推 / 开机自启（与行 1 对称 3 列） */
+    s_sh.btn_qr         = make_tile(win, 16, 212, 196, 70,
+                                    ZVP_TR("网页快传码", "QR Connect", "Mã QR Web", "QR接続", "คิวอาร์โค้ด", "Koneksi QR", "網頁快傳碼"),
+                                    on_qr_clicked, &s_sh.lbl_qr_val);
+    s_sh.btn_ftp_auto   = make_tile(win, 222, 212, 196, 70,
+                                    ZVP_TR("FTP 边拍边推", "FTP Auto", "FTP tự động", "FTP自動送信", "FTP ส่งอัตโนมัติ", "FTP Oto", "FTP 邊拍邊推"),
+                                    on_ftp_auto_clicked, &s_sh.lbl_ftp_auto_val);
+    s_sh.btn_auto_start = make_tile(win, 428, 212, 196, 70,
+                                    ZVP_TR("开机自启", "Auto Start", "Tự khởi động", "起動時自動ON", "เปิดอัตโนมัติ", "Mulai Oto", "開機自啟"),
+                                    on_auto_start_clicked, &s_sh.lbl_auto_start_val);
 
     /* 行 3 (y=290, h=68): 通栏立即推图 */
     s_sh.btn_ftp_push = lv_button_create(win);
@@ -999,6 +1168,13 @@ void zvp_ui_share_subpage_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         ftp_auto ? ZVP_TR("自动开启", "Auto ON", "Tự động bật", "自動オン", "อัตโนมัติเปิด", "Oto ON", "自動開啟")
                  : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"));
 
+    bool auto_start = (sh->cfg.auto_start != 0u);
+    zvp_ui_set_m1_card_active(s_sh.btn_auto_start, auto_start);
+    zvp_ui_set_label_if_changed(
+        s_sh.lbl_auto_start_val,
+        auto_start ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON", "已開啟")
+                   : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF", "已關閉"));
+
     zvp_ui_set_label_if_changed(s_sh.lbl_ftp_push_val, sh->ftp_status_text);
 }
 
@@ -1064,7 +1240,22 @@ bool zvp_ui_share_subpage_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_m
         return true;
     }
     if (s_sh.qr_modal) {
-        if (act_mask & (ZVP_ACT_NAV_ENTER | ZVP_ACT_NAV_LEFT)) {
+        lv_obj_t *cur = ui->focused_obj;
+        if (cur == s_sh.qr_ap_pass_btn) {
+            if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.qr_pin_btn);
+            else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) share_close_qr_modal(ui);
+            else if (act_mask & ZVP_ACT_NAV_ENTER) share_open_kb_modal_ex(ui, rt, ZVP_KB_TARGET_AP_PASS, NULL);
+            return true;
+        }
+        if (cur == s_sh.qr_pin_btn) {
+            if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sh.qr_ap_pass_btn);
+            else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.qr_close_btn);
+            else if (act_mask & ZVP_ACT_NAV_ENTER) share_open_kb_modal_ex(ui, rt, ZVP_KB_TARGET_HTTP_PIN, NULL);
+            return true;
+        }
+        if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) {
+            zvp_ui_set_focus_obj(ui, s_sh.qr_pin_btn);
+        } else if (act_mask & ZVP_ACT_NAV_ENTER) {
             share_close_qr_modal(ui);
         }
         return true;
@@ -1095,14 +1286,15 @@ bool zvp_ui_share_subpage_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_m
         if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_toggle);
         else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sh.btn_wifi_mode);
         else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_channel);
-        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sh.btn_qr);
+        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_auto);
         else if (act_mask & ZVP_ACT_NAV_ENTER) share_open_ap_modal(ui, rt);
         return true;
     }
     if (cur == s_sh.btn_channel) {
         if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_toggle);
         else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sh.btn_router);
-        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_auto);
+        else if (act_mask & (ZVP_ACT_NAV_DOWN)) zvp_ui_set_focus_obj(ui, s_sh.btn_auto_start);
+        else if (act_mask & ZVP_ACT_DIAL_NEXT) zvp_ui_set_focus_obj(ui, s_sh.btn_qr);
         else if (act_mask & ZVP_ACT_NAV_ENTER) on_channel_clicked(NULL);
         return true;
     }
@@ -1110,15 +1302,23 @@ bool zvp_ui_share_subpage_on_key(zvp_ui_t *ui, zvp_runtime_t *rt, uint32_t act_m
         if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_wifi_mode);
         else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_auto);
         else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_push);
-        else if (act_mask & ZVP_ACT_DIAL_PREV) zvp_ui_set_focus_obj(ui, s_sh.btn_wifi_mode);
+        else if (act_mask & ZVP_ACT_DIAL_PREV) zvp_ui_set_focus_obj(ui, s_sh.btn_channel);
         else if (act_mask & ZVP_ACT_NAV_ENTER) share_open_qr_modal(ui, rt);
         return true;
     }
     if (cur == s_sh.btn_ftp_auto) {
-        if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_channel);
+        if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_router);
         else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sh.btn_qr);
-        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_push);
+        else if (act_mask & (ZVP_ACT_NAV_RIGHT | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_auto_start);
+        else if (act_mask & ZVP_ACT_NAV_DOWN) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_push);
         else if (act_mask & ZVP_ACT_NAV_ENTER) on_ftp_auto_clicked(NULL);
+        return true;
+    }
+    if (cur == s_sh.btn_auto_start) {
+        if (act_mask & ZVP_ACT_NAV_UP) zvp_ui_set_focus_obj(ui, s_sh.btn_channel);
+        else if (act_mask & (ZVP_ACT_NAV_LEFT | ZVP_ACT_DIAL_PREV)) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_auto);
+        else if (act_mask & (ZVP_ACT_NAV_DOWN | ZVP_ACT_DIAL_NEXT)) zvp_ui_set_focus_obj(ui, s_sh.btn_ftp_push);
+        else if (act_mask & ZVP_ACT_NAV_ENTER) on_auto_start_clicked(NULL);
         return true;
     }
     if (cur == s_sh.btn_ftp_push) {

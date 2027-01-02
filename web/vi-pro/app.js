@@ -878,12 +878,18 @@ document.getElementById('ftp_url').value='ftp://'+d.ip+':2121';toast('IP: '+d.ip
 }
 const passKeys=['ap_pass','sta_pass','ftp_pass'];
 const textKeys=['ap_ssid','sta_ssid','ftp_url','ftp_user','ftp_remote_dir'];
-const switches=['ftp_enabled','ftp_auto_push','ftp_include_raw'];
+const switches=['ftp_enabled','ftp_auto_push','ftp_include_raw','auto_start'];
 let cfgReady=false;
+function togglePass(id,btn){
+  const inp=el(id);if(!inp)return;
+  const show=inp.type==='password';inp.type=show?'text':'password';
+  if(btn)btn.textContent=show?'Ẩn':'Hiện';
+}
 async function loadCfg(){
   cfgReady=false;
   cameraFetch('/api/status',{cache:'no-store'}).then(r=>r.json()).then(d=>{
-    el('share-state').textContent=location.protocol.slice(0,-1).toUpperCase()+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||0)+' tệp';
+    const pinMode=el('http_pin').value?'PIN cố định':'PIN ngẫu nhiên';
+    el('share-state').textContent=location.protocol.slice(0,-1).toUpperCase()+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||0)+' tệp · '+pinMode;
   }).catch(()=>{});
   try{
     const c=await (await cameraFetch('/api/config',{cache:'no-store'})).json();
@@ -891,6 +897,10 @@ async function loadCfg(){
     for(const k of textKeys.concat(['wifi_mode','ap_channel','http_pin']))el(k).value=c[k]??'';
     for(const k of switches)el(k).checked=!!c[k];
     for(const k of passKeys){el(k).value='';el(k).placeholder=c[k+'_set']?'Đã lưu · để trống để giữ nguyên':'';}
+    cameraFetch('/api/status',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+      const pinMode=c.http_pin?'PIN cố định':'PIN ngẫu nhiên';
+      el('share-state').textContent=location.protocol.slice(0,-1).toUpperCase()+' · '+(d.ssid||'Wi-Fi')+' · '+(d.media_total||0)+' tệp · '+pinMode;
+    }).catch(()=>{});
     cfgReady=true;
   }catch(e){toast('Không đọc được cấu hình');}
 }
