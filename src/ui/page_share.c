@@ -180,6 +180,7 @@ static void kb_apply_mode_map(void)
 static void share_close_ap_modal(zvp_ui_t *ui);
 static void share_close_qr_modal(zvp_ui_t *ui);
 static void share_open_qr_modal(zvp_ui_t *ui, const zvp_runtime_t *rt);
+static void share_open_kb_modal(zvp_ui_t *ui, const zvp_runtime_t *rt, const char *ssid);
 
 static void on_kb_btnm_event(lv_event_t *e)
 {
