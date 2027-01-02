@@ -13369,6 +13369,7 @@ int main(void)
         assert(sh.cfg.wifi_mode == ZVP_SHARE_WIFI_STA && strcmp(sh.cfg.sta_ssid, "B10-2306") == 0);
 
         /* Default AP password & fixed 6-digit Web PIN persistence + auto_start JSON roundtrip */
+        sh.cfg.wifi_mode = ZVP_SHARE_WIFI_AP;
         assert(zvp_share_set_ap_pass(&sh, "1234567") != 0);
         assert(zvp_share_set_ap_pass(&sh, "VinhLive99") == 0);
         assert(strcmp(sh.cfg.ap_pass, "VinhLive99") == 0);
